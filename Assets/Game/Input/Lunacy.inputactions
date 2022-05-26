@@ -1,0 +1,34 @@
+{
+    "name": "Lunacy",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "32275421-72af-4a80-962c-70451c42ab48",
+            "actions": [
+                {
+                    "name": "New action",
+                    "type": "Button",
+                    "id": "60cde260-bef2-4002-8051-f8f006798a5a",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f32f689b-35e0-472c-b0ca-214474127f58",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "New action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
