@@ -20,7 +20,7 @@ namespace Kato.MenuManagement
         [FoldoutGroup("MENU"), SerializeField] private Canvas _canvasUI;
         [FoldoutGroup("MENU"), SerializeField] private Menu[] _menus;
 
-        [FoldoutGroup("DIALOG"), SerializeField] private Dialog dialog;
+        [FoldoutGroup("DIALOG"), SerializeField] private Dialog.Dialog dialog;
 #else
         [Header("MENU")]
         [SerializeField] private Menu _currentMenu;
@@ -40,7 +40,7 @@ namespace Kato.MenuManagement
 
         private readonly List<Menu> _menuObjects = new();
         private readonly Stack<Menu> _history = new();
-        private Dialog _cachedDialog;
+        private Dialog.Dialog _cachedDialog;
 
         private void Awake()
         {
@@ -182,7 +182,7 @@ namespace Kato.MenuManagement
         
         #region DIALOG
 
-        public static void ShowDialog(Dialog.DialogData data)
+        public static void ShowDialog(Dialog.Dialog.DialogData data)
         {
             if (_instance._cachedDialog != null)
             {

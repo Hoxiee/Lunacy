@@ -1,5 +1,6 @@
 ﻿using Kato._Debug;
 using Kato.MenuManagement;
+using Kato.MenuManagement.Dialog;
 using UnityEngine;
 
 // ReSharper disable once CheckNamespace
