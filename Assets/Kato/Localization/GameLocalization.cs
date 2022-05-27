@@ -47,11 +47,11 @@ namespace Kato.Localization
                 Destroy(gameObject);
                 return;
             }
-            
+
             if (_enabled == false) return;
 
             LoadLanguages(false);
-            
+
             string language;
             if (_loadFromPlayerPrefs)
             {
