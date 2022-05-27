@@ -17,21 +17,22 @@ namespace Kato.Localization
     {
         private static GameLocalization _instance;
 
-        [SerializeField] private bool loadFromPlayerPrefs = true;
+        [SerializeField] private bool _enabled = true;
+        [SerializeField] private bool _loadFromPlayerPrefs = true;
         [Space]
-        [SerializeField] private string defaultLanguage = "en";
-        [SerializeField] private Language currentLanguage;
-
-        public static Action LanguageUpdated;
+        [SerializeField] private string _defaultLanguage = "en";
+        [SerializeField] private Language _currentLanguage;
 
         public static List<Language> Languages { get; } = new();
 
-        public static string DefaultLanguage => _instance.defaultLanguage;
+        public static string DefaultLanguage => _instance._defaultLanguage;
         public static Language CurrentLanguage
         {
-            get => _instance.currentLanguage;
-            private set => _instance.currentLanguage = value;
+            get => _instance._currentLanguage;
+            private set => _instance._currentLanguage = value;
         }
+
+        public static Action LanguageUpdated;
 
         private void Awake()
         {
@@ -46,11 +47,13 @@ namespace Kato.Localization
                 Destroy(gameObject);
                 return;
             }
+            
+            if (_enabled == false) return;
 
             LoadLanguages(false);
-
+            
             string language;
-            if (loadFromPlayerPrefs)
+            if (_loadFromPlayerPrefs)
             {
                 language = PlayerPrefs.GetString("language", DefaultLanguage);
                 
@@ -59,7 +62,7 @@ namespace Kato.Localization
                     #if UNITY_DEBUG
                     Debug.LogError($"[LOCALIZATION] Language \"{language}\" not found");
                     #endif
-                    
+
                     language = DefaultLanguage;
                 }
             }
