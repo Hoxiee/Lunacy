@@ -6,7 +6,7 @@ using UnityEngine;
 // ReSharper disable once CheckNamespace
 namespace CC.Console
 {
-    public static class ConsoleCommandsMenuManager
+    public class ConsoleCommandsMenuManager
     {
         #region WIN COMMANDS
         
@@ -53,7 +53,7 @@ namespace CC.Console
                 return;
             }
 
-            if (MenuManager.Show(args[0]) == false)
+            if (Object.FindObjectOfType<MenuSwitcher>().Show(args[0]) == false)
             {
                 Console.LogError($"[DEBUG] MenuManager not contain menu \"{args[0]}\"");
             }
@@ -62,45 +62,49 @@ namespace CC.Console
         [RegisterCommand("Menu.Close", Help = "Close current menu")]
         private static void Menu_Close(string[] args)
         {
-            if (MenuManager.CurrentMenu != null)
+            var menuViewer = Object.FindObjectOfType<MenuSwitcher>();
+            
+            if (menuViewer.CurrentMenu != null)
             {
-                MenuManager.CurrentMenu.Hide();
+                menuViewer.CurrentMenu.Hide();
             }
         }
 
         [RegisterCommand("Menu.Last", Help = "Show last opened menu")]
         private static void Menu_Last(string[] args)
         {
-            MenuManager.ShowLast();
+            Object.FindObjectOfType<MenuSwitcher>().ShowLast();
         }
         
         #endregion
     }
-    
-    public static class ConsoleCommandsTest
+
+    public class ConsoleCommandsTest
     {
         [RegisterCommand("Test.Dialog", Help = "Test dialog instance")]
         private static void TestDialog(string[] args)
         {
+            var menuViewer = Object.FindObjectOfType<MenuSwitcher>();
+            
             var dialog = new Dialog.DialogData("Test Dialog", "Dialog for debugging the dialog system")
                 .AddButton("CANCEL", new Color(0.99607f, 0.77647f, 0.73725f, 1), () =>
                 {
                     Console.Log("<color=red>Cancel</color>");
-                    MenuManager.CloseDialog();
+                    menuViewer.CloseDialog();
                 })
                 .AddButton("SUBMIT", new Color(0.85882f, 0.99607f, 0.73725f, 1), () =>
                 {
                     Console.Log("<color=lime>Submit</color>");
-                    MenuManager.ShowDialog(
+                    menuViewer.ShowDialog(
                         new Dialog.DialogData("Test Dialog Info", "This dialog can be closed")
                             .AddButton("CLOSE", new Color(0.93725f, 0.75686f, 0.75686f, 1), () =>
                             {
                                 Console.Log("<color=red>Close</color>");
-                                MenuManager.CloseDialog();
+                                menuViewer.CloseDialog();
                             }));
                 });
 
-            MenuManager.ShowDialog(dialog);
+            menuViewer.ShowDialog(dialog);
         }
     }
 }

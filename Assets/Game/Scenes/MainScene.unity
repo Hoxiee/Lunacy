@@ -467,7 +467,7 @@ GameObject:
   - component: {fileID: 739964604}
   - component: {fileID: 739964605}
   m_Layer: 0
-  m_Name: MenuManager
+  m_Name: MenuSwitcher
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -500,10 +500,90 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78d160ae053d9ea4ca9f822603db9977, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _startingMenu: {fileID: 0}
+  _startingMenu: {fileID: 3485410102573626581, guid: 1744287984e145a488a44a158d842abc, type: 3}
   _canvasUI: {fileID: 154310106}
-  _menus: []
-  dialog: {fileID: 8030016485959801687, guid: 729f96d6f5ce70f44b7c3a59bcfc705f, type: 3}
+  _menus:
+  - {fileID: 3485410102573626581, guid: 1744287984e145a488a44a158d842abc, type: 3}
+  - {fileID: 8433842933908893326, guid: dc32240a12b91b0478377c45187ade3c, type: 3}
+  dialog: {fileID: 8030016485959801687, guid: 3c8b8c35c6e14afea34696a16754a749, type: 3}
+--- !u!1 &811774133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 811774134}
+  - component: {fileID: 811774136}
+  - component: {fileID: 811774135}
+  m_Layer: 0
+  m_Name: SceneContext
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &811774134
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811774133}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1464683227}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &811774135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811774133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ec566bf653e4794bab2445f5bf728ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  menuSwitcher: {fileID: 739964605}
+--- !u!114 &811774136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 811774133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89715ad69b973a14899afa2c6730b30b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _scriptableObjectInstallers: []
+  _monoInstallers:
+  - {fileID: 811774135}
+  _installerPrefabs: []
+  _autoRun: 1
+  OnPreInstall:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPostInstall:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPreResolve:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPostResolve:
+    m_PersistentCalls:
+      m_Calls: []
+  _parentNewObjectsUnderSceneContext: 0
+  _contractNames: []
+  _parentContractNames: []
 --- !u!1 &816833606
 GameObject:
   m_ObjectHideFlags: 0
@@ -649,6 +729,7 @@ Transform:
   - {fileID: 23793358}
   - {fileID: 923318625}
   - {fileID: 739964604}
+  - {fileID: 811774134}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -852,10 +933,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1323841357033450721, guid: 2cf6aeea372d3234c9df0e102e9fffe7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1323841357033450722, guid: 2cf6aeea372d3234c9df0e102e9fffe7, type: 3}
-      propertyPath: _enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

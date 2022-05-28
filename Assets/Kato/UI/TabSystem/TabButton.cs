@@ -29,7 +29,7 @@ namespace Kato.UI.TabSystem
         {
             if (interactable == false || tabGroup.SelectedTab == this) return;
             
-            events.OnHighlighted?.Invoke();
+            events.highlightEvents.OnHighlighted?.Invoke();
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -43,29 +43,46 @@ namespace Kato.UI.TabSystem
         {
             if (interactable == false || tabGroup.SelectedTab == this) return;
             
-            events.OnHighlightCanceled?.Invoke();
+            events.highlightEvents.OnHighlightCanceled?.Invoke();
         }
 
         public void Select()
         {
-            events.OnTabSelected?.Invoke();
+            events.selectionEvents.OnTabSelected?.Invoke();
         }
 
         public void Deselect()
         {
-            events.OnTabDeselected?.Invoke();
+            events.selectionEvents.OnTabDeselected?.Invoke();
         }
 
         [Serializable]
         public struct Events
         {
-            [Header("Selection events")]
-            public UnityEvent OnTabSelected;
-            public UnityEvent OnTabDeselected;
+            // [Header("Selection events")]
+            // public UnityEvent OnTabSelected;
+            // public UnityEvent OnTabDeselected;
+            //
+            // [Header("Highlight events")]
+            // public UnityEvent OnHighlighted;
+            // public UnityEvent OnHighlightCanceled;
+
+            public SelectionEvents selectionEvents;
+            public HighlightEvents highlightEvents;
             
-            [Header("Highlight events")]
-            public UnityEvent OnHighlighted;
-            public UnityEvent OnHighlightCanceled;
+            [Serializable]
+            public struct SelectionEvents
+            {
+                public UnityEvent OnTabSelected;
+                public UnityEvent OnTabDeselected;
+            }
+            
+            [Serializable]
+            public struct HighlightEvents
+            {
+                public UnityEvent OnHighlighted;
+                public UnityEvent OnHighlightCanceled;
+            }
         }
     }
 }

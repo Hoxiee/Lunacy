@@ -44,5 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a74bedcf4ad36584c87a731d0e062a18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadFromPlayerPrefs: 1
-  defaultLanguage: en
+  _enabled: 1
+  _loadFromPlayerPrefs: 1
+  _defaultLanguage: en

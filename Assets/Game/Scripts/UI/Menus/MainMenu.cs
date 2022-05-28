@@ -4,6 +4,14 @@ namespace Game.Scripts.UI.Menus
 {
     public sealed class MainMenu : Menu
     {
+        private MenuSwitcher _menuSwitcher;
+        
+        [Zenject.Inject]
+        public void Construct(MenuSwitcher menuSwitcher)
+        {
+            _menuSwitcher = menuSwitcher;
+        }
+        
         public void Button_SinglePlayer()
         {
             
@@ -16,7 +24,7 @@ namespace Game.Scripts.UI.Menus
 
         public void Button_Settings()
         {
-            
+            _menuSwitcher.Show<SettingsMenu>();
         }
 
         public void Button_Exit()

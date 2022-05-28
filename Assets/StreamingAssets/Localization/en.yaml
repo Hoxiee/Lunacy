@@ -1,0 +1,21 @@
+# English
+
+# Base
+lunacy: LUNACY(EN)
+base.back: BACK
+# Base
+
+# Menu -> Main
+menu.main.button.singleplayer: SINGLEPLAYER
+menu.main.button.multiplayer: MULTIPLAYER
+menu.main.button.settings: SETTINGS
+menu.main.button.exit: EXIT
+# Menu -> Main
+
+# Menu -> Settings
+menu.settings.menu_name: SETTINGS
+menu.settings.tabs.game: GAME
+menu.settings.tabs.control: CONTROL
+menu.settings.tabs.video: VIDEO
+menu.settings.tabs.sounds: SOUNDS
+# Menu -> Settings

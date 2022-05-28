@@ -1,0 +1,21 @@
+# Русский
+
+# Base
+lunacy: LUNACY(RU)
+base.back: НАЗАД
+# Base
+
+# Menu -> Main
+menu.main.button.singleplayer: ОДИНОЧНАЯ ИГРА
+menu.main.button.multiplayer: СЕТЕВАЯ ИГРА
+menu.main.button.settings: НАСТРОЙКИ
+menu.main.button.exit: ВЫХОД
+# Menu -> Main
+
+# Menu -> Settings
+menu.settings.menu_name: НАСТРОЙКИ
+menu.settings.tabs.game: ИГРА
+menu.settings.tabs.control: УПРАВЛЕНИЕ
+menu.settings.tabs.video: ВИДЕО
+menu.settings.tabs.sound: ЗВУКИ
+# Menu -> Settings

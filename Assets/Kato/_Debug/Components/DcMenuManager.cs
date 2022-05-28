@@ -14,8 +14,11 @@ namespace Kato._Debug.Components
         [SerializeField] private RectTransform content;
         [SerializeField] private Button buttonPrefab;
 
+        private MenuSwitcher _menuSwitcher;
+        
         private void OnEnable()
         {
+            _menuSwitcher ??= FindObjectOfType<MenuSwitcher>();
             InstantiateButtons();
         }
 
@@ -26,25 +29,27 @@ namespace Kato._Debug.Components
 
         public void Button_CloseMenu()
         {
-            if (MenuManager.HasOnScene)
+            if (_menuSwitcher != null)
             {
-                if (MenuManager.CurrentMenu == null) return;
+                if (_menuSwitcher.CurrentMenu == null) return;
                 
-                MenuManager.CurrentMenu.Hide();
+                _menuSwitcher.CurrentMenu.Hide();
             }
         }
 
         public void Button_LastMenu()
         {
-            if (MenuManager.HasOnScene && MenuManager.HasLast)
+            if (_menuSwitcher != null && _menuSwitcher.HasLast)
             {
-                MenuManager.ShowLast();
+                _menuSwitcher.ShowLast();
             }
         }
 
         private void InstantiateButtons()
         {
-            foreach (var menu in MenuManager.Menus)
+            if (_menuSwitcher == null || _menuSwitcher.Menus == null) return;
+            
+            foreach (var menu in _menuSwitcher.Menus)
             {
                 var menuButton = Instantiate(buttonPrefab, content.transform);
                 menuButton.gameObject.SetActive(true);
@@ -54,13 +59,13 @@ namespace Kato._Debug.Components
 
                 menuButton.onClick.AddListener(() =>
                 {
-                    if (MenuManager.CurrentMenu != null && MenuManager.CurrentMenu.GetType() == menu.GetType())
+                    if (_menuSwitcher.CurrentMenu != null && _menuSwitcher.CurrentMenu.GetType() == menu.GetType())
                     {
-                        MenuManager.CurrentMenu.Hide();
+                        _menuSwitcher.CurrentMenu.Hide();
                     }
                     else
                     {
-                        MenuManager.Show(menu);
+                        _menuSwitcher.Show(menu);
                     }
                 });
             }

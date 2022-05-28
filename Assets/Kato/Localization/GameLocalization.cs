@@ -205,8 +205,8 @@ namespace Kato.Localization
                 var value = Keys != null
                     ? Keys.ContainsKey(key)
                         ? Keys[key]
-                        : string.Empty
-                    : string.Empty;
+                        : null
+                    : null;
 
                 #if UNITY_DEBUG
                 if (string.IsNullOrEmpty(value))

@@ -11,6 +11,8 @@ namespace Kato.MenuManagement.UI
         [SerializeField] private bool _activeInput;
         [SerializeField] private InputAction _inputBack;
 
+        private MenuSwitcher _menuSwitcher;
+
         public bool ActiveInput
         {
             get => _activeInput;
@@ -36,6 +38,10 @@ namespace Kato.MenuManagement.UI
 
         private void OnEnable()
         {
+            _menuSwitcher ??= FindObjectOfType<MenuSwitcher>();
+
+            if (_menuSwitcher == null) return;
+
             ActiveInput = true;
         }
 
@@ -44,11 +50,11 @@ namespace Kato.MenuManagement.UI
             ActiveInput = false;
         }
 
-        private static void Back()
+        private void Back()
         {
-            if (MenuManager.HasOnScene)
+            if (_menuSwitcher != null)
             {
-                MenuManager.ShowLast();
+                _menuSwitcher.ShowLast();
             }
         }
     }

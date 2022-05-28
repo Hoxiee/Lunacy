@@ -18,11 +18,11 @@ namespace Kato.UI.TabSystem
 
         private void SubscribeToButtonEvents()
         {
-            _tabButton.TabEvents.OnTabSelected.AddListener(() => RunAnimation("Selected"));
-            _tabButton.TabEvents.OnTabDeselected.AddListener(() => RollbackAnimation("Selected"));
+            _tabButton.TabEvents.selectionEvents.OnTabSelected.AddListener(() => RunAnimation("Selected"));
+            _tabButton.TabEvents.selectionEvents.OnTabDeselected.AddListener(() => RollbackAnimation("Selected"));
             
-            _tabButton.TabEvents.OnHighlighted.AddListener(() => RunAnimation("Highlighted"));
-            _tabButton.TabEvents.OnHighlightCanceled.AddListener(() => RollbackAnimation("Highlighted"));
+            _tabButton.TabEvents.highlightEvents.OnHighlighted.AddListener(() => RunAnimation("Highlighted"));
+            _tabButton.TabEvents.highlightEvents.OnHighlightCanceled.AddListener(() => RollbackAnimation("Highlighted"));
         }
     }
 }
