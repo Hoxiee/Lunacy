@@ -1,4 +1,5 @@
 ﻿using Kato.MenuManagement;
+using Zenject;
 
 namespace Game.Scripts.UI.Menus
 {
@@ -6,7 +7,7 @@ namespace Game.Scripts.UI.Menus
     {
         private MenuSwitcher _menuSwitcher;
         
-        [Zenject.Inject]
+        [Inject]
         public void Construct(MenuSwitcher menuSwitcher)
         {
             _menuSwitcher = menuSwitcher;

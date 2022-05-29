@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using UnityEngine;
+using Zenject;
 #if ODIN_INSPECTOR
 using Sirenix.OdinInspector;
 #endif
@@ -37,7 +38,14 @@ namespace Kato.MenuManagement
         private readonly List<Menu> _cachedMenus = new();
         private readonly Stack<Menu> _history = new();
         private Dialog.Dialog _cachedDialog;
+        private IMenuFactory _menuFactory;
 
+        [Inject]
+        public void Construct(IMenuFactory menuFactory)
+        {
+            _menuFactory = menuFactory;
+        }
+        
         private void Start()
         {
             if (_startingMenu != null)
@@ -108,8 +116,8 @@ namespace Kato.MenuManagement
         {
             if (string.IsNullOrEmpty(menuName)) return false;
 
-            var menu = _menus.ToList().Find(m => string.Equals(m.GetType().Name, menuName, 
-                StringComparison.CurrentCultureIgnoreCase));
+            var menu = _menus.ToList().Find(m => 
+                string.Equals(m.GetType().Name, menuName, StringComparison.CurrentCultureIgnoreCase));
 
             if (menu == null) return false;
 
@@ -159,7 +167,9 @@ namespace Kato.MenuManagement
             }
             else
             {
-                var menuObj = Instantiate(menu, _canvasUI.transform);
+                // var menuObj = Instantiate(menu, _canvasUI.transform);
+                // var menuObj = _diContainer.InstantiatePrefabForComponent<Menu>(menu, _canvasUI.transform);
+                var menuObj = _menuFactory.Create(menu, _canvasUI);
                 _cachedMenus.Add(menuObj);
 
                 CurrentMenu = menuObj;

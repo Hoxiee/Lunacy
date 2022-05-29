@@ -10,7 +10,16 @@ namespace Game.Scripts.Core.Installers
 
         public override void InstallBindings()
         {
-            Container.BindInstance(menuSwitcher).AsSingle().NonLazy();
+            Container
+                .Bind<MenuSwitcher>()
+                .FromInstance(menuSwitcher)
+                .AsSingle()
+                .NonLazy();
+
+            Container
+                .Bind<IMenuFactory>()
+                .To<MenuFactory>()
+                .AsSingle();
         }
     }
 }
