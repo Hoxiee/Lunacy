@@ -4,17 +4,16 @@ using Zenject;
 
 namespace Game.Scripts.Core.Installers
 {
-    public class MenuSwitcherInstaller : MonoInstaller
+    public class MenuInstaller : MonoInstaller
     {
-        [SerializeField] private MenuSwitcher menuSwitcher;
+        [SerializeField] private MenuViewer menuViewer;
 
         public override void InstallBindings()
         {
             Container
-                .Bind<MenuSwitcher>()
-                .FromInstance(menuSwitcher)
-                .AsSingle()
-                .NonLazy();
+                .Bind<MenuViewer>()
+                .FromInstance(menuViewer)
+                .AsSingle();
 
             Container
                 .Bind<IMenuFactory>()

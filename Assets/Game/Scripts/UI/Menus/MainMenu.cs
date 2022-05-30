@@ -5,12 +5,12 @@ namespace Game.Scripts.UI.Menus
 {
     public sealed class MainMenu : Menu
     {
-        private MenuSwitcher _menuSwitcher;
+        private MenuViewer _menuViewer;
         
         [Inject]
-        public void Construct(MenuSwitcher menuSwitcher)
+        public void Construct(MenuViewer menuViewer)
         {
-            _menuSwitcher = menuSwitcher;
+            _menuViewer = menuViewer;
         }
         
         public void Button_SinglePlayer()
@@ -25,7 +25,7 @@ namespace Game.Scripts.UI.Menus
 
         public void Button_Settings()
         {
-            _menuSwitcher.Show<SettingsMenu>();
+            _menuViewer.Show<SettingsMenu>();
         }
 
         public void Button_Exit()

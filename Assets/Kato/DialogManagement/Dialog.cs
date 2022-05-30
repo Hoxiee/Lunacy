@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Kato.MenuManagement.Dialog
+namespace Kato.DialogManagement
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]

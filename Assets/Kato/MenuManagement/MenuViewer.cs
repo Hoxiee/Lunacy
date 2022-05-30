@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using DG.Tweening;
 using UnityEngine;
 using Zenject;
 #if ODIN_INSPECTOR
@@ -10,16 +9,14 @@ using Sirenix.OdinInspector;
 
 namespace Kato.MenuManagement
 {
-    [AddComponentMenu("Kato/UI/Menu/Menu Switcher", 38)]
-    public class MenuSwitcher : MonoBehaviour
+    [AddComponentMenu("Kato/UI/Menu/Menu Viewer", 38)]
+    public sealed class MenuViewer : MonoBehaviour
     {
 #if ODIN_INSPECTOR
-        [FoldoutGroup("MENU"), ShowInInspector, ReadOnly] public Menu CurrentMenu { get; private set; }
-        [FoldoutGroup("MENU"), SerializeField] private Menu _startingMenu;
-        [FoldoutGroup("MENU"), SerializeField] private Canvas _canvasUI;
-        [FoldoutGroup("MENU"), SerializeField] private Menu[] _menus;
-
-        [FoldoutGroup("DIALOG"), SerializeField] private Dialog.Dialog dialog;
+        [ShowInInspector, ReadOnly] public Menu CurrentMenu { get; private set; }
+        [SerializeField] private Menu _startingMenu;
+        [SerializeField] private Canvas _canvas;
+        [SerializeField] private Menu[] _menus;
 #else
         [field: Header("MENU")]
         [field: SerializeField] public Menu CurrentMenu { get; private set; }
@@ -27,9 +24,6 @@ namespace Kato.MenuManagement
         [SerializeField] private Menu _startingMenu;
         [SerializeField] private Canvas _canvasUI;
         [SerializeField] private Menu[] _menus;
-
-        [Header("DIALOG")]
-        [SerializeField] private Dialog.Dialog dialog;
 #endif
 
         public bool HasLast => _history.Count > 0;
@@ -37,7 +31,6 @@ namespace Kato.MenuManagement
 
         private readonly List<Menu> _cachedMenus = new();
         private readonly Stack<Menu> _history = new();
-        private Dialog.Dialog _cachedDialog;
         private IMenuFactory _menuFactory;
 
         [Inject]
@@ -167,38 +160,12 @@ namespace Kato.MenuManagement
             }
             else
             {
-                // var menuObj = Instantiate(menu, _canvasUI.transform);
-                // var menuObj = _diContainer.InstantiatePrefabForComponent<Menu>(menu, _canvasUI.transform);
-                var menuObj = _menuFactory.Create(menu, _canvasUI);
+                var menuObj = _menuFactory.Create(menu, _canvas);
                 _cachedMenus.Add(menuObj);
 
                 CurrentMenu = menuObj;
                 CurrentMenu.Show();
             }
         }
-
-        #region DIALOG
-
-        // TODO: Move to own class
-        public void ShowDialog(Dialog.Dialog.DialogData data)
-        {
-            if (_cachedDialog != null)
-            {
-                Destroy(_cachedDialog.gameObject);
-            }
-            
-            _cachedDialog = Instantiate(dialog, _canvasUI.transform);
-            _cachedDialog.Init(data);
-            
-            _cachedDialog.transform.localScale = Vector3.zero;
-            _cachedDialog.transform.DOScale(Vector3.one, 0.2f);
-        }
-
-        public void CloseDialog()
-        {
-            Destroy(_cachedDialog.gameObject);
-        }
-
-        #endregion
     }
 }

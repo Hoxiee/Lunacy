@@ -2,16 +2,17 @@
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-namespace Kato.MenuManagement.UI
+namespace Kato.MenuManagement.Components
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Button))]
+    [AddComponentMenu("Kato/UI/Menu/Components/Back Button", 38)]
     public class ButtonMenuBack : MonoBehaviour
     {
         [SerializeField] private bool _activeInput;
         [SerializeField] private InputAction _inputBack;
 
-        private MenuSwitcher _menuSwitcher;
+        private MenuViewer _menuViewer;
 
         public bool ActiveInput
         {
@@ -38,9 +39,9 @@ namespace Kato.MenuManagement.UI
 
         private void OnEnable()
         {
-            _menuSwitcher ??= FindObjectOfType<MenuSwitcher>();
+            _menuViewer ??= FindObjectOfType<MenuViewer>();
 
-            if (_menuSwitcher == null) return;
+            if (_menuViewer == null) return;
 
             ActiveInput = true;
         }
@@ -52,9 +53,9 @@ namespace Kato.MenuManagement.UI
 
         private void Back()
         {
-            if (_menuSwitcher != null)
+            if (_menuViewer != null)
             {
-                _menuSwitcher.ShowLast();
+                _menuViewer.ShowLast();
             }
         }
     }
