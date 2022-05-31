@@ -1685,20 +1685,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Name>k__BackingField: test
-  <Hp>k__BackingField: 5
-  <Def>k__BackingField: 5
-  <Stamina>k__BackingField: 5
-  <HpRegen>k__BackingField: 0
-  <DefRegen>k__BackingField: 5
-  <StaminaRegen>k__BackingField: 2
-  <Speed>k__BackingField: 1
+  <Hp>k__BackingField: 1
+  <Def>k__BackingField: 20
+  <Stamina>k__BackingField: 21
+  <DefRegen>k__BackingField: 30
+  <StaminaRegen>k__BackingField: 0
+  <Speed>k__BackingField: 3
   <Dash>k__BackingField: 0
   <DashLength>k__BackingField: 6
   <DashCooldown>k__BackingField: 0.5
-  <DashRegen>k__BackingField: 0
-  <Obtaining>k__BackingField: 0
+  <Obtaining>k__BackingField: 3
   <Cost>k__BackingField: 10
-  <Rare>k__BackingField: 0
   <Chance>k__BackingField: 0.5
   <Materials>k__BackingField: []
 --- !u!1 &1278373821
