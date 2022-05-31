@@ -811,7 +811,7 @@ GameObject:
   - component: {fileID: 1417744369}
   - component: {fileID: 1417744370}
   m_Layer: 0
-  m_Name: MenuInstaller
+  m_Name: MenuDialogInstaller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -844,7 +844,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ec566bf653e4794bab2445f5bf728ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  menuViewer: {fileID: 739964605}
+  _menuViewer: {fileID: 739964605}
+  _dialogViewer: {fileID: 739964606}
 --- !u!1 &1464683226
 GameObject:
   m_ObjectHideFlags: 0
