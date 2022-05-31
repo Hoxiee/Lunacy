@@ -59,14 +59,6 @@ namespace Kato.UI.TabSystem
         [Serializable]
         public struct Events
         {
-            // [Header("Selection events")]
-            // public UnityEvent OnTabSelected;
-            // public UnityEvent OnTabDeselected;
-            //
-            // [Header("Highlight events")]
-            // public UnityEvent OnHighlighted;
-            // public UnityEvent OnHighlightCanceled;
-
             public SelectionEvents selectionEvents;
             public HighlightEvents highlightEvents;
             
