@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Kato.MenuManagement.Components
 {
@@ -25,6 +26,12 @@ namespace Kato.MenuManagement.Components
             }
         }
 
+        [Inject]
+        public void Construct(MenuViewer menuViewer)
+        {
+            _menuViewer = menuViewer;
+        }
+        
         private void Awake()
         {
             var button = GetComponent<Button>();
@@ -39,8 +46,6 @@ namespace Kato.MenuManagement.Components
 
         private void OnEnable()
         {
-            _menuViewer ??= FindObjectOfType<MenuViewer>();
-
             if (_menuViewer == null) return;
 
             ActiveInput = true;
