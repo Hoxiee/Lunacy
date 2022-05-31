@@ -782,6 +782,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -889,6 +890,23 @@ Transform:
   m_Father: {fileID: 1889295738}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77b18dad95da42739b69e12079b03582, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <IsFollow>k__BackingField: 1
+  <Target>k__BackingField: {fileID: 1250302531}
+  <SmoothTime>k__BackingField: 0.5
+  <Offset>k__BackingField: {x: 0, y: 0, z: -10}
+  <Zoom>k__BackingField: 5
 --- !u!1 &586487480
 GameObject:
   m_ObjectHideFlags: 0
@@ -1525,6 +1543,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1323841357033450721, guid: 2cf6aeea372d3234c9df0e102e9fffe7, type: 3}
   m_PrefabInstance: {fileID: 1323841357956748672}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1038555313
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1038555315}
+  - component: {fileID: 1038555314}
+  m_Layer: 0
+  m_Name: Player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1038555314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038555313}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6e5f938e168d2546af5fe2f2e721bc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1038555315
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038555313}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1250302531}
+  m_Father: {fileID: 0}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1193526527
 GameObject:
   m_ObjectHideFlags: 0
@@ -1577,6 +1640,67 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   counterText: {fileID: 1883851980}
   refreshRate: 1
+--- !u!1 &1250302530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1250302531}
+  - component: {fileID: 1250302532}
+  m_Layer: 0
+  m_Name: Character
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1250302531
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250302530}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1038555315}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1250302532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250302530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8d507655def4ef591147faea26d3ab2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: test
+  <Hp>k__BackingField: 5
+  <Def>k__BackingField: 5
+  <Stamina>k__BackingField: 5
+  <HpRegen>k__BackingField: 0
+  <DefRegen>k__BackingField: 5
+  <StaminaRegen>k__BackingField: 2
+  <Speed>k__BackingField: 1
+  <Dash>k__BackingField: 0
+  <DashLength>k__BackingField: 6
+  <DashCooldown>k__BackingField: 0.5
+  <DashRegen>k__BackingField: 0
+  <Obtaining>k__BackingField: 0
+  <Cost>k__BackingField: 10
+  <Rare>k__BackingField: 0
+  <Chance>k__BackingField: 0.5
+  <Materials>k__BackingField: []
 --- !u!1 &1278373821
 GameObject:
   m_ObjectHideFlags: 0
