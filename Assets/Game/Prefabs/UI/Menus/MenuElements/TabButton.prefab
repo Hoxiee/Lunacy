@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4486717468457787351}
   - component: {fileID: 6318009286735999908}
   - component: {fileID: 242509159137415210}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146,7 +146,7 @@ GameObject:
   - component: {fileID: 1784833479485496954}
   - component: {fileID: 7212771757683312663}
   - component: {fileID: 2626474429363564051}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -222,7 +222,7 @@ GameObject:
   - component: {fileID: 4603073129941668450}
   - component: {fileID: 553207292965231120}
   - component: {fileID: 6272087767274593465}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: TabButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
