@@ -3,7 +3,6 @@ using Game.Scripts.UI.Menus.Character.Selection.SinglePlayer;
 using Game.Scripts.UI.Menus.Settings;
 using Kato.MenuManagement;
 using UnityEditor;
-using UnityEngine;
 using Zenject;
 using Menu = Kato.MenuManagement.Menu;
 
@@ -31,7 +30,6 @@ namespace Game.Scripts.UI.Menus.Main
 
         public void Button_Settings()
         {
-            Debug.Log(_menuViewer);
             _menuViewer.Show<SettingsMenu>();
         }
 
