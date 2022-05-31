@@ -544,7 +544,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88bccecfc0ea886499c395b75002519c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: 
+  key: menu.settings.tabs.game
   textType: 2
 --- !u!1001 &4006718944622616473
 PrefabInstance:
@@ -668,7 +668,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88bccecfc0ea886499c395b75002519c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: 
+  key: menu.settings.tabs.video
   textType: 2
 --- !u!1001 &4006718944885737106
 PrefabInstance:
@@ -792,7 +792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88bccecfc0ea886499c395b75002519c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: 
+  key: menu.settings.tabs.control
   textType: 2
 --- !u!1001 &4006718945279340573
 PrefabInstance:
@@ -895,7 +895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6729273449300387090, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
       propertyPath: m_Name
-      value: Tab_Sound
+      value: Tab_Sounds
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
@@ -916,7 +916,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88bccecfc0ea886499c395b75002519c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: 
+  key: menu.settings.tabs.sounds
   textType: 2
 --- !u!1001 &5545347801786606325
 PrefabInstance:

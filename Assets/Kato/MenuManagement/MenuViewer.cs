@@ -13,23 +13,25 @@ namespace Kato.MenuManagement
     public sealed class MenuViewer : MonoBehaviour
     {
 #if ODIN_INSPECTOR
-        [ShowInInspector, ReadOnly] public Menu CurrentMenu { get; private set; }
         [SerializeField] private Menu _startingMenu;
         [SerializeField] private Canvas _canvas;
         [SerializeField] private Menu[] _menus;
+        
+        [ShowInInspector, ReadOnly] private readonly List<Menu> _cachedMenus = new();
+        [ShowInInspector, ReadOnly] public Menu CurrentMenu { get; private set; }
 #else
         [field: Header("MENU")]
-        [field: SerializeField] public Menu CurrentMenu { get; private set; }
-        [Space]
         [SerializeField] private Menu _startingMenu;
         [SerializeField] private Canvas _canvasUI;
         [SerializeField] private Menu[] _menus;
+
+        private readonly List<Menu> _cachedMenus = new();
+        [field: SerializeField] public Menu CurrentMenu { get; private set; }
 #endif
 
         public bool HasLast => _history.Count > 0;
         public IEnumerable<Menu> Menus => _menus;
 
-        private readonly List<Menu> _cachedMenus = new();
         private readonly Stack<Menu> _history = new();
         private IMenuFactory _menuFactory;
 

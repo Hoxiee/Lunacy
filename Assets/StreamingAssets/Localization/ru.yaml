@@ -19,3 +19,7 @@ menu.settings.tabs.control: УПРАВЛЕНИЕ
 menu.settings.tabs.video: ВИДЕО
 menu.settings.tabs.sound: ЗВУКИ
 # Menu -> Settings
+
+# Menu -> Character Selection
+menu.character_selection.menu_name: ВЫБОР ПЕРСОНАЖА
+# Menu -> Character Selection
