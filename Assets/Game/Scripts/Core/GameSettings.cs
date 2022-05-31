@@ -32,7 +32,7 @@ namespace Game.Scripts.Core
         
         [FoldoutGroup("GRAPHICS")]
         [SerializeField]
-        private Vector2 _resolution;
+        private Vector2Int _resolution;
         
         [FoldoutGroup("GRAPHICS")]
         [SerializeField]
@@ -62,7 +62,7 @@ namespace Game.Scripts.Core
         #if UNITY_STANDALONE
         public static FullScreenMode DisplayMode => _instance._displayMode;
         #endif
-        public static Vector2 Resolution => _instance._resolution;
+        public static Vector2Int Resolution => _instance._resolution;
         #if UNITY_STANDALONE
         public static bool VSync => _instance._vsync;
         #endif
@@ -127,7 +127,7 @@ namespace Game.Scripts.Core
         {
             #if UNITY_STANDALONE
             _instance._displayMode = Screen.fullScreenMode;
-            _instance._resolution = new Vector2(Screen.currentResolution.width, Screen.currentResolution.height);
+            _instance._resolution = new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height);
             #endif
         }
 
@@ -258,7 +258,7 @@ namespace Game.Scripts.Core
         {
             if (_displayMode is FullScreenMode.FullScreenWindow or FullScreenMode.ExclusiveFullScreen)
             {
-                _resolution = new Vector2(Screen.currentResolution.width, Screen.currentResolution.height);
+                _resolution = new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height);
             }
         }
 #endif
