@@ -42,6 +42,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Character
+    uniqueID: 1243359991
+    locked: 0
   - name: UI
     uniqueID: 511146427
     locked: 0
