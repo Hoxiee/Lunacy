@@ -19,23 +19,19 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
         public int Hp { get; private set; } = 5;
 
         [field: FoldoutGroup("DATA")]
-        [field: SerializeField, Range(1, 100)]
+        [field: SerializeField, Range(0, 100)]
         public int Def { get; private set; } = 5;
 
         [field: FoldoutGroup("DATA")]
-        [field: SerializeField, Range(1, 100)]
+        [field: SerializeField, Range(0, 100)]
         public int Stamina { get; private set; } = 5;
 
         [field: Title("Timers")]
-        [field: FoldoutGroup("DATA")]
-        [field: SerializeField, Range(0, 100)]
-        public float HpRegen { get; private set; } = 0;
-
-        [field: FoldoutGroup("DATA")]
+        [field: FoldoutGroup("DATA"), ShowIf("@Def > 0")]
         [field: SerializeField, Range(0, 100)]
         public float DefRegen { get; private set; } = 5;
 
-        [field: FoldoutGroup("DATA")]
+        [field: FoldoutGroup("DATA"), ShowIf("@Stamina > 0")]
         [field: SerializeField, Range(0, 100)]
         public float StaminaRegen { get; private set; } = 2;
 
@@ -52,17 +48,13 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
         public DashType Dash { get; private set; } = DashType.None;
 
         [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
-        [field: SerializeField, LabelText("Length")]
+        [field: SerializeField, Range(1, 30), LabelText("Length")]
         public float DashLength { get; private set; } = 6;
         
         [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
-        [field: SerializeField, LabelText("Cooldown")]
+        [field: SerializeField, Range(0.1f, 100), LabelText("Cooldown")]
         public float DashCooldown { get; private set; } = 0.5f;
         
-        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
-        [field: SerializeField, LabelText("Regen")]
-        public float DashRegen { get; private set; } = 0;
-
         #endregion
 
         #region Foldout Group -> OBTAINING
@@ -73,16 +65,11 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
 
         [field: Title("Recruitment Data")]
         [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Recruitment")]
-        [field: SerializeField]
+        [field: SerializeField, Range(1, 10000)]
         public int Cost { get; private set; } = 10;
 
-        [field: Title("Salvation Data")]
         [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Salvation")]
-        [field: SerializeField]
-        public ObtainingRare Rare { get; private set; } = ObtainingRare.Common;
-
-        [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Salvation")]
-        [field: SerializeField]
+        [field: SerializeField, Range(0.001f, 1)]
         public float Chance { get; private set; } = 0.5f;
 
         [field: Title("Summon Data")]
@@ -98,20 +85,13 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
         public struct ObtainingMaterial
         {
             [field: SerializeField] public string Id { get; private set; }
-            [field: SerializeField] public int Count { get; private set; }
+            [field: SerializeField, Range(1, 100)] public int Count { get; private set; }
         }
         
         public enum DashType
         {
             None,
             Dash
-        }
-
-        public enum ObtainingRare
-        {
-            Common,
-            Rare,
-            Legendary
         }
 
         public enum ObtainingType
