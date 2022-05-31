@@ -20,12 +20,12 @@ namespace Game.Scripts.UI.Menus.Main
 
         public void Button_SinglePlayer()
         {
-            _menuViewer.Show<CharacterSinglePlayerSelectionMenu>();
+            _menuViewer.Show<CharacterSinglePlayerSelectionMenu>(destroy: true);
         }
 
         public void Button_MultiPlayer()
         {
-            _menuViewer.Show<CharacterMultiPlayerSelectionMenu>();
+            _menuViewer.Show<CharacterMultiPlayerSelectionMenu>(destroy: true);
         }
 
         public void Button_Settings()

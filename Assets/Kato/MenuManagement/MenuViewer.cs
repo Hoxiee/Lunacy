@@ -72,7 +72,7 @@ namespace Kato.MenuManagement
             return null;
         }
 
-        public void Show<T>(bool remember = true) where T: Menu
+        public void Show<T>(bool remember = true, bool destroy = false) where T: Menu
         {
             foreach (var menu in _menus)
             {
@@ -85,14 +85,15 @@ namespace Kato.MenuManagement
                         _history.Push(CurrentMenu);
                     }
 
-                    CurrentMenu.Hide();
+                    if (destroy) DestroyCurrent();
+                    else HideCurrent();
                 }
 
                 ShowOrInstantiate(menu);
             }
         }
 
-        public void Show(Menu menu, bool remember = true)
+        public void Show(Menu menu, bool remember = true, bool destroy = false)
         {
             if (CurrentMenu != null)
             {
@@ -101,13 +102,14 @@ namespace Kato.MenuManagement
                     _history.Push(CurrentMenu);
                 }
 
-                CurrentMenu.Hide();
+                if (destroy) DestroyCurrent();
+                else HideCurrent();
             }
             
             ShowOrInstantiate(menu);
         }
 
-        public bool Show(string menuName, bool remember = true)
+        public bool Show(string menuName, bool remember = true, bool destroy = false)
         {
             if (string.IsNullOrEmpty(menuName)) return false;
 
@@ -123,7 +125,8 @@ namespace Kato.MenuManagement
                     _history.Push(CurrentMenu);
                 }
                 
-                CurrentMenu.Hide();
+                if (destroy) DestroyCurrent();
+                else HideCurrent();
             }
 
             ShowOrInstantiate(menu);
@@ -131,7 +134,7 @@ namespace Kato.MenuManagement
             return true;
         }
 
-        public void ShowLast(bool closeIfNot = false)
+        public void ShowLast(bool closeIfNot = false, bool destroy = false)
         {
             if (HasLast)
             {
@@ -142,14 +145,26 @@ namespace Kato.MenuManagement
             if (!closeIfNot) return;
             
             _history.Clear();
-            CurrentMenu.Hide();
+            
+            if (destroy) DestroyCurrent();
+            else HideCurrent();
         }
 
-        public void Hide()
+        public void HideCurrent()
         {
             if (CurrentMenu == null) return;
-            
+
             CurrentMenu.Hide();
+            CurrentMenu = null;
+        }
+
+        public void DestroyCurrent()
+        {
+            if (CurrentMenu == null) return;
+
+            CurrentMenu.Hide();
+            _cachedMenus.Remove(CurrentMenu);
+            Destroy(CurrentMenu.gameObject);
             CurrentMenu = null;
         }
 
