@@ -1676,7 +1676,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _container: {fileID: 871599285}
-  _counterText: {fileID: 0}
+  _counterText: {fileID: 1883851980}
   _refreshRate: 1
 --- !u!1 &1250302530
 GameObject:
