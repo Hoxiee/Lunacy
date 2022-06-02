@@ -44,9 +44,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6978d7805b2a44dda51be37ffc7033ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadFromPlayerPrefs: 1
+  loadFromPlayerPrefs: 0
   _discordRP: 1
-  _fpsCounter: 0
+  _fpsCounter: 1
   _displayMode: 1
   _resolution: {x: 1920, y: 1080}
   _vsync: 0
