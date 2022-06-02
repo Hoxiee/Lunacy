@@ -1732,7 +1732,7 @@ MonoBehaviour:
   <Dash>k__BackingField: 0
   <DashLength>k__BackingField: 6
   <DashCooldown>k__BackingField: 0.5
-  <Obtaining>k__BackingField: 3
+  <Obtaining>k__BackingField: 1
   <Cost>k__BackingField: 10
   <Chance>k__BackingField: 0.5
   <Materials>k__BackingField: []
