@@ -1,4 +1,4 @@
-﻿namespace Game.Scripts.Gameplay.Units.Player
+﻿namespace Game.Scripts.Gameplay.Units.Player.Character
 {
     public sealed class StateMachine
     {

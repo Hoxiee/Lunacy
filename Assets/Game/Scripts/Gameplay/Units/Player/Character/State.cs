@@ -1,6 +1,4 @@
-﻿using Game.Scripts.Gameplay.Units.Player.Character;
-
-namespace Game.Scripts.Gameplay.Units.Player
+﻿namespace Game.Scripts.Gameplay.Units.Player.Character
 {
     public abstract class State
     {

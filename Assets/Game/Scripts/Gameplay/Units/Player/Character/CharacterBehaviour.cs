@@ -1,107 +1,57 @@
-﻿using System.Collections.Generic;
+﻿using Game.Scripts.Gameplay.Units.Player.Character.States;
+using Kato.PxAnimator;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using Zenject;
 
 namespace Game.Scripts.Gameplay.Units.Player.Character
 {
+    [RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
     public sealed class CharacterBehaviour : MonoBehaviour
     {
-        #region Properies
-        
         [field: SerializeField]
         public string Name { get; private set; } = string.Empty;
 
-        #region Foldout Group -> Data
+        [field: SerializeField, BoxGroup("Stats", false)]
+        public CharacterBaseStats BaseStats { get; private set; } = new();
 
-        [field: Title("General")]
-        [field: FoldoutGroup("DATA")]
-        [field: SerializeField, Range(1, 100)]
-        public int Hp { get; private set; } = 5;
+        [field: SerializeField, BoxGroup("Info", false), LabelText("Info")]
+        public CharacterStats Stats { get; private set; } = new();
 
-        [field: FoldoutGroup("DATA")]
-        [field: SerializeField, Range(0, 100)]
-        public int Def { get; private set; } = 5;
-
-        [field: FoldoutGroup("DATA")]
-        [field: SerializeField, Range(0, 100)]
-        public int Stamina { get; private set; } = 5;
-
-        [field: Title("Timers")]
-        [field: FoldoutGroup("DATA"), ShowIf("@Def > 0")]
-        [field: SerializeField, Range(0, 100)]
-        public float DefRegen { get; private set; } = 5;
-
-        [field: FoldoutGroup("DATA"), ShowIf("@Stamina > 0")]
-        [field: SerializeField, Range(0, 100)]
-        public float StaminaRegen { get; private set; } = 2;
-
-        #endregion
-
-        #region Foldout Group -> MOVEMENT
-
-        [field: FoldoutGroup("MOVEMENT")]
-        [field: SerializeField, Range(0.1f, 100)]
-        public float Speed { get; private set; } = 1f;
-
-        [field: FoldoutGroup("MOVEMENT"), PropertySpace]
-        [field: SerializeField]
-        public DashType Dash { get; private set; } = DashType.None;
-
-        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
-        [field: SerializeField, Range(1, 30), LabelText("Length")]
-        public float DashLength { get; private set; } = 6;
+        internal PxAnimator Animator { get; private set; }
+        internal CapsuleCollider2D Collider { get; private set; }
+        internal Rigidbody2D Rigidbody { get; private set; }
+        internal PlayerInput Input { get; private set; }
         
-        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
-        [field: SerializeField, Range(0.1f, 100), LabelText("Cooldown")]
-        public float DashCooldown { get; private set; } = 0.5f;
-        
-        #endregion
+        internal StandingState StandingState { get; private set; }
+        internal WalkingState WalkingState { get; private set; }
 
-        #region Foldout Group -> OBTAINING
+        private readonly StateMachine _stateMachine = new();
 
-        [field: FoldoutGroup("OBTAINING")]
-        [field: SerializeField]
-        public ObtainingType Obtaining { get; private set; } = ObtainingType.None;
-
-        [field: Title("Data")]
-        [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Recruitment")]
-        [field: SerializeField, Range(1, 10000)]
-        public int Cost { get; private set; } = 10;
-
-        [field: Title("Data")]
-        [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Salvation")]
-        [field: SerializeField, Range(0.001f, 1)]
-        public float Chance { get; private set; } = 0.5f;
-
-        [field: Title("Data")]
-        [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Summon")]
-        [field: SerializeField]
-        public List<ObtainingMaterial> Materials { get; private set; } = new();
-
-        #endregion
-
-        #endregion
-
-        [System.Serializable]
-        public struct ObtainingMaterial
+        private void Awake()
         {
-            [field: SerializeField] public string Id { get; private set; }
-            [field: SerializeField, Range(1, 100)] public int Count { get; private set; }
-        }
-        
-        public enum DashType
-        {
-            None,
-            Dash
+            Collider = GetComponent<CapsuleCollider2D>();
+            Rigidbody = GetComponent<Rigidbody2D>();
         }
 
-        public enum ObtainingType
+        private void Start()
         {
-            None,
-            FreeForStart,
-            Recruitment,
-            Salvation,
-            Summon
+            StandingState = new StandingState(this, _stateMachine);
+            WalkingState = new WalkingState(this, _stateMachine);
+            
+            _stateMachine.Init(StandingState);
+        }
+
+        private void OnDestroy()
+        {
+            _stateMachine.Destroy();
+        }
+
+        [Inject]
+        public void Construct(PlayerInput playerInput)
+        {
+            Input = playerInput;
         }
     }
 }

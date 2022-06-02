@@ -1687,6 +1687,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1250302531}
+  - component: {fileID: 1250302534}
+  - component: {fileID: 1250302533}
   - component: {fileID: 1250302532}
   m_Layer: 0
   m_Name: Character
@@ -1710,7 +1712,44 @@ Transform:
   m_Father: {fileID: 1038555315}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1250302532
+--- !u!70 &1250302532
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250302530}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.5, y: 1}
+  m_Direction: 0
+--- !u!50 &1250302533
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250302530}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
+--- !u!114 &1250302534
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1722,20 +1761,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8d507655def4ef591147faea26d3ab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: test
-  <Hp>k__BackingField: 1
-  <Def>k__BackingField: 20
-  <Stamina>k__BackingField: 21
-  <DefRegen>k__BackingField: 30
-  <StaminaRegen>k__BackingField: 0
-  <Speed>k__BackingField: 3
-  <Dash>k__BackingField: 0
-  <DashLength>k__BackingField: 6
-  <DashCooldown>k__BackingField: 0.5
-  <Obtaining>k__BackingField: 1
-  <Cost>k__BackingField: 10
-  <Chance>k__BackingField: 0.5
-  <Materials>k__BackingField: []
+  <Name>k__BackingField: 
+  <BaseStats>k__BackingField:
+    <Hp>k__BackingField: 5
+    <Def>k__BackingField: 5
+    <Stamina>k__BackingField: 5
+    <DefRegen>k__BackingField: 5
+    <StaminaRegen>k__BackingField: 2
+    <Speed>k__BackingField: 1
+    <Dash>k__BackingField: 0
+    <DashLength>k__BackingField: 6
+    <DashCooldown>k__BackingField: 0.5
+    <Obtaining>k__BackingField: 0
+    <Cost>k__BackingField: 10
+    <Chance>k__BackingField: 0.5
+    <Materials>k__BackingField: []
+  <Stats>k__BackingField:
+    <Hp>k__BackingField: 5
+    <Def>k__BackingField: 5
+    <Stamina>k__BackingField: 5
+    <DefRegen>k__BackingField: 5
+    <StaminaRegen>k__BackingField: 2
 --- !u!1 &1278373821
 GameObject:
   m_ObjectHideFlags: 0
@@ -1939,7 +1985,7 @@ GameObject:
   - component: {fileID: 1388150183}
   - component: {fileID: 1388150182}
   m_Layer: 5
-  m_Name: Canvas_FPS
+  m_Name: Canvas_Overlay
   m_TagString: CanvasUI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

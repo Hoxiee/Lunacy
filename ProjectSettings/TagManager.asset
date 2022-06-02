@@ -54,6 +54,6 @@ TagManager:
   - name: Dialog
     uniqueID: 2490880411
     locked: 0
-  - name: FPS Counter
+  - name: Overlay
     uniqueID: 1411890021
     locked: 0
