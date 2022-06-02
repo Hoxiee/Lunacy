@@ -63,16 +63,17 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
         [field: SerializeField]
         public ObtainingType Obtaining { get; private set; } = ObtainingType.None;
 
-        [field: Title("Recruitment Data")]
+        [field: Title("Data")]
         [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Recruitment")]
         [field: SerializeField, Range(1, 10000)]
         public int Cost { get; private set; } = 10;
 
+        [field: Title("Data")]
         [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Salvation")]
         [field: SerializeField, Range(0.001f, 1)]
         public float Chance { get; private set; } = 0.5f;
 
-        [field: Title("Summon Data")]
+        [field: Title("Data")]
         [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Summon")]
         [field: SerializeField]
         public List<ObtainingMaterial> Materials { get; private set; } = new();
