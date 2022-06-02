@@ -6,28 +6,30 @@ namespace Game.Scripts.UI.FPSCounter
 {
     public class FpsCounter : MonoBehaviour
     {
-        [SerializeField] private TextMeshProUGUI counterText;
-        [SerializeField] private float refreshRate = 1f;
-        
+        [SerializeField] private RectTransform _container;
+        [Space]
+        [SerializeField] private TextMeshProUGUI _counterText;
+        [SerializeField] private float _refreshRate = 1f;
+
         private void Start()
         {
-            OnCounterUpdated(GameSettings.FPSCounter);
+            ToggleVisibility(GameSettings.FPSCounter);
 
-            GameSettings.FPSCounterUpdated += OnCounterUpdated;
+            GameSettings.FPSCounterUpdated += ToggleVisibility;
         }
 
         private void OnDestroy()
         {
-            GameSettings.FPSCounterUpdated -= OnCounterUpdated;
+            GameSettings.FPSCounterUpdated -= ToggleVisibility;
         }
 
-        private void OnCounterUpdated(bool active)
+        private void ToggleVisibility(bool active)
         {
-            gameObject.SetActive(active);
+            _container.gameObject.SetActive(active);
 
-            if (gameObject.activeSelf)
+            if (_container.gameObject.activeSelf)
             {
-                InvokeRepeating(nameof(VisualizeFPS), 1, refreshRate);
+                InvokeRepeating(nameof(UpdateFPSCounter), 1, _refreshRate);
             }
             else
             {
@@ -35,11 +37,11 @@ namespace Game.Scripts.UI.FPSCounter
             }
         }
 
-        private void VisualizeFPS()
+        private void UpdateFPSCounter()
         {
             var fps = (int)(1f / Time.unscaledDeltaTime);
             var fpsColor = fps < 29 ? fps < 14 ? "red" : "orange" : "green";
-            counterText.SetText($"<color={fpsColor}>{fps}</color> FPS");
+            _counterText.SetText($"<color={fpsColor}>{fps}</color> FPS");
         }
     }
 }
