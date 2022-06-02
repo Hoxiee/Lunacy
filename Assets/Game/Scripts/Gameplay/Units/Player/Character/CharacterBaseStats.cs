@@ -5,31 +5,31 @@ using UnityEngine;
 namespace Game.Scripts.Gameplay.Units.Player.Character
 {
     [System.Serializable]
-    public class CharacterBaseStats
+    public struct CharacterBaseStats
     {
         #region Foldout Group -> DATA
 
         [field: Title("General")]
         [field: FoldoutGroup("DATA")]
         [field: SerializeField, Range(1, 100)]
-        public int Hp { get; private set; } = 5;
+        public int Hp { get; private set; }
 
         [field: FoldoutGroup("DATA")]
         [field: SerializeField, Range(0, 100)]
-        public int Def { get; private set; } = 5;
+        public int Def { get; private set; }
 
         [field: FoldoutGroup("DATA")]
         [field: SerializeField, Range(0, 100)]
-        public int Stamina { get; private set; } = 5;
+        public int Stamina { get; private set; }
 
         [field: Title("Timers")]
         [field: FoldoutGroup("DATA"), ShowIf("@Def > 0")]
         [field: SerializeField, Range(0, 100)]
-        public float DefRegen { get; private set; } = 5;
+        public float DefRegen { get; private set; }
 
         [field: FoldoutGroup("DATA"), ShowIf("@Stamina > 0")]
         [field: SerializeField, Range(0, 100)]
-        public float StaminaRegen { get; private set; } = 2;
+        public float StaminaRegen { get; private set; }
 
         #endregion
 
@@ -37,19 +37,20 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
 
         [field: FoldoutGroup("MOVEMENT")]
         [field: SerializeField, Range(0.1f, 100)]
-        public float Speed { get; private set; } = 1f;
+        public float Speed { get; private set; }
 
         [field: FoldoutGroup("MOVEMENT"), PropertySpace]
         [field: SerializeField]
-        public DashType Dash { get; private set; } = DashType.None;
+        public DashType Dash { get; private set; }
 
+        [field: Title("Dash Data")]
         [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
         [field: SerializeField, Range(1, 30), LabelText("Length")]
-        public float DashLength { get; private set; } = 6;
+        public float DashLength { get; private set; }
 
         [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
         [field: SerializeField, Range(0.1f, 100), LabelText("Cooldown")]
-        public float DashCooldown { get; private set; } = 0.5f;
+        public float DashCooldown { get; private set; }
 
         #endregion
 
@@ -57,25 +58,25 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
 
         [field: FoldoutGroup("OBTAINING")]
         [field: SerializeField]
-        public ObtainingType Obtaining { get; private set; } = ObtainingType.None;
+        public ObtainingType Obtaining { get; private set; }
 
         [field: Title("Data")]
         [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Recruitment")]
         [field: SerializeField, Range(1, 10000)]
-        public int Cost { get; private set; } = 10;
+        public int Cost { get; private set; }
 
         [field: Title("Data")]
         [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Salvation")]
         [field: SerializeField, Range(0.001f, 1)]
-        public float Chance { get; private set; } = 0.5f;
+        public float Chance { get; private set; }
 
         [field: Title("Data")]
         [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Summon")]
         [field: SerializeField]
-        public List<ObtainingMaterial> Materials { get; private set; } = new();
+        public List<ObtainingMaterial> Materials { get; private set; }
 
         #endregion
-        
+
         [System.Serializable]
         public struct ObtainingMaterial
         {

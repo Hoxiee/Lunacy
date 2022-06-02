@@ -1,36 +1,50 @@
 ﻿using Game.Scripts.Gameplay.Units.Player.Character.States;
 using Kato.PxAnimator;
+using Mirror;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Zenject;
 
 namespace Game.Scripts.Gameplay.Units.Player.Character
 {
     [RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
-    public sealed class CharacterBehaviour : MonoBehaviour
+    public sealed class CharacterBehaviour : NetworkBehaviour
     {
         [field: SerializeField]
         public string Name { get; private set; } = string.Empty;
 
-        [field: SerializeField, BoxGroup("Stats", false)]
+        [field: BoxGroup("Stats", false), LabelText("Stats")]
+        [field: SerializeField]
         public CharacterBaseStats BaseStats { get; private set; } = new();
 
-        [field: SerializeField, BoxGroup("Info", false), LabelText("Info")]
+        [field: BoxGroup("Info", false), LabelText("Info")]
+        [field: SerializeField]
         public CharacterStats Stats { get; private set; } = new();
 
+        [field: FoldoutGroup("References")]
+        [field: SerializeField]
         internal PxAnimator Animator { get; private set; }
+
         internal CapsuleCollider2D Collider { get; private set; }
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
-        
+
+        #region States
+
         internal StandingState StandingState { get; private set; }
         internal WalkingState WalkingState { get; private set; }
+
+        #endregion
 
         private readonly StateMachine _stateMachine = new();
 
         private void Awake()
         {
+            if (Animator is null)
+            {
+                throw new UnityException("Missing reference to PxAnimator");
+            }
+
             Collider = GetComponent<CapsuleCollider2D>();
             Rigidbody = GetComponent<Rigidbody2D>();
         }
@@ -48,10 +62,11 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
             _stateMachine.Destroy();
         }
 
-        [Inject]
-        public void Construct(PlayerInput playerInput)
+        public void AddPlayerInput(PlayerInput input)
         {
-            Input = playerInput;
+            if (Input != null) return;
+            
+            Input = input;
         }
     }
 }
