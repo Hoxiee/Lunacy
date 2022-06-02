@@ -25,11 +25,11 @@ namespace Game.Scripts.Gameplay.Units.Player.Character
         [field: SerializeField, ReadOnly]
         internal float StaminaRegen { get; private set; }
 
-        [field: HorizontalGroup("Def"), HideLabel, SuffixLabel("cooldown", true)]
+        [field: HorizontalGroup("Def"), HideLabel, SuffixLabel("cd", true)]
         [field: SerializeField, ReadOnly]
         internal float DefRegenCooldown { get; private set; }
 
-        [field: HorizontalGroup("Stamina"), HideLabel, SuffixLabel("cooldown", true)]
+        [field: HorizontalGroup("Stamina"), HideLabel, SuffixLabel("cd", true)]
         [field: SerializeField, ReadOnly]
         internal float StaminaRegenCooldown { get; private set; }
     }

@@ -1782,6 +1782,8 @@ MonoBehaviour:
     <Stamina>k__BackingField: 5
     <DefRegen>k__BackingField: 5
     <StaminaRegen>k__BackingField: 2
+    <DefRegenCooldown>k__BackingField: 0
+    <StaminaRegenCooldown>k__BackingField: 0
 --- !u!1 &1278373821
 GameObject:
   m_ObjectHideFlags: 0
