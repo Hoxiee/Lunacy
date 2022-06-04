@@ -13,7 +13,7 @@
 
         internal void ChangeState(State newState)
         {
-            CurrentState.Exit();
+            CurrentState?.Exit();
             PreviousState = CurrentState;
             CurrentState = newState;
             CurrentState.Enter();
@@ -21,7 +21,7 @@
 
         internal void Destroy()
         {
-            CurrentState.Exit();
+            CurrentState?.Exit();
         }
     }
 }

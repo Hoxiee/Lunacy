@@ -3536,6 +3536,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[CONSOLE]'
       objectReference: {fileID: 0}
+    - target: {fileID: 1075323174373042652, guid: 143bfa221d1771940b79510e7972c43c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1075323174373042655, guid: 143bfa221d1771940b79510e7972c43c, type: 3}
       propertyPath: m_RootOrder
       value: 1
