@@ -1773,7 +1773,7 @@ MonoBehaviour:
     <DefRegen>k__BackingField: 5
     <StaminaRegen>k__BackingField: 2
     <Speed>k__BackingField: 1
-    <Dash>k__BackingField: 1
+    <Dash>k__BackingField: 0
     <DashLength>k__BackingField: 6
     <DashCooldown>k__BackingField: 0.5
     <Obtaining>k__BackingField: 1
