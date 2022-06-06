@@ -619,7 +619,6 @@ MonoBehaviour:
   _menus:
   - {fileID: 3485410102573626581, guid: 1744287984e145a488a44a158d842abc, type: 3}
   - {fileID: 8433842933908893326, guid: dc32240a12b91b0478377c45187ade3c, type: 3}
-  - {fileID: 6421441283621199056, guid: de477aed41c38c44ca722eeee46b499b, type: 3}
 --- !u!1 &740173898
 GameObject:
   m_ObjectHideFlags: 0
@@ -965,7 +964,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1038555314
 MonoBehaviour:
   m_ObjectHideFlags: 0

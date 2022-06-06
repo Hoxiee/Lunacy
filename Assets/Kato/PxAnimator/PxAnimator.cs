@@ -109,9 +109,9 @@ namespace Kato.PxAnimator
 #endif
         #endregion
 
-        public Action<PxAnimation> AnimationContinued, AnimationPaused, AnimationStarted, AnimationChanged, AnimationStopped;
-        public Action<int> FrameChanged;
-        public Action AnimationFinished;
+        public event Action<PxAnimation> AnimationContinued, AnimationPaused, AnimationStarted, AnimationChanged, AnimationStopped;
+        public event Action<int> FrameChanged;
+        public event Action AnimationFinished;
 
         protected virtual void Awake()
         {

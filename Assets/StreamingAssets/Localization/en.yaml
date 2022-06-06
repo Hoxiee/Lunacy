@@ -6,8 +6,7 @@ base.back: BACK
 # Base
 
 # Menu -> Main
-menu.main.button.singleplayer: SINGLEPLAYER
-menu.main.button.multiplayer: MULTIPLAYER
+menu.main.button.play: PLAY
 menu.main.button.settings: SETTINGS
 menu.main.button.exit: EXIT
 # Menu -> Main

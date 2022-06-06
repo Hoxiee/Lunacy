@@ -833,7 +833,7 @@ GameObject:
   - component: {fileID: 6421441283621199057}
   - component: {fileID: 6421441283621199056}
   m_Layer: 5
-  m_Name: Menu_SP_CharacterSelection
+  m_Name: Menu_CharacterSelection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

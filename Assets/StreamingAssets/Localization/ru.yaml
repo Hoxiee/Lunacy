@@ -6,8 +6,7 @@ base.back: НАЗАД
 # Base
 
 # Menu -> Main
-menu.main.button.singleplayer: ОДИНОЧНАЯ ИГРА
-menu.main.button.multiplayer: СЕТЕВАЯ ИГРА
+menu.main.button.play: ИГРАТЬ
 menu.main.button.settings: НАСТРОЙКИ
 menu.main.button.exit: ВЫХОД
 # Menu -> Main

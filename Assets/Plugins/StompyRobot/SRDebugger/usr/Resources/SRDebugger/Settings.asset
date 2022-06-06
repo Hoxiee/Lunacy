@@ -53,7 +53,7 @@ MonoBehaviour:
   _enableBackgroundTransparency: 1
   _collapseDuplicateLogEntries: 1
   _richTextInConsole: 1
-  _requireEntryCode: 1
+  _requireEntryCode: 0
   _requireEntryCodeEveryTime: 0
   _entryCode: 01000000030000000800000001000000
   _useDebugCamera: 0

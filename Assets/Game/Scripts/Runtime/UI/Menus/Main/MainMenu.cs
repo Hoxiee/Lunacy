@@ -1,5 +1,4 @@
 ﻿using Kato.MenuManagement;
-using Lunacy.UI.Menus.Character.Selection.MultiPlayer;
 using Lunacy.UI.Menus.Character.Selection.SinglePlayer;
 using Lunacy.UI.Menus.Settings;
 using UnityEditor;
@@ -18,14 +17,9 @@ namespace Lunacy.UI.Menus.Main
             _menuViewer = menuViewer;
         }
 
-        public void Button_SinglePlayer()
+        public void Button_Play()
         {
-            _menuViewer.Show<CharacterSinglePlayerSelectionMenu>(destroy: true);
-        }
-
-        public void Button_MultiPlayer()
-        {
-            _menuViewer.Show<CharacterMultiPlayerSelectionMenu>(destroy: true);
+            _menuViewer.Show<CharacterSelectionMenu>(destroy: true);
         }
 
         public void Button_Settings()
