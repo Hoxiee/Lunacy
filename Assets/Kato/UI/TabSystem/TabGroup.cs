@@ -7,7 +7,7 @@ namespace Kato.UI.TabSystem
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("Kato/UI/Tab System/Tab Group", 38)]
-    public class TabGroup : MonoBehaviour
+    public sealed class TabGroup : MonoBehaviour
     {
         [Header("General")]
         [SerializeField] private TabSelection tabSelection;
@@ -16,10 +16,10 @@ namespace Kato.UI.TabSystem
         [SerializeField] private bool allowOFF;
         
         [Header("Info")]
-        [SerializeField] private UI.TabSystem.TabButton selectedTab;
-        [SerializeField] private List<UI.TabSystem.TabButton> tabButtons = new();
+        [SerializeField] private TabButton selectedTab;
+        [SerializeField] private List<TabButton> tabButtons = new();
 
-        public UI.TabSystem.TabButton SelectedTab => selectedTab;
+        public TabButton SelectedTab => selectedTab;
 
         private void OnEnable()
         {
@@ -39,12 +39,12 @@ namespace Kato.UI.TabSystem
 
         private void Start()
         {
-            tabButtons = GetComponentsInChildren<UI.TabSystem.TabButton>().Where(tab => tab.gameObject.activeSelf).ToList();
+            tabButtons = GetComponentsInChildren<TabButton>().Where(tab => tab.gameObject.activeSelf).ToList();
             
             SelectFirstInteractableTab();
         }
 
-        public void Subscribe(UI.TabSystem.TabButton button)
+        public void Subscribe(TabButton button)
         {
             if (tabButtons.Contains(button) == false)
             {
@@ -118,7 +118,7 @@ namespace Kato.UI.TabSystem
             }
         }
 
-        public void SelectTab(UI.TabSystem.TabButton button)
+        public void SelectTab(TabButton button)
         {
             if (selectedTab == button)
             {
@@ -177,7 +177,7 @@ namespace Kato.UI.TabSystem
             }
         }
         
-        private void SelectTabIfInteractable(UI.TabSystem.TabButton tab)
+        private void SelectTabIfInteractable(TabButton tab)
         {
             if (selectedTab == null && tab.Interactable)
             {

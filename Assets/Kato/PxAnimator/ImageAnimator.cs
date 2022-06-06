@@ -8,7 +8,7 @@ namespace Kato.PxAnimator
 {
     [RequireComponent(typeof(Image))]
     [AddComponentMenu("Kato/Game/Animator/Px Image Animator", 36)]
-    public class ImageAnimator : PxAnimator
+    public sealed class ImageAnimator : PxAnimator
     {
         private Image _image;
         private Vector3 _position;

@@ -3,7 +3,7 @@ using Zenject;
 
 namespace Kato.MenuManagement
 {
-    public class MenuFactory : IMenuFactory
+    public sealed class MenuFactory : IMenuFactory
     {
         private readonly DiContainer _diContainer;
 

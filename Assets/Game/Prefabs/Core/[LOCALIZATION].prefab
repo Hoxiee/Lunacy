@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1323841357033450721}
   - component: {fileID: 1323841357033450722}
   m_Layer: 0
-  m_Name: '[LOCALIZATION]'
+  m_Name: '[Localization]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

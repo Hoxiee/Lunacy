@@ -8,7 +8,7 @@ namespace Kato.MenuManagement.Components
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Button))]
     [AddComponentMenu("Kato/UI/Menu/Components/Back Button", 38)]
-    public class ButtonMenuBack : MonoBehaviour
+    public sealed class ButtonMenuBack : MonoBehaviour
     {
         [SerializeField] private bool _activeInput;
         [SerializeField] private InputAction _inputBack;

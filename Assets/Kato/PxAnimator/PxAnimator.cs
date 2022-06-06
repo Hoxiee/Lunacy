@@ -117,6 +117,10 @@ namespace Kato.PxAnimator
         {
         }
 
+        protected virtual void Start()
+        {
+        }
+
         protected virtual void OnEnable()
         {
             if (CurrentAnimation == null) return;

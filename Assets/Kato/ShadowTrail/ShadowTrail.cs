@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Kato.ShadowTrail
 {
     [AddComponentMenu("Kato/Game/Shadow Trail", 36)]
-    public class ShadowTrail : MonoBehaviour
+    public sealed class ShadowTrail : MonoBehaviour
     {
         [Header("General")]
         [SerializeField] private bool _emitting;

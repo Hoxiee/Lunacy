@@ -1,0 +1,19 @@
+{
+    "name": "Lunacy.Runtime.Gameplay",
+    "rootNamespace": "Lunacy.Gameplay",
+    "references": [
+        "GUID:a8f486bfe6ca03246b5b5c9ccb8b466a",
+        "GUID:b26e8627c95347a45b193b5da4d496f6",
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:30817c1a0e6d646d99c048fc403f5979"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

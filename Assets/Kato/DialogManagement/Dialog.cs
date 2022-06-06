@@ -7,7 +7,7 @@ namespace Kato.DialogManagement
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RectTransform))]
-    public class Dialog : MonoBehaviour
+    public sealed class Dialog : MonoBehaviour
     {
         [Header("UI Components")]
         [SerializeField] private Text _headerText;

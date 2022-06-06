@@ -7,7 +7,7 @@ namespace Kato.PxAnimator
 {
     [RequireComponent(typeof(SpriteRenderer))]
     [AddComponentMenu("Kato/Game/Animator/Px Sprite Animator", 36)]
-    public class SpriteAnimator : PxAnimator
+    public sealed class SpriteAnimator : PxAnimator
     {
         private SpriteRenderer _spriteRenderer;
         private Vector3 _position;

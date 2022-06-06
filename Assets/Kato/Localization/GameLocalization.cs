@@ -13,7 +13,7 @@ namespace Kato.Localization
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("Kato/Game/Localization/Game Localization", 36)]
-    public class GameLocalization : MonoBehaviour
+    public sealed class GameLocalization : MonoBehaviour
     {
         private static GameLocalization _instance;
 
