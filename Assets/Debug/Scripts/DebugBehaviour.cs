@@ -8,8 +8,8 @@ namespace Debug.Scripts
     {
         private static DebugBehaviour _instance;
 
-        [SerializeField] private GameObject eventSystemPrefab;
-        
+        [SerializeField] private EventSystem eventSystemPrefab;
+
         public Canvas DebugCanvas { get; private set; }
 
         private void Awake()
@@ -27,8 +27,6 @@ namespace Debug.Scripts
                 Destroy(gameObject);
                 return;
             }
-
-            InstantiateEventSystemIfNotExists();
 
             SceneManager.activeSceneChanged += delegate { InstantiateEventSystemIfNotExists(); };
         }
