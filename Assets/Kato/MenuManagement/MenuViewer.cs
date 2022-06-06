@@ -72,27 +72,6 @@ namespace Kato.MenuManagement
             return null;
         }
 
-        public void Show<T>(bool remember = true, bool destroy = false) where T: Menu
-        {
-            foreach (var menu in _menus)
-            {
-                if (menu is not T) continue;
-
-                if (CurrentMenu != null)
-                {
-                    if (remember)
-                    {
-                        _history.Push(CurrentMenu);
-                    }
-
-                    if (destroy) DestroyCurrent();
-                    else HideCurrent();
-                }
-
-                ShowOrInstantiate(menu);
-            }
-        }
-
         public void Show(Menu menu, bool remember = true, bool destroy = false)
         {
             if (CurrentMenu != null)
@@ -109,14 +88,14 @@ namespace Kato.MenuManagement
             ShowOrInstantiate(menu);
         }
 
-        public bool Show(string menuName, bool remember = true, bool destroy = false)
+        public void Show(string menuName, bool remember = true, bool destroy = false)
         {
-            if (string.IsNullOrEmpty(menuName)) return false;
+            if (string.IsNullOrEmpty(menuName)) return;
 
             var menu = _menus.ToList().Find(m => 
                 string.Equals(m.GetType().Name, menuName, StringComparison.CurrentCultureIgnoreCase));
 
-            if (menu == null) return false;
+            if (menu == null) return;
 
             if (CurrentMenu != null)
             {
@@ -130,15 +109,40 @@ namespace Kato.MenuManagement
             }
 
             ShowOrInstantiate(menu);
+        }
 
-            return true;
+        public void Show(Type menuType, bool remember = true, bool destroy = false)
+        {
+            foreach (var menu in _menus)
+            {
+                if (menu.GetType() != menuType) continue;
+
+                if (CurrentMenu != null)
+                {
+                    if (remember)
+                    {
+                        _history.Push(CurrentMenu);
+                    }
+
+                    if (destroy) DestroyCurrent();
+                    else HideCurrent();
+                }
+
+                ShowOrInstantiate(menu);
+            }
+        }
+
+        public void Show<T>(bool remember = true, bool destroy = false) where T: Menu
+        {
+            Show(typeof(T), remember, destroy);
         }
 
         public void ShowLast(bool closeIfNot = false, bool destroy = false)
         {
             if (HasLast)
             {
-                Show(_history.Pop(), false);
+                Show(_history.Pop().GetType(), false);
+
                 return;
             }
 
