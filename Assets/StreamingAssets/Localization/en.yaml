@@ -21,5 +21,6 @@ menu.settings.tabs.sounds: SOUNDS
 # Menu -> Settings
 
 # Menu -> Character Selection
-menu.character_selection.menu_name: CHARACTER SELECTION
+menu.character.selection.menu_name: CHARACTER SELECTION
+menu.character.selection.online.menu_name: CHARACTER SELECTION (ONLINE)
 # Menu -> Character Selection
