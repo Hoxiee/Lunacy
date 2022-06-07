@@ -78,6 +78,14 @@ namespace Lunacy.Gameplay.Units.Player.Character
         #endregion
 
         [System.Serializable]
+        public static class AnimationNames
+        {
+            public const string Idle = "idle";
+            public const string Walk = "walk";
+            public const string Running = "running";
+        }
+
+        [System.Serializable]
         public struct ObtainingMaterial
         {
             [field: SerializeField] public string Id { get; private set; }
