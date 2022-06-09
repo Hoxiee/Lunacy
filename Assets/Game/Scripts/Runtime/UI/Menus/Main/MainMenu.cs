@@ -1,5 +1,5 @@
 ﻿using Kato.MenuManagement;
-using Lunacy.UI.Menus.Character.Selection.SinglePlayer;
+using Lunacy.UI.Menus.Character;
 using Lunacy.UI.Menus.Settings;
 using UnityEditor;
 using Zenject;

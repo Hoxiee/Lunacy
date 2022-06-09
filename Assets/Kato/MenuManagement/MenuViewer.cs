@@ -14,7 +14,6 @@ namespace Kato.MenuManagement
     {
 #if ODIN_INSPECTOR
         [SerializeField] private Menu _startingMenu;
-        [SerializeField] private Canvas _canvas;
         [SerializeField] private Menu[] _menus;
         
         [ShowInInspector, ReadOnly] private readonly List<Menu> _cachedMenus = new();
@@ -33,14 +32,14 @@ namespace Kato.MenuManagement
         public IEnumerable<Menu> Menus => _menus;
 
         private readonly Stack<Menu> _history = new();
-        private IMenuFactory _menuFactory;
+        private Factory _factory;
 
         [Inject]
-        public void Construct(IMenuFactory menuFactory)
+        public void Construct(Factory menuFactory)
         {
-            _menuFactory = menuFactory;
+            _factory = menuFactory;
         }
-        
+
         private void Start()
         {
             if (_startingMenu != null)
@@ -81,8 +80,7 @@ namespace Kato.MenuManagement
                     _history.Push(CurrentMenu);
                 }
 
-                if (destroy) DestroyCurrent();
-                else HideCurrent();
+                HideCurrent(destroy);
             }
             
             ShowOrInstantiate(menu);
@@ -104,8 +102,7 @@ namespace Kato.MenuManagement
                     _history.Push(CurrentMenu);
                 }
                 
-                if (destroy) DestroyCurrent();
-                else HideCurrent();
+                HideCurrent(destroy);
             }
 
             ShowOrInstantiate(menu);
@@ -124,8 +121,7 @@ namespace Kato.MenuManagement
                         _history.Push(CurrentMenu);
                     }
 
-                    if (destroy) DestroyCurrent();
-                    else HideCurrent();
+                    HideCurrent(destroy);
                 }
 
                 ShowOrInstantiate(menu);
@@ -150,26 +146,25 @@ namespace Kato.MenuManagement
             
             _history.Clear();
             
-            if (destroy) DestroyCurrent();
-            else HideCurrent();
+            HideCurrent(destroy);
         }
 
-        public void HideCurrent()
+        public void HideCurrent(bool destroy = false)
         {
             if (CurrentMenu == null) return;
 
-            CurrentMenu.Hide();
-            CurrentMenu = null;
-        }
-
-        public void DestroyCurrent()
-        {
-            if (CurrentMenu == null) return;
-
-            CurrentMenu.Hide();
-            _cachedMenus.Remove(CurrentMenu);
-            Destroy(CurrentMenu.gameObject);
-            CurrentMenu = null;
+            if (destroy)
+            {
+                CurrentMenu.Hide();
+                _cachedMenus.Remove(CurrentMenu);
+                Destroy(CurrentMenu.gameObject);
+                CurrentMenu = null;
+            }
+            else
+            {
+                CurrentMenu.Hide();
+                CurrentMenu = null;
+            }
         }
 
         private void ShowOrInstantiate(Menu menu)
@@ -181,11 +176,29 @@ namespace Kato.MenuManagement
             }
             else
             {
-                var menuObj = _menuFactory.Create(menu, _canvas);
+                var menuObj = _factory.Create(menu);
                 _cachedMenus.Add(menuObj);
 
                 CurrentMenu = menuObj;
                 CurrentMenu.Show();
+            }
+        }
+
+        // ReSharper disable once ClassNeverInstantiated.Global
+        public sealed class Factory
+        {
+            private readonly DiContainer _diContainer;
+            private readonly Canvas _canvas;
+            
+            public Factory(DiContainer diContainer, Canvas canvas)
+            {
+                _diContainer = diContainer;
+                _canvas = canvas;
+            }
+
+            public Menu Create(Menu menu)
+            {
+                return _diContainer.InstantiatePrefabForComponent<Menu>(menu, _canvas.transform);
             }
         }
     }

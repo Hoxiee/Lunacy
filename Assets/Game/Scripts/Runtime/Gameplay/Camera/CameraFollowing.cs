@@ -46,12 +46,14 @@ namespace Lunacy.Gameplay.Camera
         public void ChangeTarget(Transform newTarget)
         {
             if (newTarget == false) return;
-            
+
             Target = newTarget;
         }
 
         private void Follow()
         {
+            if (Target == false) return;
+
             transform.position =
                 Vector3.SmoothDamp(transform.position, Target.position + Offset, ref _velocity, SmoothTime);
         }
