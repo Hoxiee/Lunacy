@@ -20,12 +20,15 @@ namespace Lunacy.Gameplay.Units.Player
 
         public event Action<CharacterBehaviour> CharacterChanged;
 
+        private PlayerInput _input;
         private CharactersData _characters;
-
+        
         private CharacterBehaviour.Factory _characterFactory;
 
         private void Awake()
         {
+            _input = GetComponent<PlayerInput>();
+            
             LoadPlayerData();
         }
 
@@ -61,8 +64,8 @@ namespace Lunacy.Gameplay.Units.Player
             if (character == null) return false;
 
             CurrentCharacter = CurrentCharacter != null
-                ? _characterFactory.Create(character, CurrentCharacter.transform, transform)
-                : _characterFactory.Create(character, transform);
+                ? _characterFactory.Create(character, CurrentCharacter.transform, transform, _input)
+                : _characterFactory.Create(character, transform, _input);
 
             CharacterChanged?.Invoke(CurrentCharacter);
 

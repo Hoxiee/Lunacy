@@ -95,31 +95,30 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         public sealed class Factory
         {
             private readonly DiContainer _diContainer;
-            private readonly PlayerInput _input;
 
-            public Factory(DiContainer diContainer, PlayerInput input = null)
+            public Factory(DiContainer diContainer)
             {
                 _diContainer = diContainer;
-                _input = input;
             }
 
-            public CharacterBehaviour Create(CharacterBehaviour character, Transform parent)
+            public CharacterBehaviour Create(CharacterBehaviour character, Transform parent, 
+                PlayerInput input = null)
             {
-                var characterObject = _diContainer
-                    .InstantiatePrefabForComponent<CharacterBehaviour>(character, parent);
+                var characterObject = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
+                    character, parent);
                 
-                characterObject.AddPlayerInput(_input);
+                characterObject.AddPlayerInput(input);
             
                 return characterObject;
             }
 
-            public CharacterBehaviour Create(CharacterBehaviour character, Transform transform, Transform parent)
+            public CharacterBehaviour Create(CharacterBehaviour character, Transform transform, Transform parent,
+                PlayerInput input = null)
             {
-                var characterObject = _diContainer
-                    .InstantiatePrefabForComponent<CharacterBehaviour>(
-                        character, transform.position, transform.rotation, parent);
-                
-                characterObject.AddPlayerInput(_input);
+                var characterObject = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
+                    character, transform.position, transform.rotation, parent);
+
+                characterObject.AddPlayerInput(input);
 
                 return characterObject;
             }

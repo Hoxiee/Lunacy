@@ -1,7 +1,6 @@
 ﻿using Lunacy.Gameplay.Units.Player;
 using Lunacy.Gameplay.Units.Player.Characters;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Zenject;
 
 namespace Game.Scripts.Runtime.Installers
@@ -30,8 +29,7 @@ namespace Game.Scripts.Runtime.Installers
         {
             Container
                 .Bind<CharacterBehaviour.Factory>()
-                .AsSingle()
-                .WithArguments(_playerPrefab.GetComponent<PlayerInput>());
+                .AsSingle();
 
             Container
                 .Bind<CharactersData>()

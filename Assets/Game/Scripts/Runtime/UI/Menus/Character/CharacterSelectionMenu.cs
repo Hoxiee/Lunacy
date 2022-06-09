@@ -1,5 +1,7 @@
-﻿using Kato.MenuManagement;
+﻿using System.Linq;
+using Kato.MenuManagement;
 using Lunacy.Gameplay.Units.Player;
+using Lunacy.Gameplay.Units.Player.Characters;
 using Zenject;
 
 namespace Lunacy.UI.Menus.Character
@@ -17,6 +19,12 @@ namespace Lunacy.UI.Menus.Character
         {
             _menuViewer = menuViewer;
             _playerUnitFactory = playerUnitFactory;
+        }
+        
+        [Inject]
+        public void Construct(CharactersData characters)
+        {
+            _selectedCharacterId = characters.AllCharacters.First().ID;
         }
 
         private void Start()
