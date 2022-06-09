@@ -181,7 +181,7 @@ namespace Kato.PxAnimator
         {
             var anim = GetAnimationByName(animationName);
 
-            if (anim != null && anim.Clips.Count > 0)
+            if (anim != null && anim.Clips.Length > 0)
             {
                 CurrentAnimation = anim;
                 CurrentFrame = -1;
@@ -192,7 +192,7 @@ namespace Kato.PxAnimator
                 #if UNITY_EDITOR && ODIN_INSPECTOR
                 if (CurrentAnimation != null)
                 {
-                    _currentAnimationFrames = CurrentAnimation.Clips.Count;
+                    _currentAnimationFrames = CurrentAnimation.Clips.Length;
                 }
                 #endif
 
@@ -264,7 +264,10 @@ namespace Kato.PxAnimator
         {
             if (IncreaseFrame() == false) return;
 
-            RenderFrame(CurrentAnimation.Clips[CurrentFrame].Sprite, CurrentAnimation.Clips[CurrentFrame].Offset);
+            RenderFrame(
+                CurrentAnimation.Clips[CurrentFrame].Sprite,
+                CurrentAnimation.Clips[CurrentFrame].Offset,
+                CurrentAnimation.Clips[CurrentFrame].Size);
 
             if (CurrentFrame != NextFrame) return;
 
@@ -279,11 +282,11 @@ namespace Kato.PxAnimator
         {
             if (Animations.Count == 0) return false;
 
-            CurrentFrame = CurrentFrame < CurrentAnimation.Clips.Count - 1
+            CurrentFrame = CurrentFrame < CurrentAnimation.Clips.Length - 1
                 ? CurrentFrame + 1
                 : 0;
 
-            NextFrame = CurrentFrame < CurrentAnimation.Clips.Count - 1
+            NextFrame = CurrentFrame < CurrentAnimation.Clips.Length - 1
                 ? CurrentFrame + 1
                 : _isRepeated
                     ? 0
@@ -294,6 +297,6 @@ namespace Kato.PxAnimator
             return true;
         }
 
-        protected abstract void RenderFrame(Sprite frame, Vector2 offset);
+        protected abstract void RenderFrame(Sprite frame, Vector2 offset, Vector2 size);
     }
 }

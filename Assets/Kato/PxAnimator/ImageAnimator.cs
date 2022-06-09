@@ -21,10 +21,11 @@ namespace Kato.PxAnimator
             _position = _image.transform.localPosition;
         }
 
-        protected override void RenderFrame(Sprite frame, Vector2 offset)
+        protected override void RenderFrame(Sprite frame, Vector2 offset, Vector2 size)
         {
             _image.sprite = frame;
             _image.transform.localPosition = new Vector3(_position.x + offset.x, _position.y + offset.y);
+            if (size != Vector2.zero) _image.transform.localScale = new Vector3(size.x, size.y, 1);
         }
 
 #if UNITY_EDITOR && ODIN_INSPECTOR
