@@ -7,28 +7,28 @@ using UnityEngine.UI;
 namespace Debug.Scripts.Components
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Kato/DEBUG/Windows/Scene Manager", 38)]
-    public class DcSceneManager : MonoBehaviour
+    public class DcSceneSwitcher : MonoBehaviour
     {
         [Header("Components")]
-        [SerializeField] private RectTransform content;
-        [SerializeField] private Button buttonPrefab;
+        [SerializeField] private RectTransform _content;
+        [SerializeField] private Button _buttonPrefab;
 
-        private void OnEnable()
+        private void Awake()
         {
-            InstantiateButtons();
+            ManualButtonsUpdate();
         }
 
-        private void OnDisable()
+        public void ManualButtonsUpdate()
         {
             DestroyButtons();
+            InstantiateButtons();
         }
 
         private void InstantiateButtons()
         {
             for (var i = 0; i < SceneManager.sceneCount; i++)
             {
-                var sceneButton = Instantiate(buttonPrefab, content.transform);
+                var sceneButton = Instantiate(_buttonPrefab, _content.transform);
                 sceneButton.gameObject.SetActive(true);
 
                 var sceneName = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i));
@@ -47,7 +47,7 @@ namespace Debug.Scripts.Components
 
         private void DestroyButtons()
         {
-            foreach (var button in content.GetComponentsInChildren<Button>())
+            foreach (var button in _content.GetComponentsInChildren<Button>())
             {
                 Destroy(button.gameObject);
             }

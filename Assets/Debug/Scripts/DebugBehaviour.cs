@@ -8,7 +8,7 @@ namespace Debug.Scripts
     {
         private static DebugBehaviour _instance;
 
-        [SerializeField] private EventSystem eventSystemPrefab;
+        [SerializeField] private EventSystem _eventSystemPrefab;
 
         public Canvas DebugCanvas { get; private set; }
 
@@ -35,7 +35,7 @@ namespace Debug.Scripts
         {
             if (EventSystem.current == null)
             {
-                Instantiate(eventSystemPrefab);
+                Instantiate(_eventSystemPrefab);
             }
         }
     }

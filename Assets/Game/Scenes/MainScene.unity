@@ -213,7 +213,7 @@ Canvas:
   serializedVersion: 3
   m_RenderMode: 1
   m_Camera: {fileID: 816833609}
-  m_PlaneDistance: 5
+  m_PlaneDistance: 15
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
@@ -450,7 +450,7 @@ Canvas:
   serializedVersion: 3
   m_RenderMode: 1
   m_Camera: {fileID: 816833609}
-  m_PlaneDistance: 3
+  m_PlaneDistance: 10
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
@@ -989,10 +989,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2039324286118209901, guid: 5d4164d549b5da0418d864007cd9e527, type: 3}
-      propertyPath: eventSystemPrefab
-      value: 
-      objectReference: {fileID: 1278373824}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5d4164d549b5da0418d864007cd9e527, type: 3}
 --- !u!1 &1193526527
@@ -1215,7 +1211,7 @@ Canvas:
   serializedVersion: 3
   m_RenderMode: 1
   m_Camera: {fileID: 816833609}
-  m_PlaneDistance: 1
+  m_PlaneDistance: 5
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0

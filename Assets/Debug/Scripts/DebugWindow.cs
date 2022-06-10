@@ -1,30 +1,42 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-namespace Kato._Debug
+namespace Debug.Scripts
 {
     [RequireComponent(typeof(RectTransform))]
-    public class DebugWindow : MonoBehaviour, IPointerClickHandler
+    public class DebugWindow : MonoBehaviour, IPointerDownHandler
     {
-        [SerializeField] private string windowId;
-        [SerializeField] private bool singleInstance;
+        [field: SerializeField] public string Name { get; private set; }
+        
+        [Space] [SerializeField] private Graphic focusGraphic;
 
-        public string ID => windowId;
-        public bool SingleInstance => singleInstance;
-
-        public void OnPointerClick(PointerEventData eventData)
+        public void OnPointerDown(PointerEventData eventData)
         {
-            Focus();
+            if (eventData.pointerCurrentRaycast.gameObject == focusGraphic.gameObject)
+            {
+                Focus();
+            }
         }
 
-        public void Focus()
+        public void Open()
         {
-            transform.SetAsLastSibling();
+            gameObject.SetActive(true);
         }
 
         public void Close()
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
+        }
+
+        public void Toggle()
+        {
+            gameObject.SetActive(!gameObject.activeSelf);
+        }
+
+        private void Focus()
+        {
+            transform.SetAsLastSibling();
         }
     }
 }

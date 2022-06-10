@@ -20,7 +20,8 @@ namespace Lunacy.UI.Menus.Character
             _menuViewer = menuViewer;
             _playerUnitFactory = playerUnitFactory;
         }
-        
+
+        // TODO: Remove after adding functional
         [Inject]
         public void Construct(CharactersData characters)
         {
