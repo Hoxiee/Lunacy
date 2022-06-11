@@ -60,17 +60,17 @@ namespace Debug.Scripts.Components
         {
             if (full)
             {
-                if (!_viewerContainer.gameObject.activeSelf) OpenFull();
+                if (!_viewerContainer.gameObject.activeSelf) Open();
                 else Close();
             }
             else
             {
-                if (!_controlContainer.gameObject.activeSelf) OpenControl();
+                if (!_controlContainer.gameObject.activeSelf) OpenOnlyControl();
                 else Close();
             }
         }
 
-        public void OpenFull()
+        public void Open()
         {
             _viewerContainer.gameObject.SetActive(true);
             _controlContainer.gameObject.SetActive(true);
@@ -79,7 +79,7 @@ namespace Debug.Scripts.Components
             _controlContainer.DOAnchorPosX(0, .25f);
         }
 
-        public void OpenControl()
+        public void OpenOnlyControl()
         {
             _controlContainer.gameObject.SetActive(true);
             
