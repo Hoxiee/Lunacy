@@ -14,39 +14,35 @@ namespace Debug.Scripts.Components
     public class DcMenuViewer : MonoBehaviour
     {
         [Header("General")]
-        [SerializeField] private InputAction _toggleViewer = new();
-        [SerializeField] private InputAction _toggleControl = new();
-        [Space]
-        [SerializeField] private RectTransform _viewerContainer;
-        [SerializeField] private RectTransform _controlContainer;
+        [SerializeField] private InputAction _toggleContainer = new();
+        [Space] [SerializeField] private RectTransform _container;
         
         [Header("Components")]
         [SerializeField] private RectTransform _content;
         [SerializeField] private Button _buttonPrefab;
         
+        [Header("Additional")]
+        [SerializeField] private DcSceneSwitcher _sceneSwitcherContent;
+
         private MenuViewer _menuViewer;
-        
+
         private readonly InputAction _inputEscape = new();
 
         private const float DisabledPosition = 384;
 
         private void Awake()
         {
-            _viewerContainer.gameObject.SetActive(false);
-            _controlContainer.gameObject.SetActive(false);
+            _container.gameObject.SetActive(false);
 
-            _viewerContainer.anchoredPosition = _viewerContainer.anchoredPosition.WithX(DisabledPosition);
-            _controlContainer.anchoredPosition = _controlContainer.anchoredPosition.WithX(DisabledPosition);
+            _container.anchoredPosition = _container.anchoredPosition.WithX(DisabledPosition);
 
             _inputEscape.AddBinding("<Keyboard>/escape");
 
             _inputEscape.Enable();
-            _toggleViewer.Enable();
-            _toggleControl.Enable();
+            _toggleContainer.Enable();
 
             _inputEscape.started += delegate { Close(); };
-            _toggleViewer.performed += delegate { Toggle(); };
-            _toggleControl.performed += delegate { Toggle(false); };
+            _toggleContainer.performed += delegate { Toggle(); };
 
             SceneManager.sceneLoaded += delegate
             {
@@ -54,60 +50,6 @@ namespace Debug.Scripts.Components
 
                 ManualButtonsUpdate();
             };
-        }
-
-        public void Toggle(bool full = true)
-        {
-            if (full)
-            {
-                if (!_viewerContainer.gameObject.activeSelf) Open();
-                else Close();
-            }
-            else
-            {
-                if (!_controlContainer.gameObject.activeSelf) OpenOnlyControl();
-                else Close();
-            }
-        }
-
-        public void Open()
-        {
-            _viewerContainer.gameObject.SetActive(true);
-            _controlContainer.gameObject.SetActive(true);
-
-            _viewerContainer.DOAnchorPosX(0, .25f);
-            _controlContainer.DOAnchorPosX(0, .25f);
-        }
-
-        public void OpenOnlyControl()
-        {
-            _controlContainer.gameObject.SetActive(true);
-            
-            _controlContainer.DOAnchorPosX(0, .25f);
-            
-            CloseViewer();
-        }
-
-        public void Close()
-        {
-            CloseViewer();
-            CloseControl();
-        }
-
-        public void CloseViewer()
-        {
-            var tween =
-                _viewerContainer.DOAnchorPosX(DisabledPosition, .25f);
-            
-            tween.onComplete += () => _viewerContainer.gameObject.SetActive(false);
-        }
-
-        public void CloseControl()
-        {
-            var tween = 
-                _controlContainer.DOAnchorPosX(DisabledPosition, .25f);
-            
-            tween.onComplete += () => _controlContainer.gameObject.SetActive(false);
         }
 
         public void Button_CloseMenu()
@@ -128,6 +70,28 @@ namespace Debug.Scripts.Components
             }
         }
 
+        public void Toggle()
+        {
+            if (!_container.gameObject.activeSelf) Open();
+            else Close();
+        }
+
+        public void Open()
+        {
+            CloseAnotherUIs();
+            
+            _container.gameObject.SetActive(true);
+
+            _container.DOAnchorPosX(0, .25f);
+        }
+
+        public void Close()
+        {
+            var tween = _container.DOAnchorPosX(DisabledPosition, .25f);
+
+            tween.onComplete += () => _container.gameObject.SetActive(false);
+        }
+        
         public void ManualButtonsUpdate()
         {
             DestroyButtons();
@@ -135,6 +99,11 @@ namespace Debug.Scripts.Components
             if (_menuViewer == null) return;
 
             InstantiateButtons();
+        }
+        
+        private void CloseAnotherUIs()
+        {
+            if (_sceneSwitcherContent.gameObject.activeSelf) _sceneSwitcherContent.Close();
         }
 
         private void InstantiateButtons()

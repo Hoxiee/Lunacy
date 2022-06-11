@@ -83,7 +83,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8390226122955623016
 RectTransform:
   m_ObjectHideFlags: 0
@@ -91,13 +91,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 443205498666103482}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3302268015898121479}
-  m_Father: {fileID: 6300285172966051774}
+  m_Father: {fileID: 4696803982922101251}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -901,7 +901,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5921911466876991127
 RectTransform:
   m_ObjectHideFlags: 0
@@ -909,14 +909,14 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 983657014361184104}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6933218228906538984}
   - {fileID: 1199828065162854867}
-  m_Father: {fileID: 6300285172966051774}
+  m_Father: {fileID: 4696803982922101251}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1150,6 +1150,44 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _eventSystemPrefab: {fileID: 0}
+--- !u!1 &1493675558482466795
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4696803982922101251}
+  m_Layer: 10
+  m_Name: Container
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &4696803982922101251
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493675558482466795}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5921911466876991127}
+  - {fileID: 8390226122955623016}
+  m_Father: {fileID: 6300285172966051774}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2090564180341897368
 GameObject:
   m_ObjectHideFlags: 0
@@ -1617,7 +1655,7 @@ GameObject:
   - component: {fileID: 203076499577956692}
   - component: {fileID: 7755195400105511012}
   m_Layer: 10
-  m_Name: SceneViewer
+  m_Name: SceneSwitcher
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1656,8 +1694,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db9cf8ce9295bcf4482bcf9cd7f175ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _toggleContainer:
+    m_Name: Toggle Container
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 19bb3075-a1e0-4039-8cfd-fcc4569326ee
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: f7de8f68-1a80-4a5b-9fa7-933fd49b6a32
+      m_Path: <Keyboard>/tab
+      m_Interactions: MultiTap(tapCount=5)
+      m_Processors: 
+      m_Groups: 
+      m_Action: Toggle Container
+      m_Flags: 0
+    m_Flags: 0
+  _container: {fileID: 147398387714315255}
   _content: {fileID: 839868466118057553}
   _buttonPrefab: {fileID: 1893583160588320902}
+  _menuViewerContent: {fileID: 8767586627922167334}
 --- !u!1 &3613675041361640354
 GameObject:
   m_ObjectHideFlags: 0
@@ -3114,8 +3171,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5921911466876991127}
-  - {fileID: 8390226122955623016}
+  - {fileID: 4696803982922101251}
   m_Father: {fileID: 1318845873168303453}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3136,44 +3192,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b4be77c639a5d42ba1664e73f25cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _toggleViewer:
-    m_Name: Toggle Viewer
-    m_Type: 1
-    m_ExpectedControlType: Button
-    m_Id: 459f238b-fd5c-4ffb-987d-0e0b354a2a7d
+  _toggleContainer:
+    m_Name: Toggle Container
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 25ad0503-38a1-4db7-b418-431f5622c9af
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: b82045ac-5d6b-413a-8a62-c66e252bbef7
+      m_Id: 72040a88-1f79-42b9-8c2b-978442e38dd6
       m_Path: <Keyboard>/tab
-      m_Interactions: MultiTap
+      m_Interactions: SlowTap(duration=0.5)
       m_Processors: 
       m_Groups: 
-      m_Action: Toggle Viewer
+      m_Action: Toggle Container
       m_Flags: 0
     m_Flags: 0
-  _toggleControl:
-    m_Name: Toggle Control
-    m_Type: 1
-    m_ExpectedControlType: Button
-    m_Id: e08ee3ba-9970-4b28-8130-63ea3fbe8232
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 0fd81731-0d4a-4334-8124-2f9e66e4769e
-      m_Path: <Keyboard>/tab
-      m_Interactions: Hold
-      m_Processors: 
-      m_Groups: 
-      m_Action: Toggle Control
-      m_Flags: 0
-    m_Flags: 0
-  _viewerContainer: {fileID: 5921911466876991127}
-  _controlContainer: {fileID: 8390226122955623016}
+  _container: {fileID: 4696803982922101251}
   _content: {fileID: 1047907707748443908}
   _buttonPrefab: {fileID: 8589504506495089423}
+  _sceneSwitcherContent: {fileID: 7755195400105511012}
 --- !u!1 &5925315652526005303
 GameObject:
   m_ObjectHideFlags: 0
@@ -3288,12 +3327,12 @@ GameObject:
   m_Component:
   - component: {fileID: 147398387714315255}
   m_Layer: 10
-  m_Name: Viewer
+  m_Name: Container
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &147398387714315255
 RectTransform:
   m_ObjectHideFlags: 0
