@@ -1,5 +1,7 @@
 ﻿using Lunacy.Gameplay.Units.Player;
 using Lunacy.Gameplay.Units.Player.Characters;
+using Lunacy.Gameplay.Units.Player.Characters.Factories;
+using Lunacy.Gameplay.Units.Player.Factories;
 using UnityEngine;
 using Zenject;
 
@@ -20,7 +22,8 @@ namespace Game.Scripts.Runtime.Installers
         private void BindPlayer()
         {
             Container
-                .Bind<PlayerUnit.Factory>()
+                .Bind<IPlayerUnitFactory>()
+                .To<DefaultPlayerUnitFactory>()
                 .AsSingle()
                 .WithArguments(_playerPrefab);
         }
@@ -28,7 +31,8 @@ namespace Game.Scripts.Runtime.Installers
         private void BindCharacter()
         {
             Container
-                .Bind<CharacterBehaviour.Factory>()
+                .Bind<ICharacterFactory>()
+                .To<PlayableCharacterFactory>()
                 .AsSingle();
 
             Container

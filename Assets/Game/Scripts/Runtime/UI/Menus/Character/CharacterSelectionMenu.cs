@@ -2,6 +2,7 @@
 using Kato.MenuManagement;
 using Lunacy.Gameplay.Units.Player;
 using Lunacy.Gameplay.Units.Player.Characters;
+using Lunacy.Gameplay.Units.Player.Factories;
 using Zenject;
 
 namespace Lunacy.UI.Menus.Character
@@ -9,13 +10,13 @@ namespace Lunacy.UI.Menus.Character
     public sealed class CharacterSelectionMenu : Menu
     {
         private MenuViewer _menuViewer;
-        private PlayerUnit.Factory _playerUnitFactory;
+        private IPlayerUnitFactory _playerUnitFactory;
 
         private PlayerUnit _player;
         private string _selectedCharacterId;
 
         [Inject]
-        public void Construct(MenuViewer menuViewer, PlayerUnit.Factory playerUnitFactory)
+        public void Construct(MenuViewer menuViewer, IPlayerUnitFactory playerUnitFactory)
         {
             _menuViewer = menuViewer;
             _playerUnitFactory = playerUnitFactory;
@@ -30,7 +31,7 @@ namespace Lunacy.UI.Menus.Character
 
         private void Start()
         {
-            _player = _playerUnitFactory.Create(UnityEngine.Vector2.zero);
+            _player = _playerUnitFactory.CreateLocal(UnityEngine.Vector2.zero);
         }
 
         public void Button_Start()

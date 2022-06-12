@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Lunacy.Gameplay.Units.Player.Characters;
+using Lunacy.Gameplay.Units.Player.Characters.Factories;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,20 +21,21 @@ namespace Lunacy.Gameplay.Units.Player
 
         public event Action<CharacterBehaviour> CharacterChanged;
 
+        private Vector2 _spawnPoint;
         private PlayerInput _input;
         private CharactersData _characters;
         
-        private CharacterBehaviour.Factory _characterFactory;
+        private ICharacterFactory _characterFactory;
 
         private void Awake()
         {
             _input = GetComponent<PlayerInput>();
-            
+
             LoadPlayerData();
         }
 
         [Inject]
-        public void Construct(CharacterBehaviour.Factory characterFactory, CharactersData characters)
+        public void Construct(ICharacterFactory characterFactory, CharactersData characters)
         {
             _characterFactory = characterFactory;
             _characters = characters;
@@ -63,32 +65,19 @@ namespace Lunacy.Gameplay.Units.Player
 
             if (character == null) return false;
 
-            CurrentCharacter = CurrentCharacter != null
-                ? _characterFactory.Create(character, CurrentCharacter.transform, transform, _input)
-                : _characterFactory.Create(character, transform, _input);
+            var cachedCurrentCharacter = CurrentCharacter;
+            
+            if (CurrentCharacter != null) Destroy(CurrentCharacter.gameObject);
 
+            CurrentCharacter = cachedCurrentCharacter != null
+                ? _characterFactory.CreateLocal(
+                    character, cachedCurrentCharacter.transform.position, cachedCurrentCharacter.transform.rotation, transform, _input)
+                : _characterFactory.CreateLocal(
+                    character, _spawnPoint, Quaternion.identity, transform, _input);
+            
             CharacterChanged?.Invoke(CurrentCharacter);
 
             return true;
-        }
-
-        // ReSharper disable once ClassNeverInstantiated.Global
-        public sealed class Factory
-        {
-            private readonly DiContainer _diContainer;
-            private readonly PlayerUnit _playerUnitPrefab;
-
-            public Factory(DiContainer diContainer, PlayerUnit playerUnitPrefab)
-            {
-                _diContainer = diContainer;
-                _playerUnitPrefab = playerUnitPrefab;
-            }
-
-            public PlayerUnit Create(Vector2 at)
-            {
-                return _diContainer.InstantiatePrefabForComponent<PlayerUnit>(
-                    _playerUnitPrefab, at, Quaternion.identity, null);
-            }
         }
     }
 }

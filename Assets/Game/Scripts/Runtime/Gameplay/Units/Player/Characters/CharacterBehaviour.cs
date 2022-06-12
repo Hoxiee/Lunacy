@@ -4,7 +4,6 @@ using Mirror;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Zenject;
 
 namespace Lunacy.Gameplay.Units.Player.Characters
 {
@@ -84,44 +83,11 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             _stateMachine.CurrentState?.FixedUpdate();
         }
 
-        private void AddPlayerInput(PlayerInput input)
+        public void SetPlayerInput(PlayerInput input)
         {
             if (Input != null || input == null) return;
             
             Input = input;
-        }
-
-        // ReSharper disable once ClassNeverInstantiated.Global
-        public sealed class Factory
-        {
-            private readonly DiContainer _diContainer;
-
-            public Factory(DiContainer diContainer)
-            {
-                _diContainer = diContainer;
-            }
-
-            public CharacterBehaviour Create(CharacterBehaviour character, Transform parent, 
-                PlayerInput input = null)
-            {
-                var characterObject = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
-                    character, parent);
-                
-                characterObject.AddPlayerInput(input);
-            
-                return characterObject;
-            }
-
-            public CharacterBehaviour Create(CharacterBehaviour character, Transform transform, Transform parent,
-                PlayerInput input = null)
-            {
-                var characterObject = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
-                    character, transform.position, transform.rotation, parent);
-
-                characterObject.AddPlayerInput(input);
-
-                return characterObject;
-            }
         }
     }
 }
