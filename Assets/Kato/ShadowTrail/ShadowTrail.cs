@@ -55,6 +55,7 @@ namespace Kato.ShadowTrail
 
             shadow.transform.localScale = transform.localScale;
             shadow.transform.position = _spriteRenderer.transform.position * shadow.transform.localScale.x;
+            shadow.drawMode = _spriteRenderer.drawMode;
             shadow.sprite = _spriteRenderer.sprite;
             shadow.size = _spriteRenderer.size;
             shadow.color = _color;
