@@ -5,16 +5,7 @@ namespace Lunacy.Core.Systems.Module
 {
     public sealed class ModuleResolver<TModule> where TModule: class, IModule
     {
-        public List<IModule> Modules { get; private set; }
-
-        public ModuleResolver()
-        {
-        }
-
-        public ModuleResolver(GameObject gameObject)
-        {
-            FetchFromChildren(gameObject);
-        }
+        public List<TModule> Modules { get; private set; } = new();
 
         public TConcrete Resolve<TConcrete>() where TConcrete: class, IModule
         {
@@ -39,10 +30,12 @@ namespace Lunacy.Core.Systems.Module
             Modules.Add(module);
         }
 
-        private void FetchFromChildren(GameObject gameObject)
+        public void FetchFromChildren(GameObject gameObject)
         {
             foreach (var module in gameObject.GetComponentsInChildren<TModule>())
             {
+                if (module == null) continue;
+                
                 module.Init();
                 Modules.Add(module);
             }

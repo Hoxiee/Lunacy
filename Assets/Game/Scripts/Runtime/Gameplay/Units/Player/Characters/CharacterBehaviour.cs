@@ -82,7 +82,8 @@ namespace Lunacy.Gameplay.Units.Player.Characters
                 return;
             }
 
-            ModuleResolver = new ModuleResolver<CharacterModule>(gameObject);
+            ModuleResolver = new ModuleResolver<CharacterModule>();
+            ModuleResolver.FetchFromChildren(gameObject);
             Debug.Log("After resolving");
 
             StandingState = new StandingState(this, _stateMachine);
