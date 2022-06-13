@@ -62,13 +62,13 @@ namespace Kato.ShadowTrail
 
             if (SmoothAttenuation == false)
             {
-                Destroy(shadow, _destroyTime);
+                Destroy(shadow.gameObject, _destroyTime);
             }
             else
             {
                 var tween = shadow.DOFade(0f, _destroyTime);
                 
-                tween.onComplete += () => Destroy(shadow);
+                tween.onComplete += () => Destroy(shadow.gameObject);
             }
         }
     }
