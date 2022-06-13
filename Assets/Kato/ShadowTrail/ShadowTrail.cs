@@ -20,6 +20,7 @@ namespace Kato.ShadowTrail
         [SerializeField] private SpriteRenderer _spriteRenderer;
 
         private Vector2 _latestPosition = Vector2.zero;
+        private GameObject _pool = new("Shadow Pool");
 
         private void Awake()
         {
@@ -50,7 +51,7 @@ namespace Kato.ShadowTrail
 
         private void SpawnShadow()
         {
-            var shadow = Instantiate(_shadowPrefab, transform.position, transform.rotation)
+            var shadow = Instantiate(_shadowPrefab, transform.position, transform.rotation, _pool.transform)
                 .GetComponent<SpriteRenderer>();
 
             shadow.transform.localScale = transform.localScale;
