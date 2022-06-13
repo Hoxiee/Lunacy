@@ -78,13 +78,11 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             if (!IsPlayable)
             {
                 Animator.StartAnimation(CharacterConst.Animations.Idle);
-                Debug.Log("Non playable");
                 return;
             }
 
             ModuleResolver = new ModuleResolver<CharacterModule>();
             ModuleResolver.FetchFromChildren(gameObject);
-            Debug.Log("After resolving");
 
             StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);

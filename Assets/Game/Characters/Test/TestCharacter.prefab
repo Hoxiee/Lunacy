@@ -123,7 +123,7 @@ MonoBehaviour:
   _color: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 0.5019608}
   _distanceBetweenShadows: 0.2
   _destroyTime: 0.175
-  _shadowPrefab: {fileID: 0}
+  _shadowPrefab: {fileID: 8467591062516488370, guid: 7ec087b968efd1f41982d2df7de68834, type: 3}
   _spriteRenderer: {fileID: 6196298105072573320}
 --- !u!114 &3866401530834639849
 MonoBehaviour:
