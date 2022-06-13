@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 6196298105072573334}
   - component: {fileID: 6196298105072573320}
   - component: {fileID: 6196298105072573321}
+  - component: {fileID: 8105451993109774140}
+  - component: {fileID: 3866401530834639849}
   - component: {fileID: 4751054167511475001}
   m_Layer: 0
   m_Name: Visual
@@ -104,6 +106,37 @@ MonoBehaviour:
   <Animations>k__BackingField:
   - {fileID: 11400000, guid: c26f1fa275011d643bf46a766695fac8, type: 2}
   - {fileID: 11400000, guid: 9f61efe9150e4a0498307ed6afbf37cf, type: 2}
+--- !u!114 &8105451993109774140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6196298105072573335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d815fbe3fa5ea42bed3ad7df291da2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Emitting: 0
+  SmoothAttenuation: 1
+  _color: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 0.5019608}
+  _distanceBetweenShadows: 0.2
+  _destroyTime: 0.175
+  _shadowPrefab: {fileID: 0}
+  _spriteRenderer: {fileID: 6196298105072573320}
+--- !u!114 &3866401530834639849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6196298105072573335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fd1e1c1c3e64965977737cdac634899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &4751054167511475001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,7 +168,7 @@ GameObject:
   - component: {fileID: 6196298105702965533}
   - component: {fileID: 6196298105702965534}
   m_Layer: 0
-  m_Name: Character
+  m_Name: TestCharacter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

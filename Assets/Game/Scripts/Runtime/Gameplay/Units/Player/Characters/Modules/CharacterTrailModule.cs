@@ -1,0 +1,26 @@
+﻿using Kato.ShadowTrail;
+using UnityEngine;
+
+namespace Lunacy.Gameplay.Units.Player.Characters.Modules
+{
+    [RequireComponent(typeof(ShadowTrail))]
+    public sealed class CharacterTrailModule : CharacterModule
+    {
+        internal ShadowTrail Trail { get; private set; }
+
+        public override void Init()
+        {
+            Trail = GetComponent<ShadowTrail>();
+        }
+
+        public void EnableTrail()
+        {
+            Trail.Emitting = true;
+        }
+
+        public void DisableTrail()
+        {
+            Trail.Emitting = false;
+        }
+    }
+}

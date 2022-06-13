@@ -1,5 +1,7 @@
 ﻿using Kato.PxAnimator;
-using Lunacy.Gameplay.Units.Player.Characters.States;
+using Lunacy.Core.Systems.Module;
+using Lunacy.Gameplay.Units.Player.Characters.StateMachine;
+using Lunacy.Gameplay.Units.Player.Characters.StateMachine.States;
 using Mirror;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -10,6 +12,8 @@ namespace Lunacy.Gameplay.Units.Player.Characters
     [RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
     public sealed class CharacterBehaviour : NetworkBehaviour
     {
+        #region Inspector
+        
         [field: SerializeField]
         public string ID { get; private set; } = string.Empty;
 
@@ -22,29 +26,44 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         [field: BoxGroup("Info", false), LabelText("Info")]
         [field: SerializeField]
-        public CharacterStats Stats { get; private set; } = new();
+        public CharacterStats Stats { get; private set; }
 
         [field: FoldoutGroup("References")]
         [field: SerializeField]
         internal PxAnimator Animator { get; private set; }
 
+        #endregion
+
+        internal ModuleResolver<CharacterModule> ModuleResolver { get; private set; }
+
         internal CapsuleCollider2D Collider { get; private set; }
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
 
-        #region States
-
         internal StandingState StandingState { get; private set; }
         internal WalkingState WalkingState { get; private set; }
+        internal DashingState DashingState { get; private set; }
+        
+        private readonly CharacterStateMachine _stateMachine = new();
+        private float _cooldownBetweenDash;
 
-        #endregion
+        public bool IsPlayable => Input == null;
+        public bool HasDef => BaseStats.Def > 0;
+        public bool HasDash => BaseStats.Dash != CharacterBaseStats.DashType.None;
+        public bool IsAlive => Stats.Hp > 0;
+        public bool IsDead => Stats.Hp <= 0;
+        public bool CanDash => HasDash && Stats.Stamina > 0 && _cooldownBetweenDash <= 0;
 
-        private readonly StateMachine _stateMachine = new();
-
+#if UNITY_EDITOR
+        [FoldoutGroup("DEBUG")]
+        [Sirenix.OdinInspector.ShowInInspector, ReadOnly] 
+        private CharacterState CurrentState => _stateMachine.CurrentState;
+#endif
+        
         private void Awake()
         {
             ID = ID.ToLower();
-            
+
             if (Animator is null)
             {
                 throw new UnityException("Missing reference to PxAnimator");
@@ -56,11 +75,13 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         private void Start()
         {
-            if (Input == null)
+            if (!IsPlayable)
             {
-                Animator.StartAnimation(CharacterConst.IdleAnimation);
+                Animator.StartAnimation(CharacterConst.Animations.Idle);
                 return;
             }
+
+            ModuleResolver = new ModuleResolver<CharacterModule>(gameObject);
 
             StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
@@ -83,9 +104,14 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             _stateMachine.CurrentState?.FixedUpdate();
         }
 
+        private void LateUpdate()
+        {
+            _stateMachine.CurrentState?.LateUpdate();
+        }
+
         public void SetPlayerInput(PlayerInput input)
         {
-            if (Input != null || input == null) return;
+            if (!IsPlayable || input == null) return;
             
             Input = input;
         }

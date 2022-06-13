@@ -1,17 +1,17 @@
-﻿namespace Lunacy.Gameplay.Units.Player.Characters
+﻿namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine
 {
-    public sealed class StateMachine
+    public sealed class CharacterStateMachine
     {
-        internal State CurrentState { get; private set; }
-        internal State PreviousState { get; private set; }
+        internal CharacterState CurrentState { get; private set; }
+        internal CharacterState PreviousState { get; private set; }
 
-        internal void Init(State initState)
+        internal void Init(CharacterState initState)
         {
             CurrentState = initState;
             CurrentState.Enter();
         }
 
-        internal void ChangeState(State newState)
+        internal void ChangeState(CharacterState newState)
         {
             CurrentState?.Exit();
             PreviousState = CurrentState;

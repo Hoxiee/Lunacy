@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Lunacy.Gameplay.Units.Player.Characters
 {
     [System.Serializable]
-    public struct CharacterBaseStats
+    public class CharacterBaseStats
     {
         #region Foldout Group -> DATA
 
@@ -78,14 +78,6 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         #endregion
 
         [System.Serializable]
-        public static class AnimationNames
-        {
-            public const string Idle = "idle";
-            public const string Walk = "walk";
-            public const string Running = "running";
-        }
-
-        [System.Serializable]
         public struct ObtainingMaterial
         {
             [field: SerializeField] public string Id { get; private set; }
@@ -106,5 +98,12 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             Salvation,
             Summon
         }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (Def == 0 && DefRegen > 0) DefRegen = 0;
+        }
+#endif
     }
 }

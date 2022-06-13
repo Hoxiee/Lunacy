@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Lunacy.Gameplay.Units.Player.Characters
 {
     [System.Serializable]
-    public struct CharacterStats
+    public class CharacterStats
     {
         [field: SerializeField, ReadOnly]
         internal int Hp { get; private set; }
