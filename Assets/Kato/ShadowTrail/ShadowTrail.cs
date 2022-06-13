@@ -16,11 +16,11 @@ namespace Kato.ShadowTrail
         [SerializeField] private float _destroyTime = 0.175f;
 
         [Header("Components")]
+        [SerializeField] private Transform _shadowPool;
         [SerializeField] private GameObject _shadowPrefab;
         [SerializeField] private SpriteRenderer _spriteRenderer;
 
         private Vector2 _latestPosition = Vector2.zero;
-        private GameObject _pool;
 
         private void Awake()
         {
@@ -32,7 +32,10 @@ namespace Kato.ShadowTrail
                 throw new UnityException("ShadowTrail couldn't work without SpriteRenderer");
             }
 
-            _pool = new GameObject("Shadow Pool");
+            if (_shadowPool == null)
+            {
+                _shadowPool = new GameObject("Shadow Pool").transform;
+            }
         }
 
         private void LateUpdate()
@@ -51,9 +54,10 @@ namespace Kato.ShadowTrail
             SpawnShadow();
         }
 
+        // TODO: Optimize. Make object pool without Instantiating in every frame
         private void SpawnShadow()
         {
-            var shadow = Instantiate(_shadowPrefab, transform.position, transform.rotation, _pool.transform)
+            var shadow = Instantiate(_shadowPrefab, transform.position, transform.rotation, _shadowPool)
                 .GetComponent<SpriteRenderer>();
 
             shadow.transform.localScale = transform.localScale;
