@@ -57,8 +57,10 @@ namespace Kato.ShadowTrail
                 .GetComponent<SpriteRenderer>();
 
             shadow.transform.localScale = transform.localScale;
-            shadow.transform.position = _spriteRenderer.transform.position * shadow.transform.localScale.x;
+            shadow.transform.position = _spriteRenderer.transform.position;
             shadow.drawMode = _spriteRenderer.drawMode;
+            shadow.flipX = _spriteRenderer.flipX;
+            shadow.flipY = _spriteRenderer.flipY;
             shadow.sprite = _spriteRenderer.sprite;
             shadow.size = _spriteRenderer.size;
             shadow.color = _color;
