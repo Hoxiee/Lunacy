@@ -20,7 +20,7 @@ namespace Kato.ShadowTrail
         [SerializeField] private SpriteRenderer _spriteRenderer;
 
         private Vector2 _latestPosition = Vector2.zero;
-        private GameObject _pool = new("Shadow Pool");
+        private GameObject _pool;
 
         private void Awake()
         {
@@ -31,6 +31,8 @@ namespace Kato.ShadowTrail
             {
                 throw new UnityException("ShadowTrail couldn't work without SpriteRenderer");
             }
+
+            _pool = new GameObject("Shadow Pool");
         }
 
         private void LateUpdate()
