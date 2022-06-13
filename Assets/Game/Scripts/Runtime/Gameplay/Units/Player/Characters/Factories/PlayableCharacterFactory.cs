@@ -13,15 +13,15 @@ namespace Lunacy.Gameplay.Units.Player.Characters.Factories
         {
             _diContainer = diContainer;
         }
-        
+
         public CharacterBehaviour CreateLocal(CharacterBehaviour characterPrefab, Vector3 position, Quaternion rotation,
             Transform parent, PlayerInput input)
         {
             var character = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
                 characterPrefab, position, rotation, parent);
-            
+
             character.SetPlayerInput(input);
-            
+
             return character;
         }
 

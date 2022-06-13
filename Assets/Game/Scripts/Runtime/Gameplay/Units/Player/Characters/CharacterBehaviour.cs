@@ -47,7 +47,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         private readonly CharacterStateMachine _stateMachine = new();
         private float _cooldownBetweenDash;
 
-        public bool IsPlayable => Input == null;
+        public bool IsPlayable => Input != null;
         public bool HasDef => BaseStats.Def > 0;
         public bool HasDash => BaseStats.Dash != CharacterBaseStats.DashType.None;
         public bool IsAlive => Stats.Hp > 0;
@@ -78,10 +78,12 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             if (!IsPlayable)
             {
                 Animator.StartAnimation(CharacterConst.Animations.Idle);
+                Debug.Log("Non playable");
                 return;
             }
 
             ModuleResolver = new ModuleResolver<CharacterModule>(gameObject);
+            Debug.Log("After resolving");
 
             StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
@@ -111,7 +113,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         public void SetPlayerInput(PlayerInput input)
         {
-            if (!IsPlayable || input == null) return;
+            if (Input != null || input == null) return;
             
             Input = input;
         }
