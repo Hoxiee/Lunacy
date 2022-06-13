@@ -54,12 +54,6 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         public bool IsDead => Stats.Hp <= 0;
         public bool CanDash => HasDash && Stats.Stamina > 0 && _cooldownBetweenDash <= 0;
 
-#if UNITY_EDITOR
-        [FoldoutGroup("DEBUG")]
-        [Sirenix.OdinInspector.ShowInInspector, ReadOnly] 
-        private CharacterState CurrentState => _stateMachine.CurrentState;
-#endif
-        
         private void Awake()
         {
             ID = ID.ToLower();
