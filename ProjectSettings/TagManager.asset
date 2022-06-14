@@ -7,7 +7,6 @@ TagManager:
   - CanvasUI
   - MobileOnly
   - StandaloneOnly
-  - DebugOnly
   layers:
   - Default
   - TransparentFX
@@ -44,6 +43,9 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Trail
+    uniqueID: 412304557
     locked: 0
   - name: Character
     uniqueID: 1243359991
