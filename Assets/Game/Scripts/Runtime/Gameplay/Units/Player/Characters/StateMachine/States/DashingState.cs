@@ -6,7 +6,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
     public sealed class DashingState : CharacterState
     {
         private float _currentDashingTime = DefaultDashingTime;
-        private Vector2 _direction = Vector2.right;
+        private Vector2 _direction;
 
         private readonly CharacterTrailModule _characterTrail;
 
@@ -21,6 +21,11 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Dash);
 
+            _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
+                ? Character.Rigidbody.velocity.normalized
+                : new Vector2((int)Character.Direction, 0);
+            _direction *= Character.BaseStats.DashLength;
+            
             if (Character.BaseStats.TrailEmittingIf is CharacterBaseStats.TrailCondition.Always or
                 CharacterBaseStats.TrailCondition.OnDash)
             {

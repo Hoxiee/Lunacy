@@ -43,13 +43,24 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 
         internal override void FixedUpdate()
         {
-            Move();
-        }
-
-        private void Move()
-        {
             var velocity = Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
             
+            Flip(velocity);
+            Move(velocity);
+        }
+
+        private void Flip(Vector2 velocity)
+        {
+            if (velocity.x != 0)
+            {
+                Character.Flip(velocity.x > 0
+                    ? CharacterBehaviour.CharacterDirection.Right
+                    : CharacterBehaviour.CharacterDirection.Left);
+            }
+        }
+
+        private void Move(Vector2 velocity)
+        {
             Character.Rigidbody.velocity = velocity * (Character.BaseStats.Speed * SpeedModifier);
             
             if (velocity.magnitude > 0) return;

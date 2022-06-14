@@ -3,6 +3,7 @@ using Lunacy.Core.Systems.Module;
 using Lunacy.Gameplay.Units.Player.Characters.StateMachine;
 using Lunacy.Gameplay.Units.Player.Characters.StateMachine.States;
 using Mirror;
+using Redcode.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -39,6 +40,8 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         internal CapsuleCollider2D Collider { get; private set; }
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
+
+        internal CharacterDirection Direction { get; private set; }
 
         internal StandingState StandingState { get; private set; }
         internal WalkingState WalkingState { get; private set; }
@@ -111,7 +114,13 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             
             Input = input;
         }
-        
+
+        public void Flip(CharacterDirection direction)
+        {
+            Direction = direction;
+            transform.SetLocalScaleX((int)Direction);
+        }
+
         public enum CharacterDirection
         {
             Left = -1,
