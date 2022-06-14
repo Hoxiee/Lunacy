@@ -22,7 +22,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.Factories
 
             character.SetPlayerInput(input);
 
-            if (NetworkManager.singleton.isNetworkActive)
+            if (NetworkManager.singleton != null && NetworkManager.singleton.isNetworkActive)
             {
                 NetworkServer.Spawn(character.gameObject);
             }

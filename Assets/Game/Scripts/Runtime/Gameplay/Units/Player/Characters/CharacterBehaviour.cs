@@ -43,7 +43,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         internal StandingState StandingState { get; private set; }
         internal WalkingState WalkingState { get; private set; }
         internal DashingState DashingState { get; private set; }
-        
+
         private readonly CharacterStateMachine _stateMachine = new();
         private float _cooldownBetweenDash;
 
@@ -80,6 +80,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
             StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
+            DashingState = new DashingState(this, _stateMachine);
 
             _stateMachine.Init(StandingState);
         }
@@ -109,6 +110,12 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             if (Input != null || input == null) return;
             
             Input = input;
+        }
+        
+        public enum CharacterDirection
+        {
+            Left = -1,
+            Right = 1,
         }
     }
 }

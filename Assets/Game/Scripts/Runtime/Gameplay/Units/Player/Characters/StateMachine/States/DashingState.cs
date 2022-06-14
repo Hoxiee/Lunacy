@@ -5,30 +5,38 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 {
     public sealed class DashingState : CharacterState
     {
-        private float _currentDashingTime;
-        private Vector2 _direction;
+        private float _currentDashingTime = DefaultDashingTime;
+        private Vector2 _direction = Vector2.right;
 
-        private CharacterTrailModule _characterTrail;
+        private readonly CharacterTrailModule _characterTrail;
 
         private const float DefaultDashingTime = .2f;
 
         public DashingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
-            Character.ModuleResolver.Resolve<CharacterTrailModule>();
+            _characterTrail = Character.ModuleResolver.Resolve<CharacterTrailModule>();
         }
 
         internal override void Enter()
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Dash);
 
-            _characterTrail.EnableTrail();
+            if (Character.BaseStats.TrailEmittingIf is CharacterBaseStats.TrailCondition.Always or
+                CharacterBaseStats.TrailCondition.OnDash)
+            {
+                _characterTrail.EnableTrail();
+            }
         }
 
         internal override void Exit()
         {
             Character.Animator.StopAnimation();
             
-            _characterTrail.DisableTrail();
+            if (Character.BaseStats.TrailEmittingIf is CharacterBaseStats.TrailCondition.Always or 
+                CharacterBaseStats.TrailCondition.OnDash)
+            {
+                _characterTrail.DisableTrail();
+            }
         }
 
         internal override void FixedUpdate()

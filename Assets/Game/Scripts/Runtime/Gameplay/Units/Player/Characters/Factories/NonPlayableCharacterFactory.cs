@@ -20,7 +20,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.Factories
             var character = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
                 characterPrefab, position, rotation, parent);
 
-            if (NetworkManager.singleton.isNetworkActive)
+            if (NetworkManager.singleton != null && NetworkManager.singleton.isNetworkActive)
             {
                 NetworkServer.Spawn(character.gameObject);
             }

@@ -20,7 +20,7 @@ namespace Lunacy.Gameplay.Units.Player.Factories
             var playerUnit = _diContainer.InstantiatePrefabForComponent<PlayerUnit>(
                 _playerUnitPrefab, at, Quaternion.identity, null);
 
-            if (NetworkManager.singleton.isNetworkActive)
+            if (NetworkManager.singleton != null && NetworkManager.singleton.isNetworkActive)
             {
                 NetworkServer.Spawn(playerUnit.gameObject);
             }

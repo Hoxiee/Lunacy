@@ -77,6 +77,14 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         #endregion
 
+        #region Foldout Group -> VISUAL
+
+        [field: FoldoutGroup("VISUAL")]
+        [field: SerializeField, EnumToggleButtons]
+        public TrailCondition TrailEmittingIf { get; private set; }
+
+        #endregion
+
         [System.Serializable]
         public struct ObtainingMaterial
         {
@@ -97,6 +105,15 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             Recruitment,
             Salvation,
             Summon
+        }
+
+        public enum TrailCondition
+        {
+            None,
+            Always,
+            OnWalk,
+            OnDash,
+            OnAttack,
         }
 
 #if UNITY_EDITOR
