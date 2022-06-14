@@ -31,7 +31,7 @@ namespace Lunacy.UI.Menus.Character
 
         private void Start()
         {
-            _player = _playerUnitFactory.CreateLocal(UnityEngine.Vector2.zero);
+            _player = _playerUnitFactory.Create(UnityEngine.Vector2.zero);
         }
 
         public void Button_Start()

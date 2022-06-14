@@ -14,7 +14,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.Factories
             _diContainer = diContainer;
         }
 
-        public CharacterBehaviour CreateLocal(CharacterBehaviour characterPrefab, Vector3 position, Quaternion rotation,
+        public CharacterBehaviour Create(CharacterBehaviour characterPrefab, Vector3 position, Quaternion rotation,
             Transform parent, PlayerInput input)
         {
             var character = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
@@ -22,30 +22,18 @@ namespace Lunacy.Gameplay.Units.Player.Characters.Factories
 
             character.SetPlayerInput(input);
 
+            if (NetworkManager.singleton.isNetworkActive)
+            {
+                NetworkServer.Spawn(character.gameObject);
+            }
+
             return character;
         }
 
-        public CharacterBehaviour CreateNetwork(CharacterBehaviour characterPrefab, Vector3 position, Quaternion rotation,
-            Transform parent, PlayerInput input)
+        public CharacterBehaviour Create(CharacterBehaviour characterPrefab, Transform parent,
+            PlayerInput input)
         {
-            var character = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
-                characterPrefab, position, rotation, parent);
-            
-            character.SetPlayerInput(input);
-            
-            NetworkServer.Spawn(character.gameObject);
-            
-            return character;
-        }
-
-        public CharacterBehaviour CreateLocal(CharacterBehaviour characterPrefab, Transform parent, PlayerInput input)
-        {
-            return CreateLocal(characterPrefab, Vector3.zero, Quaternion.identity, parent, input);
-        }
-
-        public CharacterBehaviour CreateNetwork(CharacterBehaviour characterPrefab, Transform parent, PlayerInput input)
-        {
-            return CreateNetwork(characterPrefab, Vector3.zero, Quaternion.identity, parent, input);
+            return Create(characterPrefab, Vector3.zero, Quaternion.identity, parent, input);
         }
     }
 }

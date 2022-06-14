@@ -70,9 +70,9 @@ namespace Lunacy.Gameplay.Units.Player
             if (CurrentCharacter != null) Destroy(CurrentCharacter.gameObject);
 
             CurrentCharacter = cachedCurrentCharacter != null
-                ? _characterFactory.CreateLocal(
+                ? _characterFactory.Create(
                     character, cachedCurrentCharacter.transform.position, cachedCurrentCharacter.transform.rotation, transform, _input)
-                : _characterFactory.CreateLocal(
+                : _characterFactory.Create(
                     character, _spawnPoint, Quaternion.identity, transform, _input);
             
             CharacterChanged?.Invoke(CurrentCharacter);

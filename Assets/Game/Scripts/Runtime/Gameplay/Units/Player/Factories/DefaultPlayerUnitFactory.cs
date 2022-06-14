@@ -15,20 +15,15 @@ namespace Lunacy.Gameplay.Units.Player.Factories
             _playerUnitPrefab = playerUnitPrefab;
         }
 
-        public PlayerUnit CreateLocal(Vector2 at)
+        public PlayerUnit Create(Vector2 at)
         {
             var playerUnit = _diContainer.InstantiatePrefabForComponent<PlayerUnit>(
                 _playerUnitPrefab, at, Quaternion.identity, null);
 
-            return playerUnit;
-        }
-
-        public PlayerUnit CreateNetwork(Vector2 at)
-        {
-            var playerUnit = _diContainer.InstantiatePrefabForComponent<PlayerUnit>(
-                _playerUnitPrefab, at, Quaternion.identity, null);
-
-            NetworkServer.Spawn(playerUnit.gameObject);
+            if (NetworkManager.singleton.isNetworkActive)
+            {
+                NetworkServer.Spawn(playerUnit.gameObject);
+            }
 
             return playerUnit;
         }
