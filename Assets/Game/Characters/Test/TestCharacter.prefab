@@ -126,7 +126,7 @@ MonoBehaviour:
   _timeBetweenShadowSpawn: 0.1
   _startingShadowsInPool: 10
   _maxShadowsInPool: 50
-  _getFromParent: 1
+  _useParentFromParent: 0
   _poolParentObject: {fileID: 6196298105702965530}
   _shadowPrefab: {fileID: 8467591062516488370, guid: 7ec087b968efd1f41982d2df7de68834, type: 3}
   _spriteRenderer: {fileID: 6196298105072573320}
