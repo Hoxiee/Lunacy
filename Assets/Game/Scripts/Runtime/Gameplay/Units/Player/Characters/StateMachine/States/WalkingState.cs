@@ -8,11 +8,11 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
     {
         private const float SpeedModifier = 10f;
 
-        private readonly CharacterTrailModule _characterTrail;
+        private readonly TrailCharacterModule _characterTrail;
         
         public WalkingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
-            _characterTrail = Character.ModuleResolver.Resolve<CharacterTrailModule>();
+            _characterTrail = Character.ModuleResolver.Resolve<TrailCharacterModule>();
         }
 
         internal override void Enter()

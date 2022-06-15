@@ -8,13 +8,13 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         private float _currentDashingTime = DefaultDashingTime;
         private Vector2 _direction;
 
-        private readonly CharacterTrailModule _characterTrail;
+        private readonly TrailCharacterModule _characterTrail;
 
         private const float DefaultDashingTime = .2f;
 
         public DashingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
-            _characterTrail = Character.ModuleResolver.Resolve<CharacterTrailModule>();
+            _characterTrail = Character.ModuleResolver.Resolve<TrailCharacterModule>();
         }
 
         internal override void Enter()

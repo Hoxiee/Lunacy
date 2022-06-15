@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Lunacy.Gameplay.Units.Player.Characters.Modules
 {
     [RequireComponent(typeof(ShadowTrail))]
-    public sealed class CharacterTrailModule : CharacterModule
+    public sealed class TrailCharacterModule : CharacterModule
     {
         internal ShadowTrail Trail { get; private set; }
 
