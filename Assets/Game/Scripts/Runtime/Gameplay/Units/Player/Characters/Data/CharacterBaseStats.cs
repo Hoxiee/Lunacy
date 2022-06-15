@@ -80,7 +80,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         [field: FoldoutGroup("VISUAL")]
         [field: SerializeField]
-        public TrailCondition EmittingTrailIf { get; private set; }
+        public TrailCondition EmitTrailIf { get; private set; }
 
         #endregion
 
