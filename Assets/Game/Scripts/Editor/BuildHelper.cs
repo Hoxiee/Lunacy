@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Editor
 {
-    public class BuildHelper : MonoBehaviour
+    public sealed class BuildHelper : MonoBehaviour
     {
         [MenuItem("Build/Windows 64 bit")]
         public static void BuildWindows64()
