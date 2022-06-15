@@ -213,15 +213,15 @@ MonoBehaviour:
     <Stamina>k__BackingField: 5
     <DefRegen>k__BackingField: 5
     <StaminaRegen>k__BackingField: 2
-    <Speed>k__BackingField: 0.5
+    <Speed>k__BackingField: 0.6
     <Dash>k__BackingField: 1
-    <DashLength>k__BackingField: 6
+    <DashLength>k__BackingField: 4
     <DashCooldown>k__BackingField: 0.5
     <Obtaining>k__BackingField: 1
     <Cost>k__BackingField: 10
     <Chance>k__BackingField: 0.5
     <Materials>k__BackingField: []
-    <TrailEmittingIf>k__BackingField: 1
+    <TrailEmittingIf>k__BackingField: 3
   <Stats>k__BackingField:
     <Hp>k__BackingField: 5
     <Def>k__BackingField: 5
