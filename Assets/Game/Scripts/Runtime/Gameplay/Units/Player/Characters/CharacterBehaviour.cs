@@ -23,15 +23,15 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         [field: BoxGroup("Stats", false), LabelText("Stats")]
         [field: SerializeField]
-        public CharacterBaseStats BaseStats { get; private set; }
+        public CharacterBaseStats BaseStats { get; private set; } = new();
 
         [field: BoxGroup("Info", false), LabelText("Info")]
         [field: SerializeField]
-        public CharacterStats Stats { get; private set; }
+        public CharacterStats Stats { get; private set; } = new();
 
         [field: FoldoutGroup("References")]
         [field: SerializeField]
-        internal PxAnimator Animator { get; private set; }
+        internal PxAnimator Animator { get; private set; } = null;
 
         #endregion
 
