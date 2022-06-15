@@ -42,8 +42,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         [field: FoldoutGroup("MOVEMENT"), PropertySpace]
         [field: SerializeField]
         public DashType Dash { get; private set; }
-
-        [field: Title("Dash Data")]
+        
         [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
         [field: SerializeField, Range(1, 30), LabelText("Length")]
         public float DashLength { get; private set; }
