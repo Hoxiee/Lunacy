@@ -26,10 +26,6 @@ namespace Kato.PxAnimator
 
         #region Foldout Group -> ANIMATION
 
-        [field: FoldoutGroup("ANIMATION")]
-        [field: SerializeField]
-        private bool initAnimation;
-
         [field: FoldoutGroup("ANIMATION"), InlineEditor(InlineEditorObjectFieldModes.Foldout)]
         [field: SerializeField]
         public List<PxAnimation> Animations { get; private set; } = new();
