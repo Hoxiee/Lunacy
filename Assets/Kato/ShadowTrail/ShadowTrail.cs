@@ -52,7 +52,7 @@ namespace Kato.ShadowTrail
 
         [FoldoutGroup("Components")]
         [SerializeField]
-        private bool _getFromParent;
+        private bool _useParentFromParent;
 
         [FoldoutGroup("Components")]
         [SerializeField]
@@ -72,9 +72,9 @@ namespace Kato.ShadowTrail
         public bool SmoothAttenuation;
 
         [Header("Config")]
-        [SerializeField] private ShadowSpawnType _spawnType;
+        [SerializeField] private SpawnType _spawnType;
         [SerializeField] private Color _color = new Color32(128, 128, 128, 128);
-        [SerializeField] private float _distanceBetweenShadows = 0.2f;
+        [SerializeField] private float _distanceBetweenShadowSpawn = 0.2f;
         [SerializeField] private float _timeBetweenShadowSpawn = 0.1f;
         [SerializeField] private float _lifeTime = 0.175f;
 
@@ -83,7 +83,7 @@ namespace Kato.ShadowTrail
         [SerializeField, Range(1, 1000)] private int _maxShadowsInPool = 50;
 
         [Header("Components")]
-        [SerializeField] private bool _getFromParent;
+        [SerializeField] private bool _useParentFromParent;
         [SerializeField] private Transform _poolParentObject;
         [SerializeField] private GameObject _shadowPrefab;
         [SerializeField] private SpriteRenderer _spriteRenderer;
@@ -168,7 +168,7 @@ namespace Kato.ShadowTrail
 
             if (cachedPoolParentObject != null)
             {
-                _poolParentObject.parent = _getFromParent ? cachedPoolParentObject.parent : cachedPoolParentObject;
+                _poolParentObject.parent = _useParentFromParent ? cachedPoolParentObject.parent : cachedPoolParentObject;
             }
 
             _shadowPool = new ObjectPool<GameObject>(
