@@ -45,7 +45,6 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         {
             var velocity = Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
             
-            Flip(velocity);
             Move(velocity);
         }
 
@@ -62,9 +61,11 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         private void Move(Vector2 velocity)
         {
             Character.Rigidbody.velocity = velocity * (Character.BaseStats.Speed * SpeedModifier);
-            
+
+            Flip(velocity);
+
             if (velocity.magnitude > 0) return;
-            
+
             StateMachine.ChangeState(Character.StandingState);
         }
 

@@ -30,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 6196298105072573335}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 5, y: 4.9999995, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6196298105702965530}
@@ -56,7 +56,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -74,8 +74,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1243359991
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: e0eab2fea8c906b4bbccf15d8e0bb7f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -213,7 +213,7 @@ MonoBehaviour:
     <Stamina>k__BackingField: 5
     <DefRegen>k__BackingField: 5
     <StaminaRegen>k__BackingField: 2
-    <Speed>k__BackingField: 1
+    <Speed>k__BackingField: 0.5
     <Dash>k__BackingField: 1
     <DashLength>k__BackingField: 6
     <DashCooldown>k__BackingField: 0.5
@@ -221,7 +221,7 @@ MonoBehaviour:
     <Cost>k__BackingField: 10
     <Chance>k__BackingField: 0.5
     <Materials>k__BackingField: []
-    <TrailEmittingIf>k__BackingField: 3
+    <TrailEmittingIf>k__BackingField: 1
   <Stats>k__BackingField:
     <Hp>k__BackingField: 5
     <Def>k__BackingField: 5

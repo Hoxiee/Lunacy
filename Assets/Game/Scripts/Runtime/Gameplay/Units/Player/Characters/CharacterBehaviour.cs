@@ -41,7 +41,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
 
-        internal CharacterDirection Direction { get; private set; }
+        internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
 
         internal StandingState StandingState { get; private set; }
         internal WalkingState WalkingState { get; private set; }
@@ -118,7 +118,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         public void Flip(CharacterDirection direction)
         {
             Direction = direction;
-            transform.SetLocalScaleX((int)Direction);
+            Animator.transform.SetLocalScaleX(Mathf.Abs(Animator.transform.localScale.x) * (float)Direction);
         }
 
         public enum CharacterDirection
