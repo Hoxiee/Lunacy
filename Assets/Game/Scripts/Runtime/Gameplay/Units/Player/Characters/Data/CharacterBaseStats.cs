@@ -111,8 +111,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             None,
             Always,
             OnWalk,
-            OnDash,
-            OnAttack,
+            OnDash
         }
 
 #if UNITY_EDITOR
