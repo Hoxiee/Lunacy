@@ -1,25 +1,98 @@
-﻿using DG.Tweening;
+﻿using System;
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Pool;
+#if ODIN_INSPECTOR
+using Sirenix.OdinInspector;
+#endif
 
 namespace Kato.ShadowTrail
 {
     [AddComponentMenu("Kato/Game/Shadow Trail", 36)]
     public sealed class ShadowTrail : MonoBehaviour
     {
+        #region Inspector
+
+        #if ODIN_INSPECTOR
+        [FoldoutGroup("General")]
+        public bool Emitting; 
+
+        [FoldoutGroup("General")]
+        public bool SmoothAttenuation;
+
+        [Title("Base")]
+        [FoldoutGroup("Config")]
+        [SerializeField] 
+        private Color _color = new Color32(128, 128, 128, 128);
+
+        [FoldoutGroup("Config")]
+        [SerializeField, Range(0.01f, 10f)] 
+        private float _lifeTime = 0.175f;
+
+        [Title("Spawn type")]
+        [FoldoutGroup("Config")]
+        [SerializeField, EnumToggleButtons]
+        private SpawnType _spawnType;
+
+        [FoldoutGroup("Config")]
+        [SerializeField, Range(0.1f, 1f), ShowIf("@_spawnType == SpawnType.Distance"), LabelText("Distance Between Shadows")] 
+        private float _distanceBetweenShadowSpawn = 0.2f;
+
+        [FoldoutGroup("Config")]
+        [SerializeField, Range(0.01f, 10f), ShowIf("@_spawnType == SpawnType.Time"), LabelText("Time Between Shadows")]
+        private float _timeBetweenShadowSpawn = 0.1f;
+
+        [FoldoutGroup("Object Pool")]
+        [SerializeField, Range(1, 1000)]
+        private int _startingShadowsInPool = 10;
+        
+        [FoldoutGroup("Object Pool")]
+        [SerializeField, Range(1, 1000)]
+        private int _maxShadowsInPool = 50;
+
+        [FoldoutGroup("Components")]
+        [SerializeField]
+        private bool _getFromParent;
+
+        [FoldoutGroup("Components")]
+        [SerializeField]
+        private Transform _poolParentObject;
+
+        [FoldoutGroup("Components")]
+        [SerializeField, Required]
+        private GameObject _shadowPrefab;
+
+        [FoldoutGroup("Components")]
+        [SerializeField]
+        private SpriteRenderer _spriteRenderer;
+
+        #else
         [Header("General")]
         public bool Emitting;
         public bool SmoothAttenuation;
 
         [Header("Config")]
+        [SerializeField] private ShadowSpawnType _spawnType;
         [SerializeField] private Color _color = new Color32(128, 128, 128, 128);
         [SerializeField] private float _distanceBetweenShadows = 0.2f;
-        [SerializeField] private float _destroyTime = 0.175f;
+        [SerializeField] private float _timeBetweenShadowSpawn = 0.1f;
+        [SerializeField] private float _lifeTime = 0.175f;
+
+        [Header("Object Pool")]
+        [SerializeField, Range(1, 1000)] private int _startingShadowsInPool = 10;
+        [SerializeField, Range(1, 1000)] private int _maxShadowsInPool = 50;
 
         [Header("Components")]
-        [SerializeField] private Transform _shadowPool;
+        [SerializeField] private bool _getFromParent;
+        [SerializeField] private Transform _poolParentObject;
         [SerializeField] private GameObject _shadowPrefab;
         [SerializeField] private SpriteRenderer _spriteRenderer;
+        #endif
+        
+        #endregion
 
+        private ObjectPool<GameObject> _shadowPool;
+        private float _remainingTime;
         private Vector2 _latestPosition = Vector2.zero;
 
         private void Awake()
@@ -32,52 +105,94 @@ namespace Kato.ShadowTrail
                 throw new UnityException("ShadowTrail couldn't work without SpriteRenderer");
             }
 
-            if (_shadowPool == null)
-            {
-                _shadowPool = new GameObject("Shadow Pool").transform;
-            }
+            SetUpShadowPool();
+        }
+
+        private void OnDestroy()
+        {
+            _shadowPool.Dispose();
         }
 
         private void LateUpdate()
         {
-            SpawnShadowIfNeeded();
-        }
-
-        private void SpawnShadowIfNeeded()
-        {
             if (Emitting == false) return;
 
-            if (Vector2.Distance(_latestPosition, transform.position) < _distanceBetweenShadows) return;
+            switch (_spawnType)
+            {
+                case SpawnType.Distance:
+                    SpawnShadowWithDistance();
+                    break;
+                case SpawnType.Time:
+                    SpawnShadowWithTime();
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+
+        private void SpawnShadowWithDistance()
+        {
+            if (Vector2.Distance(_latestPosition, transform.position) < _distanceBetweenShadowSpawn) return;
 
             _latestPosition = transform.position;
 
             SpawnShadow();
         }
 
-        // TODO: Optimize. Make object pool without Instantiating in every frame
+        private void SpawnShadowWithTime()
+        {
+            if ((_remainingTime -= Time.deltaTime) > 0) return;
+            
+            _remainingTime = _timeBetweenShadowSpawn;
+
+            SpawnShadow();
+        }
+
         private void SpawnShadow()
         {
-            var shadow = Instantiate(_shadowPrefab, transform.position, transform.rotation, _shadowPool)
-                .GetComponent<SpriteRenderer>();
+            var shadow = _shadowPool.Get().GetComponent<SpriteRenderer>();
 
-            shadow.transform.localScale = transform.localScale;
-            shadow.transform.position = _spriteRenderer.transform.position;
-            shadow.drawMode = _spriteRenderer.drawMode;
-            shadow.flipX = _spriteRenderer.flipX;
-            shadow.sprite = _spriteRenderer.sprite;
-            shadow.size = _spriteRenderer.size;
-            shadow.color = _color;
+            SetShadowValues(shadow);
 
             if (SmoothAttenuation == false)
-            {
-                Destroy(shadow.gameObject, _destroyTime);
-            }
+                _shadowPool.Release(shadow.gameObject);
             else
+                shadow.DOFade(0f, _lifeTime).onComplete += () => _shadowPool.Release(shadow.gameObject);
+        }
+
+        private void SetUpShadowPool()
+        {
+            var cachedPoolParentObject = _poolParentObject;
+
+            _poolParentObject = new GameObject("Shadow Pool").transform;
+
+            if (cachedPoolParentObject != null)
             {
-                var tween = shadow.DOFade(0f, _destroyTime);
-                
-                tween.onComplete += () => Destroy(shadow.gameObject);
+                _poolParentObject.parent = _getFromParent ? cachedPoolParentObject.parent : cachedPoolParentObject;
             }
+
+            _shadowPool = new ObjectPool<GameObject>(
+                () => Instantiate(_shadowPrefab, _poolParentObject),
+                obj => obj.SetActive(true), 
+                obj => obj.SetActive(false),
+                Destroy, false, _startingShadowsInPool, _maxShadowsInPool);
+        }
+
+        private void SetShadowValues(SpriteRenderer shadowRenderer)
+        {
+            shadowRenderer.transform.localScale = _spriteRenderer.transform.localScale;
+            shadowRenderer.transform.position = _spriteRenderer.transform.position;
+            shadowRenderer.drawMode = _spriteRenderer.drawMode;
+            shadowRenderer.flipX = _spriteRenderer.flipX;
+            shadowRenderer.sprite = _spriteRenderer.sprite;
+            shadowRenderer.size = _spriteRenderer.size;
+            shadowRenderer.color = _color;
+        }
+
+        private enum SpawnType
+        {
+            Distance,
+            Time,
         }
     }
 }

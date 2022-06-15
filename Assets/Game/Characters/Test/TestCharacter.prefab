@@ -102,7 +102,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <AnimationSpeed>k__BackingField: 1
   <AnimationFramerate>k__BackingField: 4
-  initAnimation: 0
   <Animations>k__BackingField:
   - {fileID: 11400000, guid: c26f1fa275011d643bf46a766695fac8, type: 2}
   - {fileID: 11400000, guid: 9f61efe9150e4a0498307ed6afbf37cf, type: 2}
@@ -121,9 +120,14 @@ MonoBehaviour:
   Emitting: 0
   SmoothAttenuation: 1
   _color: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 0.5019608}
-  _distanceBetweenShadows: 0.2
-  _destroyTime: 0.175
-  _shadowPool: {fileID: 0}
+  _lifeTime: 0.175
+  _spawnType: 0
+  _distanceBetweenShadowSpawn: 0.2
+  _timeBetweenShadowSpawn: 0.1
+  _startingShadowsInPool: 10
+  _maxShadowsInPool: 50
+  _getFromParent: 1
+  _poolParentObject: {fileID: 6196298105702965530}
   _shadowPrefab: {fileID: 8467591062516488370, guid: 7ec087b968efd1f41982d2df7de68834, type: 3}
   _spriteRenderer: {fileID: 6196298105072573320}
 --- !u!114 &3866401530834639849

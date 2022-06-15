@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+
 #if ODIN_INSPECTOR
 using Sirenix.OdinInspector;
 #endif
@@ -10,8 +11,9 @@ namespace Kato.PxAnimator
     [DisallowMultipleComponent]
     public abstract class PxAnimator : MonoBehaviour
     {
-        #region Properies
-#if ODIN_INSPECTOR
+        #region Inspector Odin
+        
+        #if ODIN_INSPECTOR
         #region Foldout Group -> GENERAL
         
         [field: FoldoutGroup("GENERAL")]
@@ -64,7 +66,14 @@ namespace Kato.PxAnimator
         public int NextFrame { get; private set; }
         
         #endregion
-#else
+        #endif
+        
+        #endregion
+        
+        #region Inspector Unity
+        
+        #if !ODIN_INSPECTOR
+
         #region Group -> GENERAL
         
         [field: Header("GENERAL")]
@@ -102,13 +111,18 @@ namespace Kato.PxAnimator
         #endregion
         
         private int _currentAnimationFrames;
-#endif
+        #endif
+        
         #endregion
 
+        #region Events
+        
         public event Action<PxAnimation> AnimationContinued, AnimationPaused, AnimationStarted, AnimationChanged, AnimationStopped;
         public event Action<int> FrameChanged;
         public event Action AnimationFinished;
 
+        #endregion
+        
         protected virtual void Awake()
         {
         }
