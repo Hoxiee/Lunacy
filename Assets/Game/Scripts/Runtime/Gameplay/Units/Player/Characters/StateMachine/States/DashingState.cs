@@ -26,7 +26,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
                 : new Vector2((int)Character.Direction, 0);
             _direction *= Character.BaseStats.DashLength;
             
-            if (Character.BaseStats.TrailEmittingIf is CharacterBaseStats.TrailCondition.Always or
+            if (Character.BaseStats.EmittingTrailIf is CharacterBaseStats.TrailCondition.Always or
                 CharacterBaseStats.TrailCondition.OnDash)
             {
                 _characterTrail.EnableTrail();
@@ -37,7 +37,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         {
             Character.Animator.StopAnimation();
             
-            if (Character.BaseStats.TrailEmittingIf is CharacterBaseStats.TrailCondition.Always or 
+            if (Character.BaseStats.EmittingTrailIf is CharacterBaseStats.TrailCondition.Always or 
                 CharacterBaseStats.TrailCondition.OnDash)
             {
                 _characterTrail.DisableTrail();
