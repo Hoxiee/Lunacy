@@ -7,12 +7,24 @@ namespace Game.Scripts.Editor
     {
         #region Framerate region
         
+        [MenuItem("Lunacy/Framerate/5")]
+        public static void Set5FPS()
+        {
+            Application.targetFrameRate = 5;
+        }
+
+        [MenuItem("Lunacy/Framerate/14")]
+        public static void Set14FPS()
+        {
+            Application.targetFrameRate = 14;
+        }
+
         [MenuItem("Lunacy/Framerate/30")]
         public static void Set30FPS()
         {
             Application.targetFrameRate = 30;
         }
-        
+
         [MenuItem("Lunacy/Framerate/60")]
         public static void Set60FPS()
         {
