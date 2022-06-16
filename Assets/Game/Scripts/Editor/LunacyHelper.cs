@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Editor
 {
-    public sealed class LunacyHelper
+    public static class LunacyHelper
     {
         #region Framerate region
         
