@@ -1,9 +1,8 @@
 using UnityEditor;
-using UnityEngine;
 
 namespace Game.Scripts.Editor
 {
-    public sealed class BuildHelper : MonoBehaviour
+    public static class BuildHelper
     {
         [MenuItem("Build/Windows 64 bit")]
         public static void BuildWindows64()
