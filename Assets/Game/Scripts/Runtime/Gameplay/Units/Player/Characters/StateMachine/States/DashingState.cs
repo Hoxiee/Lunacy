@@ -10,7 +10,6 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         private Vector2 _direction;
 
         private readonly TrailCharacterModule _characterTrail;
-        private readonly int _barrierLayerMask = LayerMask.GetMask("FantomBarrier");
         private readonly List<Collider2D> _ignoringShadowBarriers = new();
 
         private const float DefaultDashingTime = .2f;
@@ -72,7 +71,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
                 Character.Collider.transform.position,
                 _direction.normalized,
                 Character.BaseStats.DashLength,
-                _barrierLayerMask);
+                Character.BaseStats.DashIgnoringLayerMask);
 
             if (barrierHits.Length == 0) return;
 

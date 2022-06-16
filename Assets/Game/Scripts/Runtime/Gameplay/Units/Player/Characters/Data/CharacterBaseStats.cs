@@ -43,13 +43,17 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         [field: SerializeField]
         public DashType Dash { get; private set; }
         
-        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
+        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash != DashType.None")]
         [field: SerializeField, Range(1, 30), LabelText("Length")]
         public float DashLength { get; private set; }
 
-        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.Dash")]
+        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash != DashType.None")]
         [field: SerializeField, Range(0.1f, 100), LabelText("Cooldown")]
         public float DashCooldown { get; private set; }
+
+        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.FantomDash")]
+        [field: SerializeField, LabelText("Ignoring Layer Mask")]
+        public LayerMask DashIgnoringLayerMask { get; private set; } = LayerMask.GetMask("FantomBarrier");
 
         #endregion
 
