@@ -53,7 +53,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.FantomDash")]
         [field: SerializeField, LabelText("Ignoring Layer Mask")]
-        public LayerMask DashIgnoringLayerMask { get; private set; } = LayerMask.GetMask("FantomBarrier");
+        public LayerMask DashIgnoringLayerMask { get; private set; }
 
         #endregion
 
