@@ -94,7 +94,8 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         public enum DashType
         {
             None,
-            Dash
+            Dash,
+            FantomDash
         }
 
         public enum ObtainingType

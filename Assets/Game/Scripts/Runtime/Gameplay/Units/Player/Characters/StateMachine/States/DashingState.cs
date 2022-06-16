@@ -1,4 +1,5 @@
-﻿using Lunacy.Gameplay.Units.Player.Characters.Modules;
+﻿using System.Collections.Generic;
+using Lunacy.Gameplay.Units.Player.Characters.Modules;
 using UnityEngine;
 
 namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
@@ -9,6 +10,8 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         private Vector2 _direction;
 
         private readonly TrailCharacterModule _characterTrail;
+        private readonly int _barrierLayerMask = LayerMask.GetMask("FantomBarrier");
+        private readonly List<Collider2D> _ignoringShadowBarriers = new();
 
         private const float DefaultDashingTime = .2f;
 
@@ -25,7 +28,9 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
                 ? Character.Rigidbody.velocity.normalized
                 : new Vector2((int)Character.Direction, 0);
             _direction *= Character.BaseStats.DashLength;
-            
+
+            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash) StartingToIgnoreBarrierColliders();
+
             if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
                 CharacterBaseStats.TrailCondition.OnDash)
             {
@@ -36,7 +41,9 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         internal override void Exit()
         {
             Character.Animator.StopAnimation();
-            
+
+            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash) EndingToIgnoreBarrierColliders();
+
             if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or 
                 CharacterBaseStats.TrailCondition.OnDash)
             {
@@ -57,6 +64,33 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
                 Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0
                     ? Character.WalkingState
                     : Character.StandingState);
+        }
+
+        private void StartingToIgnoreBarrierColliders()
+        {
+            var barrierHits = Physics2D.RaycastAll(
+                Character.Collider.transform.position,
+                _direction.normalized,
+                Character.BaseStats.DashLength,
+                _barrierLayerMask);
+
+            if (barrierHits.Length == 0) return;
+
+            foreach (var hit in barrierHits)
+            {
+                _ignoringShadowBarriers.Add(hit.collider);
+                Physics2D.IgnoreCollision(Character.Collider, hit.collider, true);
+            }
+        }
+
+        private void EndingToIgnoreBarrierColliders()
+        {
+            foreach (var barrier in _ignoringShadowBarriers)
+            {
+                Physics2D.IgnoreCollision(Character.Collider, barrier, false);
+            }
+            
+            _ignoringShadowBarriers.Clear();
         }
     }
 }
