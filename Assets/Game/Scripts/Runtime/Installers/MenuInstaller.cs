@@ -1,12 +1,16 @@
-﻿using UnityEngine;
+﻿using Kato.MenuManagement;
+using Kato.MenuManagement.Factories;
+using Lunacy.UI.Base.Markers;
+using UnityEngine;
 using Zenject;
 
-namespace Kato.MenuManagement
+namespace Game.Scripts.Runtime.Installers
 {
     public sealed class MenuInstaller : MonoInstaller
     {
         [SerializeField] private MenuViewer _menuViewer;
-        [SerializeField] private Canvas _canvas;
+
+        private Canvas _canvas;
 
         public override void InstallBindings()
         {
@@ -15,13 +19,16 @@ namespace Kato.MenuManagement
 
         private void BindMenuViewer()
         {
+            _canvas = FindObjectOfType<CanvasMarkerUI>().GetComponent<Canvas>();
+
             Container
                 .Bind<MenuViewer>()
                 .FromInstance(_menuViewer)
                 .AsSingle();
 
             Container
-                .Bind<MenuViewer.Factory>()
+                .Bind<IMenuFactory>()
+                .To<DiMenuFactory>()
                 .AsSingle()
                 .WithArguments(_canvas);
         }

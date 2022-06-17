@@ -31,13 +31,13 @@ namespace Game.Scripts.Runtime.Installers
         private void BindCharacter()
         {
             Container
-                .Bind<ICharacterFactory>()
-                .To<PlayableCharacterFactory>()
-                .AsSingle();
-
-            Container
                 .Bind<CharactersData>()
                 .FromScriptableObject(_characters)
+                .AsSingle();
+            
+            Container
+                .Bind<ICharacterFactory>()
+                .To<PlayableCharacterFactory>()
                 .AsSingle();
         }
     }

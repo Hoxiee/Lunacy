@@ -51,10 +51,6 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         [field: SerializeField, Range(0.1f, 100), LabelText("Cooldown")]
         public float DashCooldown { get; private set; }
 
-        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash == DashType.FantomDash")]
-        [field: SerializeField, LabelText("Ignoring Layer Mask")]
-        public LayerMask DashIgnoringLayerMask { get; private set; }
-
         #endregion
 
         #region Foldout Group -> OBTAINING
@@ -118,12 +114,5 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             OnWalk,
             OnDash
         }
-
-#if UNITY_EDITOR
-        private void OnValidate()
-        {
-            if (Def == 0 && DefRegen > 0) DefRegen = 0;
-        }
-#endif
     }
 }

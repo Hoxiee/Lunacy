@@ -22,7 +22,7 @@ namespace Lunacy.Gameplay.Units.Player.Factories
 
             if (NetworkManager.singleton != null && NetworkManager.singleton.isNetworkActive)
             {
-                NetworkServer.Spawn(playerUnit.gameObject);
+                NetworkServer.AddPlayerForConnection(playerUnit.connectionToClient, playerUnit.gameObject);
             }
 
             return playerUnit;

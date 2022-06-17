@@ -12,12 +12,13 @@ namespace Kato.MenuManagement.Components
     {
         [SerializeField] private bool _activeInput;
         [SerializeField] private InputAction _inputBack;
+        [Space]
+        [SerializeField] private Menu _defaultMenu;
 
         private MenuViewer _menuViewer;
 
         public bool ActiveInput
         {
-            get => _activeInput;
             set
             {
                 _activeInput = value;

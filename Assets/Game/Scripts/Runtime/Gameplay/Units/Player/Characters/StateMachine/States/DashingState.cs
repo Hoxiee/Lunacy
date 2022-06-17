@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Lunacy.Gameplay.Game.Scripts.Runtime.Gameplay.Environment;
 using Lunacy.Gameplay.Units.Player.Characters.Modules;
 using UnityEngine;
 
@@ -10,9 +11,10 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         private Vector2 _direction;
 
         private readonly TrailCharacterModule _characterTrail;
-        private readonly List<Collider2D> _ignoringShadowBarriers = new();
+        private readonly List<Collider2D> _deactivatedBarriers = new();
 
         private const float DefaultDashingTime = .2f;
+        private const string BarrierLayerName = "FantomBarrier";
 
         public DashingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
@@ -28,7 +30,10 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
                 : new Vector2((int)Character.Direction, 0);
             _direction *= Character.BaseStats.DashLength;
 
-            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash) StartingToIgnoreBarrierColliders();
+            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
+            {
+                DeactivateBarrierColliders();
+            }
 
             if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
                 CharacterBaseStats.TrailCondition.OnDash)
@@ -41,13 +46,18 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         {
             Character.Animator.StopAnimation();
 
-            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash) EndingToIgnoreBarrierColliders();
+            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
+            {
+                ActivateBarrierColliders();
+            }
 
             if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or 
                 CharacterBaseStats.TrailCondition.OnDash)
             {
                 _characterTrail.DisableTrail();
             }
+        
+            Debug.Log("InDash");
         }
 
         internal override void FixedUpdate()
@@ -65,31 +75,36 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
                     : Character.StandingState);
         }
 
-        private void StartingToIgnoreBarrierColliders()
+        private void DeactivateBarrierColliders()
         {
             var barrierHits = Physics2D.RaycastAll(
-                Character.Collider.transform.position,
-                _direction.normalized,
-                Character.BaseStats.DashLength,
-                Character.BaseStats.DashIgnoringLayerMask);
+                Character.Collider.transform.position, _direction.normalized,
+                Character.BaseStats.DashLength, LayerMask.GetMask(BarrierLayerName));
 
             if (barrierHits.Length == 0) return;
 
             foreach (var hit in barrierHits)
             {
-                _ignoringShadowBarriers.Add(hit.collider);
-                Physics2D.IgnoreCollision(Character.Collider, hit.collider, true);
+                if (hit.transform.TryGetComponent<FantomBarrier>(out var barrier))
+                {
+                    barrier.DeactivateBarrierForTarget(Character.Collider);
+                }
+                
+                _deactivatedBarriers.Add(hit.collider);
             }
         }
 
-        private void EndingToIgnoreBarrierColliders()
+        private void ActivateBarrierColliders()
         {
-            foreach (var barrier in _ignoringShadowBarriers)
+            foreach (var collider in _deactivatedBarriers)
             {
-                Physics2D.IgnoreCollision(Character.Collider, barrier, false);
+                if (collider.TryGetComponent<FantomBarrier>(out var barrier))
+                {
+                    barrier.ActivateBarrierForTarget(Character.Collider);
+                }
             }
             
-            _ignoringShadowBarriers.Clear();
+            _deactivatedBarriers.Clear();
         }
     }
 }

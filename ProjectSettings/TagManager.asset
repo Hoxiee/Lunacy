@@ -50,6 +50,9 @@ TagManager:
   - name: Character
     uniqueID: 1243359991
     locked: 0
+  - name: Wall
+    uniqueID: 1702627049
+    locked: 0
   - name: UI
     uniqueID: 511146427
     locked: 0

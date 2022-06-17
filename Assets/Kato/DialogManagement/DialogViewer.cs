@@ -47,7 +47,7 @@ namespace Kato.DialogManagement
             
             public Dialog Create(Dialog dialogPrefab, Dialog.DialogData data)
             {
-                var dialog =  Instantiate(dialogPrefab, _canvas.transform);
+                var dialog = Instantiate(dialogPrefab, _canvas.transform);
 
                 dialog.Init(data);
                 

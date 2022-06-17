@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Kato.MenuManagement.Factories;
 using UnityEngine;
 using Zenject;
 #if ODIN_INSPECTOR
@@ -32,10 +33,10 @@ namespace Kato.MenuManagement
         public IEnumerable<Menu> Menus => _menus;
 
         private readonly Stack<Menu> _history = new();
-        private Factory _factory;
+        private IMenuFactory _factory;
 
         [Inject]
-        public void Construct(Factory menuFactory)
+        public void Construct(IMenuFactory menuFactory)
         {
             _factory = menuFactory;
         }
@@ -181,24 +182,6 @@ namespace Kato.MenuManagement
 
                 CurrentMenu = menuObj;
                 CurrentMenu.Show();
-            }
-        }
-
-        // ReSharper disable once ClassNeverInstantiated.Global
-        public sealed class Factory
-        {
-            private readonly DiContainer _diContainer;
-            private readonly Canvas _canvas;
-            
-            public Factory(DiContainer diContainer, Canvas canvas)
-            {
-                _diContainer = diContainer;
-                _canvas = canvas;
-            }
-
-            public Menu Create(Menu menu)
-            {
-                return _diContainer.InstantiatePrefabForComponent<Menu>(menu, _canvas.transform);
             }
         }
     }

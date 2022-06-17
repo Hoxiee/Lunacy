@@ -1,7 +1,7 @@
 ﻿using Kato.MenuManagement;
-using Lunacy.UI.Menus.Character;
 using Lunacy.UI.Menus.Settings;
 using UnityEditor;
+using UnityEngine.SceneManagement;
 using Zenject;
 using Menu = Kato.MenuManagement.Menu;
 
@@ -19,7 +19,7 @@ namespace Lunacy.UI.Menus.Main
 
         public void Button_Play()
         {
-            _menuViewer.Show<CharacterSelectionMenu>(destroy: true);
+            SceneManager.LoadScene("LobbyScene", LoadSceneMode.Single);
         }
 
         public void Button_Settings()

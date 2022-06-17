@@ -60,14 +60,16 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         private void Awake()
         {
             ID = ID.ToLower();
-
+            
             if (Animator is null)
             {
                 throw new UnityException("Missing reference to PxAnimator");
             }
-
+            
             Collider = GetComponent<CapsuleCollider2D>();
             Rigidbody = GetComponent<Rigidbody2D>();
+            
+            ModuleResolver = new ModuleResolver<CharacterModule>();
         }
 
         private void Start()
@@ -77,14 +79,13 @@ namespace Lunacy.Gameplay.Units.Player.Characters
                 Animator.StartAnimation(CharacterConst.Animations.Idle);
                 return;
             }
-
-            ModuleResolver = new ModuleResolver<CharacterModule>();
+            
             ModuleResolver.FetchFromChildren(gameObject);
-
+            
             StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
             DashingState = new DashingState(this, _stateMachine);
-
+            
             _stateMachine.Init(StandingState);
         }
 
@@ -117,6 +118,8 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         public void Flip(CharacterDirection direction)
         {
+            if (Direction == direction) return;
+            
             Direction = direction;
             Animator.transform.SetLocalScaleX(Mathf.Abs(Animator.transform.localScale.x) * (float)Direction);
         }

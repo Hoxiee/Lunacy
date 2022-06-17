@@ -1,12 +1,15 @@
-﻿using UnityEngine;
+﻿using Kato.DialogManagement;
+using Lunacy.UI.Base.Markers;
+using UnityEngine;
 using Zenject;
 
-namespace Kato.DialogManagement
+namespace Game.Scripts.Runtime.Installers
 {
     public sealed class DialogInstaller : MonoInstaller
     {
         [SerializeField] private DialogViewer _dialogViewer;
-        [SerializeField] private Canvas _canvas;
+        
+        private Canvas _canvas;
 
         public override void InstallBindings()
         {
@@ -15,6 +18,8 @@ namespace Kato.DialogManagement
 
         private void BindDialogViewer()
         {
+            _canvas = FindObjectOfType<CanvasMarkerDialog>().GetComponent<Canvas>();
+
             Container
                 .Bind<DialogViewer>()
                 .FromInstance(_dialogViewer)
