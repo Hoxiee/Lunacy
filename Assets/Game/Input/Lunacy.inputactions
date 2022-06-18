@@ -46,7 +46,7 @@
                 {
                     "name": "WASD",
                     "id": "d04513bb-faad-47d1-b79d-1fc52af3e462",
-                    "path": "2DVector(mode=1)",
+                    "path": "2DVector",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
