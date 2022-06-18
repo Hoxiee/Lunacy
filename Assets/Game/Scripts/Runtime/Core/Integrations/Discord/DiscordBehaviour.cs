@@ -1,28 +1,27 @@
 ﻿using System;
 using Discord;
+using Kato.Components.Singleton;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Lunacy.Core.Integrations.Discord
 {
     [DisallowMultipleComponent]
-    public sealed class DiscordBehaviour : MonoBehaviour
+    public sealed class DiscordBehaviour : UnitySingleton<DiscordBehaviour>
     {
 #if UNITY_STANDALONE
-        private static DiscordBehaviour _instance;
-        
-        [FoldoutGroup("GENERAL"), SerializeField] private string state;
-        [FoldoutGroup("GENERAL"), SerializeField] private string details;
-        [FoldoutGroup("GENERAL"), SerializeField] private string largeImage;
-        [FoldoutGroup("GENERAL"), SerializeField] private string smallImage;
+        [FoldoutGroup("GENERAL"), SerializeField] private string _state;
+        [FoldoutGroup("GENERAL"), SerializeField] private string _details;
+        [FoldoutGroup("GENERAL"), SerializeField] private string _largeImage;
+        [FoldoutGroup("GENERAL"), SerializeField] private string _smallImage;
 
-        [FoldoutGroup("LOBBY"), SerializeField] private int party;
-        [FoldoutGroup("LOBBY"), SerializeField] private int partySize;
+        [FoldoutGroup("LOBBY"), SerializeField] private int _party;
+        [FoldoutGroup("LOBBY"), SerializeField] private int _partySize;
 
-        [FoldoutGroup("CONFIG"), SerializeField] private float repeatRate = 1;
-        [FoldoutGroup("CONFIG"), SerializeField] private float discordCheckRate = 2;
+        [FoldoutGroup("CONFIG"), SerializeField] private float _repeatRate = 1;
+        [FoldoutGroup("CONFIG"), SerializeField] private float _discordCheckRate = 2;
 
-        [FoldoutGroup("DISCORD"), SerializeField] private string clientID = "931459073143103538";
+        [FoldoutGroup("DISCORD"), SerializeField] private string _clientID = "931459073143103538";
 
         private long _timeStart;
 
@@ -31,20 +30,6 @@ namespace Lunacy.Core.Integrations.Discord
         private LobbyManager _lobbyManager;
 
         private Lobby _lobby;
-
-        private void Awake()
-        {
-            if (_instance == false)
-            {
-                _instance = this;
-                transform.SetParent(null);
-                DontDestroyOnLoad(_instance);
-            }
-            else
-            {
-                Destroy(gameObject);
-            }
-        }
 
         private void Start()
         {
@@ -62,26 +47,26 @@ namespace Lunacy.Core.Integrations.Discord
 
         public static void SetState(string value)
         {
-            _instance.state = value;
+            Instance._state = value;
             
-            _instance.UpdateActivity();
+            Instance.UpdateActivity();
         }
 
         public static void SetDetails(string value)
         {
-            _instance.details = value;
+            Instance._details = value;
             
-            _instance.UpdateActivity();
+            Instance.UpdateActivity();
         }
 
         private void CreateClient()
         {
             try
             {
-                _instance._discord = new global::Discord.Discord(long.Parse(_instance.clientID), (ulong) CreateFlags.NoRequireDiscord);
+                Instance._discord = new global::Discord.Discord(long.Parse(Instance._clientID), (ulong) CreateFlags.NoRequireDiscord);
                 
-                _instance._activityManager = _instance._discord.GetActivityManager();
-                _instance._lobbyManager = _instance._discord.GetLobbyManager();
+                Instance._activityManager = Instance._discord.GetActivityManager();
+                Instance._lobbyManager = Instance._discord.GetLobbyManager();
                 
                 UpdateActivity();
             }
@@ -95,15 +80,15 @@ namespace Lunacy.Core.Integrations.Discord
         {
             var activity = new Activity
             {
-                State = _instance.state,
-                Details = _instance.details,
+                State = Instance._state,
+                Details = Instance._details,
                 Party =
                 {
                     Id = "Test Party",
                     Size =
                     {
-                        CurrentSize = _instance.party,
-                        MaxSize = _instance.partySize
+                        CurrentSize = Instance._party,
+                        MaxSize = Instance._partySize
                     }
                 },
                 Secrets =
@@ -113,9 +98,9 @@ namespace Lunacy.Core.Integrations.Discord
                 },
                 Assets =
                 {
-                    LargeImage = _instance.largeImage,
+                    LargeImage = Instance._largeImage,
                     LargeText = "Lunacy",
-                    SmallImage = _instance.smallImage,
+                    SmallImage = Instance._smallImage,
                     SmallText = ""
                 },
                 Timestamps =
@@ -132,11 +117,11 @@ namespace Lunacy.Core.Integrations.Discord
         {
             try
             {
-                _instance._discord.RunCallbacks();
+                Instance._discord.RunCallbacks();
             }
             catch
             {
-                _instance.Invoke(nameof(CreateClient), _instance.discordCheckRate);
+                Instance.Invoke(nameof(CreateClient), Instance._discordCheckRate);
             }
         }
 
@@ -144,16 +129,16 @@ namespace Lunacy.Core.Integrations.Discord
         {
             if (enabled)
             {
-                _instance.InvokeRepeating(nameof(DiscordRun), 0, _instance.repeatRate);
+                Instance.InvokeRepeating(nameof(DiscordRun), 0, Instance._repeatRate);
             }
             else
             {
-                _instance.CancelInvoke(nameof(DiscordRun));
+                Instance.CancelInvoke(nameof(DiscordRun));
                 
-                if (_instance._discord == null) return;
+                if (Instance._discord == null) return;
                 
-                _instance._discord.Dispose();
-                _instance._discord = null;
+                Instance._discord.Dispose();
+                Instance._discord = null;
             }
         }
 #else

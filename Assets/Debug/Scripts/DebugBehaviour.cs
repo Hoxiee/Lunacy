@@ -1,37 +1,26 @@
-﻿using UnityEngine;
+﻿using Kato.Components.Singleton;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 namespace Debug.Scripts
 {
-    public class DebugBehaviour : MonoBehaviour
+    public class DebugBehaviour : UnitySingleton<DebugBehaviour>
     {
-        private static DebugBehaviour _instance;
-
         [SerializeField] private GameObject _uiComponent;
 
         public Canvas DebugCanvas { get; private set; }
 
         private void Awake()
-        { 
-            if (_instance == false)
-            {
-                _instance = this;
-                transform.SetParent(null);
-                DebugCanvas ??= GetComponentInChildren<Canvas>();
-                
-                DontDestroyOnLoad(_instance);
-            }
-            else
-            {
-                Destroy(gameObject);
-                return;
-            }
+        {
+            if (HasInstance) return;
+            
+            DebugCanvas ??= GetComponentInChildren<Canvas>();
 
-            SceneManager.activeSceneChanged += delegate { InstantiateEventSystemIfNotExists(); };
+            SceneManager.activeSceneChanged += delegate { InstantiateUIComponentIfNotExists(); };
         }
 
-        private void InstantiateEventSystemIfNotExists()
+        private void InstantiateUIComponentIfNotExists()
         {
             if (EventSystem.current == null)
             {

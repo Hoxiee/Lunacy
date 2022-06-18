@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Kato.Components.Singleton;
 using UnityEngine;
 using YamlDotNet.Serialization;
 #if ODIN_INSPECTOR
@@ -13,10 +14,8 @@ namespace Kato.Localization
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("Kato/Game/Localization/Game Localization", 36)]
-    public sealed class GameLocalization : MonoBehaviour
+    public sealed class GameLocalization : UnitySingleton<GameLocalization>
     {
-        private static GameLocalization _instance;
-
         [SerializeField] private bool _enabled = true;
         [SerializeField] private bool _loadFromPlayerPrefs = true;
         [Space]
@@ -25,29 +24,17 @@ namespace Kato.Localization
 
         public static List<Language> Languages { get; } = new();
 
-        public static string DefaultLanguage => _instance._defaultLanguage;
+        public static string DefaultLanguage => Instance._defaultLanguage;
         public static Language CurrentLanguage
         {
-            get => _instance._currentLanguage;
-            private set => _instance._currentLanguage = value;
+            get => Instance._currentLanguage;
+            private set => Instance._currentLanguage = value;
         }
 
         public static Action LanguageUpdated;
 
         private void Awake()
         {
-            if (_instance == false)
-            {
-                _instance = this;
-                transform.SetParent(null);
-                DontDestroyOnLoad(_instance);
-            }
-            else
-            {
-                Destroy(gameObject);
-                return;
-            }
-
             if (_enabled == false) return;
 
             LoadLanguages(false);

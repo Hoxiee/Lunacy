@@ -1,15 +1,14 @@
 ﻿using System;
 using System.Linq;
+using Kato.Components.Singleton;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Lunacy.Core
 {
     [DisallowMultipleComponent]
-    public sealed class GameSettings : MonoBehaviour
+    public sealed class GameSettings : UnitySingleton<GameSettings>
     {
-        private static GameSettings _instance;
-
         #region Serialized fields
 
         #if UNITY_EDITOR
@@ -55,20 +54,20 @@ namespace Lunacy.Core
 
         #region - GENERAL
         #if UNITY_STANDALONE
-        public static bool DiscordRP => _instance._discordRP;
+        public static bool DiscordRP => Instance._discordRP;
         #endif
-        public static bool FPSCounter => _instance._fpsCounter;
+        public static bool FPSCounter => Instance._fpsCounter;
         #endregion
 
         #region - GRAPHICS
         #if UNITY_STANDALONE
-        public static FullScreenMode DisplayMode => _instance._displayMode;
+        public static FullScreenMode DisplayMode => Instance._displayMode;
         #endif
-        public static Vector2Int Resolution => _instance._resolution;
+        public static Vector2Int Resolution => Instance._resolution;
         #if UNITY_STANDALONE
-        public static bool VSync => _instance._vsync;
+        public static bool VSync => Instance._vsync;
         #endif
-        public static int FPS => _instance._fps;
+        public static int FPS => Instance._fps;
         #endregion
 
         #endregion
@@ -77,37 +76,23 @@ namespace Lunacy.Core
 
         #region - GENERAL
         #if UNITY_STANDALONE
-        public static Action<bool> DiscordRPUpdated;
+        public static event Action<bool> DiscordRPUpdated;
         #endif
-        public static Action<bool> FPSCounterUpdated;
+        public static event Action<bool> FPSCounterUpdated;
         #endregion
 
         #region - GRAPHICS
         #if UNITY_STANDALONE
-        public static Action<FullScreenMode> DisplayModeUpdated;
-        public static Action<Vector2> ResolutionUpdated;
-        public static Action<bool> VSyncUpdated;
+        public static event Action<FullScreenMode> DisplayModeUpdated;
+        public static event Action<Vector2> ResolutionUpdated;
+        public static event Action<bool> VSyncUpdated;
         #endif
-        public static Action<int> FPSUpdated;
+        public static event Action<int> FPSUpdated;
         #endregion
 
         #endregion
 
         #region MonoBehaviour
-
-        private void Awake()
-        {
-            if (_instance == null)
-            {
-                _instance = this;
-                transform.SetParent(null);
-                DontDestroyOnLoad(_instance);
-            }
-            else
-            {
-                Destroy(gameObject);
-            }
-        }
 
         private void Start()
         {
@@ -132,8 +117,8 @@ namespace Lunacy.Core
         private static void InitSettings()
         {
             #if UNITY_STANDALONE
-            _instance._displayMode = Screen.fullScreenMode;
-            _instance._resolution = new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height);
+            Instance._displayMode = Screen.fullScreenMode;
+            Instance._resolution = new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height);
             #endif
         }
 
@@ -169,7 +154,7 @@ namespace Lunacy.Core
         /// <param name="enabled"></param>
         public static void SetDiscordRP(bool enabled)
         {
-            _instance._discordRP = enabled;
+            Instance._discordRP = enabled;
             PlayerPrefs.SetInt("settings.discordRP", enabled ? 1 : 0);
             DiscordRPUpdated?.Invoke(enabled);
         }
@@ -181,7 +166,7 @@ namespace Lunacy.Core
         /// <param name="enabled"></param>
         public static void SetFPSCounter(bool enabled)
         {
-            _instance._fpsCounter = enabled;
+            Instance._fpsCounter = enabled;
             PlayerPrefs.SetInt("settings.fpsCounter", enabled ? 1 : 0);
             FPSCounterUpdated?.Invoke(enabled);
         }
@@ -196,7 +181,7 @@ namespace Lunacy.Core
         /// <param name="screenMode">Windows, MaximizeWindow, FullScreenWindow, ExclusiveFullScreen</param>
         public static void SetDisplayMode(FullScreenMode screenMode)
         {
-            _instance._displayMode = screenMode;
+            Instance._displayMode = screenMode;
             Screen.fullScreenMode = screenMode;
 
             if (screenMode is FullScreenMode.FullScreenWindow or FullScreenMode.ExclusiveFullScreen)
@@ -232,7 +217,7 @@ namespace Lunacy.Core
         /// <param name="enabled"></param>
         public static void SetVSync(bool enabled)
         {
-            _instance._vsync = enabled;
+            Instance._vsync = enabled;
             QualitySettings.vSyncCount = VSync ? 1 : 0;
             PlayerPrefs.SetInt("settings.vsync", enabled ? 1 : 0);
             VSyncUpdated?.Invoke(enabled);
@@ -248,7 +233,7 @@ namespace Lunacy.Core
             if (target % 2 != 0) return;
             if (target is <= 1 or >= 1001) return;
             
-            _instance._fps = target;
+            Instance._fps = target;
             Application.targetFrameRate = target;
             PlayerPrefs.SetInt("settings.fps", target);
             FPSUpdated?.Invoke(target);
@@ -257,7 +242,7 @@ namespace Lunacy.Core
 
         #endregion
 
-        #region Utilities
+        #region Editor
 
 #if UNITY_EDITOR && UNITY_STANDALONE
         private void OnValidate()
