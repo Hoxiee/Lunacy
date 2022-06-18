@@ -1027,7 +1027,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78657213269a1ad4bb958fea84c9cd78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _eventSystemPrefab: {fileID: 0}
+  _uiComponent: {fileID: 7726081918550529011, guid: 987af1360c295384f86911269ec872dd, type: 3}
 --- !u!1 &1529861445541302903
 GameObject:
   m_ObjectHideFlags: 0
