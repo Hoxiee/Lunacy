@@ -13,7 +13,7 @@ namespace Lunacy.Gameplay.Camera
 
         [field: Header("Config")]
         [field: SerializeField] public float SmoothTime { get; private set; } = 0.5f;
-        [field: SerializeField] public Vector3 Offset { get; private set; } = Vector3.zero;
+        [field: SerializeField] public Vector3 Offset { get; private set; } = new(0, 0, -10);
         [field: SerializeField] public float Zoom { get; private set; } = 5;
 
         public UnityEngine.Camera Camera { get; private set; }
@@ -45,7 +45,7 @@ namespace Lunacy.Gameplay.Camera
 
         public void ChangeTarget(Transform newTarget)
         {
-            if (newTarget == false) return;
+            if (newTarget == false || Target.GetInstanceID() == newTarget.GetInstanceID()) return;
 
             Target = newTarget;
         }

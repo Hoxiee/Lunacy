@@ -6,10 +6,13 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 {
     public sealed class WalkingState : CharacterState
     {
+        private Vector2 VelocityInput => Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
+        private uint _waitInputCounter;
+
         private readonly TrailCharacterModule _characterTrail;
 
         private const float SpeedModifier = 10f;
-        
+
         public WalkingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
             _characterTrail = Character.ModuleResolver.Resolve<TrailCharacterModule>();
@@ -18,7 +21,9 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         internal override void Enter()
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Walk);
-            
+
+            Reset();
+
             if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
                 CharacterBaseStats.TrailCondition.OnWalk)
             {
@@ -26,8 +31,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
             }
 
             Character.Input.actions[CharacterConst.InputActions.Dash].started += OnDash;
-
-            Debug.Log("InWalk");
+            Character.Input.actions[CharacterConst.InputActions.Attack].started += OnAttack;
         }
 
         internal override void Exit()
@@ -41,33 +45,43 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
             }
 
             Character.Input.actions[CharacterConst.InputActions.Dash].started -= OnDash;
+            Character.Input.actions[CharacterConst.InputActions.Attack].started -= OnAttack;
         }
 
         internal override void FixedUpdate()
         {
-            var velocity = Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
+            var velocity = VelocityInput;
             
             Flip(velocity);
             Move(velocity);
             SwitchStateIfStanding(velocity);
         }
 
+        private void OnDash(InputAction.CallbackContext context)
+        {
+            if (Character.CanDash)
+            {
+                StateMachine.ChangeState(Character.DashingState);
+            }
+        }
+
+        private void OnAttack(InputAction.CallbackContext context)
+        {
+            
+        }
+
         private void Flip(Vector2 velocity)
         {
             if (velocity.x == 0) return;
-            
-            Character.Flip(velocity.x > 0
-                ? CharacterBehaviour.CharacterDirection.Right
-                : CharacterBehaviour.CharacterDirection.Left);
-            
-            // if (Character.Direction == CharacterBehaviour.CharacterDirection.Left)
-            // {
-                // if (velocity.x > 0) Character.Flip(CharacterBehaviour.CharacterDirection.Right);
-            // }
-            // else
-            // {
-                // if (velocity.x < 0) Character.Flip(CharacterBehaviour.CharacterDirection.Left);
-            // }
+
+            if (Character.Direction == CharacterBehaviour.CharacterDirection.Left)
+            {
+                if (velocity.x > 0) Character.Flip(CharacterBehaviour.CharacterDirection.Right);
+            }
+            else
+            {
+                if (velocity.x < 0) Character.Flip(CharacterBehaviour.CharacterDirection.Left);
+            }
         }
 
         private void Move(Vector2 velocity)
@@ -77,17 +91,25 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 
         private void SwitchStateIfStanding(Vector2 velocity)
         {
-            if (velocity.magnitude > 0) return;
+            if (velocity.magnitude > 0)
+            {
+                if (_waitInputCounter > 0) _waitInputCounter = 0;
+                
+                return;
+            }
 
-            StateMachine.ChangeState(Character.StandingState);
+            _waitInputCounter++;
+
+            if (_waitInputCounter >= 5)
+            {
+                StateMachine.ChangeState(Character.StandingState);
+            }
         }
 
-        private void OnDash(InputAction.CallbackContext context)
+        private void Reset()
         {
-            if (Character.CanDash)
-            {
-                StateMachine.ChangeState(Character.DashingState);
-            }
+            _waitInputCounter = 0;
+            Flip(VelocityInput);
         }
     }
 }

@@ -59,10 +59,15 @@ namespace Kato.MenuManagement.Components
 
         private void Back()
         {
-            if (_menuViewer != null)
+            if (_menuViewer == null) return;
+            
+            if (!_menuViewer.HasLast)
             {
-                _menuViewer.ShowLast();
+                _menuViewer.ShowStartingMenu();
+                return;
             }
+                
+            _menuViewer.ShowLast();
         }
     }
 }

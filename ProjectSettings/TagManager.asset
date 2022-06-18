@@ -44,11 +44,17 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Floor
+    uniqueID: 163829345
+    locked: 0
   - name: Trail
     uniqueID: 412304557
     locked: 0
   - name: Character
     uniqueID: 1243359991
+    locked: 0
+  - name: InnerWall
+    uniqueID: 4154768247
     locked: 0
   - name: Wall
     uniqueID: 1702627049

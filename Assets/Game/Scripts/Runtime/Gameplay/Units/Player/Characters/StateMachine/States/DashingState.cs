@@ -56,8 +56,6 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
             {
                 _characterTrail.DisableTrail();
             }
-        
-            Debug.Log("InDash");
         }
 
         internal override void FixedUpdate()

@@ -20,7 +20,7 @@ namespace Kato.MenuManagement
         [ShowInInspector, ReadOnly] private readonly List<Menu> _cachedMenus = new();
         [ShowInInspector, ReadOnly] public Menu CurrentMenu { get; private set; }
 #else
-        [field: Header("MENU")]
+        [Header("MENU")]
         [SerializeField] private Menu _startingMenu;
         [SerializeField] private Canvas _canvasUI;
         [SerializeField] private Menu[] _menus;
@@ -43,20 +43,7 @@ namespace Kato.MenuManagement
 
         private void Start()
         {
-            if (_startingMenu != null)
-            {
-                Show(_startingMenu);
-            }
-        }
-
-        private void Update()
-        {
-            if (CurrentMenu == null) return;
-
-            if (CurrentMenu.gameObject.activeSelf == false)
-            {
-                CurrentMenu = null;
-            }
+            ShowStartingMenu();
         }
 
         public T GetMenu<T>() where T : Menu
@@ -148,6 +135,13 @@ namespace Kato.MenuManagement
             _history.Clear();
             
             HideCurrent(destroy);
+        }
+
+        public void ShowStartingMenu()
+        {
+            if (_startingMenu == null) return;
+            
+            Show(_startingMenu);
         }
 
         public void HideCurrent(bool destroy = false)

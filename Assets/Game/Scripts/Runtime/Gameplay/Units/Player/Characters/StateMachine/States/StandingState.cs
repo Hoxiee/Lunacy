@@ -1,5 +1,4 @@
-﻿using UnityEngine;
-using UnityEngine.InputSystem;
+﻿using UnityEngine.InputSystem;
 
 namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 {
@@ -12,12 +11,10 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         internal override void Enter()
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Idle);
-
+            
             Character.Input.actions[CharacterConst.InputActions.Attack].started += OnAttack;
             Character.Input.actions[CharacterConst.InputActions.Interact].started += OnInteract;
             Character.Input.actions[CharacterConst.InputActions.Dash].started += OnDash;
-            
-            Debug.Log("InStanding");
         }
 
         internal override void Exit()

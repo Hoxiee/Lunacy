@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Lunacy.Gameplay.Camera;
 using Lunacy.Gameplay.Units.Player.Characters;
 using Lunacy.Gameplay.Units.Player.Characters.Factories;
 using Sirenix.OdinInspector;
@@ -23,6 +24,7 @@ namespace Lunacy.Gameplay.Units.Player
 
         private Vector2 _spawnPoint;
         private PlayerInput _input;
+        private CameraFollowing _camera;
         private CharactersData _characters;
         
         private ICharacterFactory _characterFactory;
@@ -49,6 +51,13 @@ namespace Lunacy.Gameplay.Units.Player
             }
         }
 
+        public void SetCamera(CameraFollowing cameraFollowing)
+        {
+            if (_camera != null) return;
+            
+            _camera = cameraFollowing;
+        }
+
         public void LoadPlayerData()
         {
             // TODO: Write normal data loading system
@@ -66,15 +75,21 @@ namespace Lunacy.Gameplay.Units.Player
             if (character == null) return false;
 
             var cachedCurrentCharacter = CurrentCharacter;
-            
+
             if (CurrentCharacter != null) Destroy(CurrentCharacter.gameObject);
 
             CurrentCharacter = cachedCurrentCharacter != null
                 ? _characterFactory.Create(
-                    character, cachedCurrentCharacter.transform.position, cachedCurrentCharacter.transform.rotation, transform, _input)
+                    character, cachedCurrentCharacter.transform.position, cachedCurrentCharacter.transform.rotation,
+                    transform, _input)
                 : _characterFactory.Create(
                     character, _spawnPoint, Quaternion.identity, transform, _input);
-            
+
+            if (_camera != null)
+            {
+                _camera.ChangeTarget(CurrentCharacter.transform);
+            }
+
             CharacterChanged?.Invoke(CurrentCharacter);
 
             return true;
