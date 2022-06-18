@@ -104,10 +104,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1224583691834673532}
     m_Modifications:
-    - target: {fileID: 639693170266486418, guid: 9a1ef4478e2dc4842a222ee31b6dfca3, type: 3}
-      propertyPath: autoCreatePlayer
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3840585580615598720, guid: 9a1ef4478e2dc4842a222ee31b6dfca3, type: 3}
       propertyPath: m_Name
       value: '[NetworkManager]'
