@@ -19,7 +19,7 @@
             CurrentState.Enter();
         }
 
-        internal void Destroy()
+        internal void ExitState()
         {
             CurrentState?.Exit();
         }

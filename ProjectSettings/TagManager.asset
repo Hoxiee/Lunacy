@@ -44,8 +44,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Floor
-    uniqueID: 163829345
+  - name: Ground
+    uniqueID: 3626369435
+    locked: 0
+  - name: Prop
+    uniqueID: 3344766673
     locked: 0
   - name: Trail
     uniqueID: 412304557
@@ -53,11 +56,8 @@ TagManager:
   - name: Character
     uniqueID: 1243359991
     locked: 0
-  - name: InnerWall
-    uniqueID: 4154768247
-    locked: 0
   - name: Wall
-    uniqueID: 1702627049
+    uniqueID: 3411422171
     locked: 0
   - name: UI
     uniqueID: 511146427

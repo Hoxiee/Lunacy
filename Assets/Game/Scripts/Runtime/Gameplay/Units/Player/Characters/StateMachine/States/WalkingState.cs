@@ -6,10 +6,11 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 {
     public sealed class WalkingState : CharacterState
     {
-        private Vector2 VelocityInput => Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
         private uint _waitInputCounter;
-
+        
         private readonly TrailCharacterModule _characterTrail;
+        
+        private Vector2 VelocityInput => Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
 
         private const float SpeedModifier = 10f;
 
@@ -50,16 +51,18 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 
         internal override void FixedUpdate()
         {
-            var velocity = VelocityInput;
+            var input = VelocityInput;
             
-            Flip(velocity);
-            Move(velocity);
-            SwitchStateIfStanding(velocity);
+            Flip(input);
+            Move(input);
+            SwitchStateIfStanding(input);
         }
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            if (Character.CanDash)
+            if (!Character.CanDash) return;
+            
+            if (VelocityInput.magnitude > 0 && Character.Rigidbody.velocity.magnitude > 0)
             {
                 StateMachine.ChangeState(Character.DashingState);
             }

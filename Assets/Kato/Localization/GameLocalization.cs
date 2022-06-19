@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Kato.Components.Singleton;
 using UnityEngine;
 using YamlDotNet.Serialization;
 #if ODIN_INSPECTOR
@@ -14,7 +13,7 @@ namespace Kato.Localization
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("Kato/Game/Localization/Game Localization", 36)]
-    public sealed class GameLocalization : UnitySingleton<GameLocalization>
+    public sealed class GameLocalization : MonoBehaviour
     {
         [SerializeField] private bool _enabled = true;
         [SerializeField] private bool _loadFromPlayerPrefs = true;
@@ -22,16 +21,16 @@ namespace Kato.Localization
         [SerializeField] private string _defaultLanguage = "en";
         [SerializeField] private Language _currentLanguage;
 
-        public static List<Language> Languages { get; } = new();
+        public List<Language> Languages { get; } = new();
 
-        public static string DefaultLanguage => Instance._defaultLanguage;
-        public static Language CurrentLanguage
+        public string DefaultLanguage => _defaultLanguage;
+        public Language CurrentLanguage
         {
-            get => Instance._currentLanguage;
-            private set => Instance._currentLanguage = value;
+            get => _currentLanguage;
+            private set => _currentLanguage = value;
         }
 
-        public static Action LanguageUpdated;
+        public Action LanguageUpdated;
 
         private void Awake()
         {
@@ -61,7 +60,7 @@ namespace Kato.Localization
             UpdateLanguage(language);
         }
 
-        public static void UpdateLanguage(string language)
+        public void UpdateLanguage(string language)
         {
             language = language.ToLower();
 
@@ -87,17 +86,17 @@ namespace Kato.Localization
             LanguageUpdated?.Invoke();
         }
 
-        public static List<string> GetLanguageNames()
+        public List<string> GetLanguageNames()
         {
             return Languages.Select(lang => lang.Name).ToList();
         }
 
-        public static List<string> GetLanguageCodes()
+        public List<string> GetLanguageCodes()
         {
             return Languages.Select(lang => lang.Code).ToList();
         }
 
-        public static string GetStringByKey(string key)
+        public string GetStringByKey(string key)
         {
             if (string.IsNullOrEmpty(CurrentLanguage.Code) || CurrentLanguage.Keys == null) return null;
             
@@ -108,7 +107,7 @@ namespace Kato.Localization
             return value;
         }
 
-        private static void LoadLanguages(bool loadKeys = true)
+        private void LoadLanguages(bool loadKeys = true)
         {
             var path = Path.Combine(Application.streamingAssetsPath, "Localization");
             
@@ -126,7 +125,7 @@ namespace Kato.Localization
             }
         }
 
-        private static Language LoadLanguage(FileSystemInfo langFile, bool loadKeys = true)
+        private Language LoadLanguage(FileSystemInfo langFile, bool loadKeys = true)
         {
             var loadedLanguage = new Language(Path.GetFileNameWithoutExtension(langFile.Name), langFile.FullName);
             

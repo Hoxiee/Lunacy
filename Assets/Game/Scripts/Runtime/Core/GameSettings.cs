@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Lunacy.Core
 {
     [DisallowMultipleComponent]
-    public sealed class GameSettings : UnitySingleton<GameSettings>
+    public sealed class GameSettings : MonoBehaviour
     {
         #region Serialized fields
 
@@ -54,20 +54,20 @@ namespace Lunacy.Core
 
         #region - GENERAL
         #if UNITY_STANDALONE
-        public static bool DiscordRP => Instance._discordRP;
+        public bool DiscordRP => _discordRP;
         #endif
-        public static bool FPSCounter => Instance._fpsCounter;
+        public bool FPSCounter => _fpsCounter;
         #endregion
 
         #region - GRAPHICS
         #if UNITY_STANDALONE
-        public static FullScreenMode DisplayMode => Instance._displayMode;
+        public FullScreenMode DisplayMode => _displayMode;
         #endif
-        public static Vector2Int Resolution => Instance._resolution;
+        public Vector2Int Resolution => _resolution;
         #if UNITY_STANDALONE
-        public static bool VSync => Instance._vsync;
+        public bool VSync => _vsync;
         #endif
-        public static int FPS => Instance._fps;
+        public int FPS => _fps;
         #endregion
 
         #endregion
@@ -76,18 +76,18 @@ namespace Lunacy.Core
 
         #region - GENERAL
         #if UNITY_STANDALONE
-        public static event Action<bool> DiscordRPUpdated;
+        public event Action<bool> DiscordRPUpdated;
         #endif
-        public static event Action<bool> FPSCounterUpdated;
+        public event Action<bool> FPSCounterUpdated;
         #endregion
 
         #region - GRAPHICS
         #if UNITY_STANDALONE
-        public static event Action<FullScreenMode> DisplayModeUpdated;
-        public static event Action<Vector2> ResolutionUpdated;
-        public static event Action<bool> VSyncUpdated;
+        public event Action<FullScreenMode> DisplayModeUpdated;
+        public event Action<Vector2> ResolutionUpdated;
+        public event Action<bool> VSyncUpdated;
         #endif
-        public static event Action<int> FPSUpdated;
+        public event Action<int> FPSUpdated;
         #endregion
 
         #endregion
@@ -114,15 +114,15 @@ namespace Lunacy.Core
 
         #endregion
 
-        private static void InitSettings()
+        private void InitSettings()
         {
             #if UNITY_STANDALONE
-            Instance._displayMode = Screen.fullScreenMode;
-            Instance._resolution = new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height);
+            _displayMode = Screen.fullScreenMode;
+            _resolution = new Vector2Int(Screen.currentResolution.width, Screen.currentResolution.height);
             #endif
         }
 
-        private static void LoadSettings()
+        private void LoadSettings()
         {
             #if UNITY_STANDALONE
             SetDiscordRP(PlayerPrefs.GetInt("settings.discordRP", DiscordRP ? 1 : 0) == 1);
@@ -135,7 +135,7 @@ namespace Lunacy.Core
             SetFPS(PlayerPrefs.GetInt("settings.fps", FPS));
         }
 
-        private static void SaveSettings()
+        private void SaveSettings()
         {
             PlayerPrefs.SetInt("settings.discordRP", DiscordRP ? 1 : 0);
             PlayerPrefs.SetInt("settings.fpsCounter", FPSCounter ? 1 : 0);
@@ -152,9 +152,9 @@ namespace Lunacy.Core
         /// </summary>
         /// <remarks>Available only for UNITY_STANDALONE.</remarks>
         /// <param name="enabled"></param>
-        public static void SetDiscordRP(bool enabled)
+        public void SetDiscordRP(bool enabled)
         {
-            Instance._discordRP = enabled;
+            _discordRP = enabled;
             PlayerPrefs.SetInt("settings.discordRP", enabled ? 1 : 0);
             DiscordRPUpdated?.Invoke(enabled);
         }
@@ -164,9 +164,9 @@ namespace Lunacy.Core
         /// Setting up FPS counter on the game screen
         /// </summary>
         /// <param name="enabled"></param>
-        public static void SetFPSCounter(bool enabled)
+        public void SetFPSCounter(bool enabled)
         {
-            Instance._fpsCounter = enabled;
+            _fpsCounter = enabled;
             PlayerPrefs.SetInt("settings.fpsCounter", enabled ? 1 : 0);
             FPSCounterUpdated?.Invoke(enabled);
         }
@@ -179,9 +179,9 @@ namespace Lunacy.Core
         /// </summary>
         /// <remarks>Available only for UNITY_STANDALONE.</remarks>
         /// <param name="screenMode">Windows, MaximizeWindow, FullScreenWindow, ExclusiveFullScreen</param>
-        public static void SetDisplayMode(FullScreenMode screenMode)
+        public void SetDisplayMode(FullScreenMode screenMode)
         {
-            Instance._displayMode = screenMode;
+            _displayMode = screenMode;
             Screen.fullScreenMode = screenMode;
 
             if (screenMode is FullScreenMode.FullScreenWindow or FullScreenMode.ExclusiveFullScreen)
@@ -198,7 +198,7 @@ namespace Lunacy.Core
         /// </summary>
         /// <remarks>Available only for UNITY_STANDALONE.</remarks>
         /// <param name="resolution">Resolution in Vector2(width, height)</param>
-        public static void SetResolution(Vector2 resolution)
+        public void SetResolution(Vector2 resolution)
         {
             foreach (var res in Screen.resolutions)
             {
@@ -215,9 +215,9 @@ namespace Lunacy.Core
         /// </summary>
         /// <remarks>Available only for UNITY_STANDALONE.</remarks>
         /// <param name="enabled"></param>
-        public static void SetVSync(bool enabled)
+        public void SetVSync(bool enabled)
         {
-            Instance._vsync = enabled;
+            _vsync = enabled;
             QualitySettings.vSyncCount = VSync ? 1 : 0;
             PlayerPrefs.SetInt("settings.vsync", enabled ? 1 : 0);
             VSyncUpdated?.Invoke(enabled);
@@ -228,12 +228,12 @@ namespace Lunacy.Core
         /// Setting the application's target framerate. Framerate must be a multiple of 2
         /// </summary>
         /// <param name="target"></param>
-        public static void SetFPS(int target)
+        public void SetFPS(int target)
         {
             if (target % 2 != 0) return;
             if (target is <= 1 or >= 1001) return;
             
-            Instance._fps = target;
+            _fps = target;
             Application.targetFrameRate = target;
             PlayerPrefs.SetInt("settings.fps", target);
             FPSUpdated?.Invoke(target);

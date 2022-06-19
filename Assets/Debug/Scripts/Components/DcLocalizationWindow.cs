@@ -3,6 +3,7 @@ using Kato.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Debug.Scripts.Components
 {
@@ -14,6 +15,8 @@ namespace Debug.Scripts.Components
         [SerializeField] private TextMeshProUGUI _infoText;
         [Space]
         [SerializeField] private Button _buttonPrefab;
+
+        private GameLocalization _localization;
         
         private void Start()
         {
@@ -25,14 +28,20 @@ namespace Debug.Scripts.Components
             UpdateLanguagesInfo();
         }
         
+        [Inject]
+        public void Construct(GameLocalization localization)
+        {
+            _localization = localization;
+        }
+        
         private void UpdateLanguagesInfo()
         {
             var info = new StringBuilder();
 
-            info.AppendLine($"<size=16.5>current: <color=yellow>{GameLocalization.CurrentLanguage.Code}</color></size>");
+            info.AppendLine($"<size=16.5>current: <color=yellow>{_localization.CurrentLanguage.Code}</color></size>");
             info.AppendLine();
 
-            foreach (var language in GameLocalization.Languages)
+            foreach (var language in _localization.Languages)
             {
                 info.AppendLine($"{language.Code}: <color=orange>{language.Keys.Count}</color>");
             }
@@ -42,7 +51,7 @@ namespace Debug.Scripts.Components
 
         private void InstantiateButtons()
         {
-            foreach (var language in GameLocalization.Languages)
+            foreach (var language in _localization.Languages)
             {
                 var langButton = Instantiate(_buttonPrefab, _content);
                 langButton.gameObject.SetActive(true);
@@ -53,9 +62,9 @@ namespace Debug.Scripts.Components
 
                 langButton.onClick.AddListener(() =>
                 {
-                    if (GameLocalization.CurrentLanguage.Code == language.Code) return;
+                    if (_localization.CurrentLanguage.Code == language.Code) return;
 
-                    GameLocalization.UpdateLanguage(language.Code);
+                    _localization.UpdateLanguage(language.Code);
                     UpdateLanguagesInfo();
                 });
             }

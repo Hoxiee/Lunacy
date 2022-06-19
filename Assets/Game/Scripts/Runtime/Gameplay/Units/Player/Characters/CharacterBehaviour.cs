@@ -91,7 +91,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         private void OnDestroy()
         {
-            _stateMachine.Destroy();
+            _stateMachine.ExitState();
         }
 
         private void Update()

@@ -37,19 +37,7 @@ namespace Kato.Components.Singleton
             }
 
             _instance = instance;
-
-            var container = FindObjectOfType<SingletonContainer>();
-
-            if (container != null)
-            {
-                _instance.transform.SetParent(container.transform);
-            }
-            else
-            {
-                _instance.transform.SetParent(null);
-                DontDestroyOnLoad(_instance.gameObject);
-            }
-
+            
             _instance.name = $"[Singleton] {_instance.name}";
 
             return _instance;

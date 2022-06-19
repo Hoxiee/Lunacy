@@ -1,11 +1,10 @@
-﻿using Kato.Components.Singleton;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 namespace Debug.Scripts
 {
-    public class DebugBehaviour : UnitySingleton<DebugBehaviour>
+    public class DebugBehaviour : MonoBehaviour
     {
         [SerializeField] private GameObject _uiComponent;
 
@@ -13,8 +12,6 @@ namespace Debug.Scripts
 
         private void Awake()
         {
-            if (HasInstance) return;
-            
             DebugCanvas ??= GetComponentInChildren<Canvas>();
 
             SceneManager.activeSceneChanged += delegate { InstantiateUIComponentIfNotExists(); };

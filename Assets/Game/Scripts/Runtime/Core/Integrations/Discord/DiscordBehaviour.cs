@@ -1,13 +1,13 @@
 ﻿using System;
 using Discord;
-using Kato.Components.Singleton;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Zenject;
 
 namespace Lunacy.Core.Integrations.Discord
 {
     [DisallowMultipleComponent]
-    public sealed class DiscordBehaviour : UnitySingleton<DiscordBehaviour>
+    public sealed class DiscordBehaviour : MonoBehaviour
     {
 #if UNITY_STANDALONE
         [FoldoutGroup("GENERAL"), SerializeField] private string _state;
@@ -31,42 +31,50 @@ namespace Lunacy.Core.Integrations.Discord
 
         private Lobby _lobby;
 
+        private GameSettings _gameSettings;
+        
+        [Inject]
+        public void Construct(GameSettings gameSettings)
+        {
+            _gameSettings = gameSettings;
+        }
+
         private void Start()
         {
             _timeStart = DateTimeOffset.Now.ToUnixTimeSeconds();
 
-            GameSettings.DiscordRPUpdated += OnDiscordStatusUpdated;
+            _gameSettings.DiscordRPUpdated += OnDiscordStatusUpdated;
         }
 
         private void OnDestroy()
         {
-            GameSettings.DiscordRPUpdated -= OnDiscordStatusUpdated;
+            _gameSettings.DiscordRPUpdated -= OnDiscordStatusUpdated;
 
             _discord?.Dispose();
         }
 
-        public static void SetState(string value)
+        public void SetState(string value)
         {
-            Instance._state = value;
+            _state = value;
             
-            Instance.UpdateActivity();
+            UpdateActivity();
         }
 
-        public static void SetDetails(string value)
+        public void SetDetails(string value)
         {
-            Instance._details = value;
+            _details = value;
             
-            Instance.UpdateActivity();
+            UpdateActivity();
         }
 
         private void CreateClient()
         {
             try
             {
-                Instance._discord = new global::Discord.Discord(long.Parse(Instance._clientID), (ulong) CreateFlags.NoRequireDiscord);
+                _discord = new global::Discord.Discord(long.Parse(_clientID), (ulong) CreateFlags.NoRequireDiscord);
                 
-                Instance._activityManager = Instance._discord.GetActivityManager();
-                Instance._lobbyManager = Instance._discord.GetLobbyManager();
+                _activityManager = _discord.GetActivityManager();
+                _lobbyManager = _discord.GetLobbyManager();
                 
                 UpdateActivity();
             }
@@ -80,15 +88,15 @@ namespace Lunacy.Core.Integrations.Discord
         {
             var activity = new Activity
             {
-                State = Instance._state,
-                Details = Instance._details,
+                State = _state,
+                Details = _details,
                 Party =
                 {
                     Id = "Test Party",
                     Size =
                     {
-                        CurrentSize = Instance._party,
-                        MaxSize = Instance._partySize
+                        CurrentSize = _party,
+                        MaxSize = _partySize
                     }
                 },
                 Secrets =
@@ -98,9 +106,9 @@ namespace Lunacy.Core.Integrations.Discord
                 },
                 Assets =
                 {
-                    LargeImage = Instance._largeImage,
+                    LargeImage = _largeImage,
                     LargeText = "Lunacy",
-                    SmallImage = Instance._smallImage,
+                    SmallImage = _smallImage,
                     SmallText = ""
                 },
                 Timestamps =
@@ -117,28 +125,28 @@ namespace Lunacy.Core.Integrations.Discord
         {
             try
             {
-                Instance._discord.RunCallbacks();
+                _discord.RunCallbacks();
             }
             catch
             {
-                Instance.Invoke(nameof(CreateClient), Instance._discordCheckRate);
+                Invoke(nameof(CreateClient), _discordCheckRate);
             }
         }
 
-        private static void OnDiscordStatusUpdated(bool enabled)
+        private void OnDiscordStatusUpdated(bool enabled)
         {
             if (enabled)
             {
-                Instance.InvokeRepeating(nameof(DiscordRun), 0, Instance._repeatRate);
+                InvokeRepeating(nameof(DiscordRun), 0, _repeatRate);
             }
             else
             {
-                Instance.CancelInvoke(nameof(DiscordRun));
+                CancelInvoke(nameof(DiscordRun));
                 
-                if (Instance._discord == null) return;
+                if (_discord == null) return;
                 
-                Instance._discord.Dispose();
-                Instance._discord = null;
+                _discord.Dispose();
+                _discord = null;
             }
         }
 #else

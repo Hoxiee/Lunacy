@@ -1,6 +1,7 @@
 ﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Kato.Localization.Components
 {
@@ -11,17 +12,25 @@ namespace Kato.Localization.Components
         [SerializeField] private string key;
         [Space]
         [SerializeField] private TextType textType;
+
+        private GameLocalization _localization;
+        
+        [Inject]
+        public void Construct(GameLocalization localization)
+        {
+            _localization = localization;
+        }
         
         private void Start()
         {
             Localize();
 
-            GameLocalization.LanguageUpdated += Localize;
+            _localization.LanguageUpdated += Localize;
         }
 
         private void OnDestroy()
         {
-            GameLocalization.LanguageUpdated -= Localize;
+            _localization.LanguageUpdated -= Localize;
         }
 
         internal void ChangeKey(string newKey)
@@ -33,7 +42,7 @@ namespace Kato.Localization.Components
         
         private void Localize()
         {
-            var value = GameLocalization.GetStringByKey(key);
+            var value = _localization.GetStringByKey(key);
             
             if (string.IsNullOrEmpty(value) == false)
             {

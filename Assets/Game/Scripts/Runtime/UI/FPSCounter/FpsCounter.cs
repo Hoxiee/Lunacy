@@ -1,6 +1,7 @@
 ﻿using Lunacy.Core;
 using TMPro;
 using UnityEngine;
+using Zenject;
 
 namespace Lunacy.UI.FPSCounter
 {
@@ -11,16 +12,24 @@ namespace Lunacy.UI.FPSCounter
         [SerializeField] private TextMeshProUGUI _counterText;
         [SerializeField] private float _refreshRate = 1f;
 
+        private GameSettings _gameSettings;
+
+        [Inject]
+        public void Construct(GameSettings gameSettings)
+        {
+            _gameSettings = gameSettings;
+        }
+
         private void Start()
         {
-            ToggleVisibility(GameSettings.FPSCounter);
+            ToggleVisibility(_gameSettings.FPSCounter);
 
-            GameSettings.FPSCounterUpdated += ToggleVisibility;
+            _gameSettings.FPSCounterUpdated += ToggleVisibility;
         }
 
         private void OnDestroy()
         {
-            GameSettings.FPSCounterUpdated -= ToggleVisibility;
+            _gameSettings.FPSCounterUpdated -= ToggleVisibility;
         }
 
         private void ToggleVisibility(bool active)
