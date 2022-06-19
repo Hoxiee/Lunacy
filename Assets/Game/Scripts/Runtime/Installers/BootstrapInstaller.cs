@@ -48,7 +48,7 @@ namespace Game.Scripts.Runtime.Installers
                 .Bind<ICoroutineRunner>()
                 .To<GameBootstrapper>()
                 .FromNewComponentOnNewGameObject()
-                .WithGameObjectName("[Service] Bootstrapper")
+                .WithGameObjectName("[Service] Game Bootstrapper")
                 .UnderTransform(_container)
                 .AsSingle()
                 .NonLazy();
@@ -76,9 +76,10 @@ namespace Game.Scripts.Runtime.Installers
             Container
                 .Bind<Debug.Scripts.DebugBehaviour>()
                 .FromComponentInNewPrefab(_debug.gameObject)
-                .WithGameObjectName("[Service] Debug")
+                .WithGameObjectName("[Service] DEBUG")
                 .UnderTransform(_container)
-                .AsSingle();
+                .AsSingle()
+                .NonLazy();
             #endif
             
             #if UNITY_STANDALONE
@@ -87,7 +88,8 @@ namespace Game.Scripts.Runtime.Installers
                 .FromComponentInNewPrefab(_discord.gameObject)
                 .WithGameObjectName("[Service] Discord")
                 .UnderTransform(_container)
-                .AsSingle();
+                .AsSingle()
+                .NonLazy();
             #endif
 
             Container
@@ -95,21 +97,24 @@ namespace Game.Scripts.Runtime.Installers
                 .FromComponentInNewPrefab(_localization.gameObject)
                 .WithGameObjectName("[Service] Localization")
                 .UnderTransform(_container)
-                .AsSingle();
+                .AsSingle()
+                .NonLazy();
 
             Container
                 .Bind<GameSettings>()
                 .FromComponentInNewPrefab(_gameSettings.gameObject)
-                .WithGameObjectName("[Service] Settings")
+                .WithGameObjectName("[Service] Game Settings")
                 .UnderTransform(_container)
-                .AsSingle();
+                .AsSingle()
+                .NonLazy();
 
             Container
                 .Bind<NetworkManager>()
                 .FromComponentInNewPrefab(_networkManager.gameObject)
-                .WithGameObjectName("[Service] Manager")
+                .WithGameObjectName("[Service] Network Manager")
                 .UnderTransform(_container)
-                .AsSingle();
+                .AsSingle()
+                .NonLazy();
         }
     }
 }
