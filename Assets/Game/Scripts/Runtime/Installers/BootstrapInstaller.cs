@@ -77,6 +77,7 @@ namespace Game.Scripts.Runtime.Installers
                 .Bind<Debug.Scripts.DebugBehaviour>()
                 .FromComponentInNewPrefab(_debug.gameObject)
                 .WithGameObjectName("[Service] Debug")
+                .UnderTransform(_container)
                 .AsSingle();
             #endif
             
