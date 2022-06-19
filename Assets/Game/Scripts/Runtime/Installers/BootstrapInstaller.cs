@@ -48,7 +48,7 @@ namespace Game.Scripts.Runtime.Installers
                 .Bind<ICoroutineRunner>()
                 .To<GameBootstrapper>()
                 .FromNewComponentOnNewGameObject()
-                .WithGameObjectName("GameBootstrapper")
+                .WithGameObjectName("[Service] Game Bootstrapper")
                 .UnderTransform(_container)
                 .AsSingle()
                 .NonLazy();
@@ -76,7 +76,7 @@ namespace Game.Scripts.Runtime.Installers
             Container
                 .Bind<Debug.Scripts.DebugBehaviour>()
                 .FromComponentInNewPrefab(_debug.gameObject)
-                .WithGameObjectName("[DEBUG]")
+                .WithGameObjectName("[Service] Debug")
                 .AsSingle();
             #endif
             
