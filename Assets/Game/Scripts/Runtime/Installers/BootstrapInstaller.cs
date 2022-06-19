@@ -30,7 +30,7 @@ namespace Game.Scripts.Runtime.Installers
             BindGameBootstrapper();
             BindSceneLoader();
             BindGameRunner();
-            BindGameSystems();
+            BindGameServices();
         }
 
         private void CreateServicesContainer()
@@ -48,7 +48,7 @@ namespace Game.Scripts.Runtime.Installers
                 .Bind<ICoroutineRunner>()
                 .To<GameBootstrapper>()
                 .FromNewComponentOnNewGameObject()
-                .WithGameObjectName("[Service] Game Bootstrapper")
+                .WithGameObjectName("[Service] Bootstrapper")
                 .UnderTransform(_container)
                 .AsSingle()
                 .NonLazy();
@@ -70,7 +70,7 @@ namespace Game.Scripts.Runtime.Installers
                 .NonLazy();
         }
         
-        private void BindGameSystems()
+        private void BindGameServices()
         {
             #if UNITY_DEBUG
             Container
@@ -93,21 +93,21 @@ namespace Game.Scripts.Runtime.Installers
             Container
                 .Bind<GameLocalization>()
                 .FromComponentInNewPrefab(_localization.gameObject)
-                .WithGameObjectName("[Service] Game Localization")
+                .WithGameObjectName("[Service] Localization")
                 .UnderTransform(_container)
                 .AsSingle();
 
             Container
                 .Bind<GameSettings>()
                 .FromComponentInNewPrefab(_gameSettings.gameObject)
-                .WithGameObjectName("[Service] Game Settings")
+                .WithGameObjectName("[Service] Settings")
                 .UnderTransform(_container)
                 .AsSingle();
 
             Container
                 .Bind<NetworkManager>()
                 .FromComponentInNewPrefab(_networkManager.gameObject)
-                .WithGameObjectName("[Service] Network Manager")
+                .WithGameObjectName("[Service] Manager")
                 .UnderTransform(_container)
                 .AsSingle();
         }
