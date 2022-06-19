@@ -13,7 +13,7 @@ namespace Debug.Scripts.Components.Drawers
 
         [SerializeField] private Button _buttonPrefab;
 
-        public override void Initial()
+        public override void Init()
         {
             ManualButtonsUpdate();
         }

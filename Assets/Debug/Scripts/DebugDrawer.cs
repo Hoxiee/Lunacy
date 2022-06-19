@@ -31,8 +31,8 @@ namespace Debug.Scripts
             
             BindToggleInput();
             BindEscapeInput();
-
-            Initial();
+            
+            Init();
         }
 
         public void Toggle()
@@ -92,6 +92,6 @@ namespace Debug.Scripts
         public virtual void AfterOpen() { }
         public virtual void AfterClose() { }
         
-        public abstract void Initial();
+        public abstract void Init();
     }
 }

@@ -31,6 +31,10 @@ namespace Game.Scripts.Runtime.Installers
             BindSceneLoader();
             BindGameRunner();
             BindGameServices();
+            
+            #if UNITY_DEBUG
+            BindDebug();
+            #endif
         }
 
         private void CreateServicesContainer()
@@ -72,16 +76,6 @@ namespace Game.Scripts.Runtime.Installers
         
         private void BindGameServices()
         {
-            #if UNITY_DEBUG
-            Container
-                .Bind<Debug.Scripts.DebugBehaviour>()
-                .FromComponentInNewPrefab(_debug.gameObject)
-                .WithGameObjectName("[Service] DEBUG")
-                .UnderTransform(_container)
-                .AsSingle()
-                .NonLazy();
-            #endif
-            
             #if UNITY_STANDALONE
             Container
                 .Bind<DiscordBehaviour>()
@@ -116,5 +110,18 @@ namespace Game.Scripts.Runtime.Installers
                 .AsSingle()
                 .NonLazy();
         }
+
+#if UNITY_DEBUG
+        private void BindDebug()
+        {
+            Container
+                .Bind<Debug.Scripts.DebugBehaviour>()
+                .FromComponentInNewPrefab(_debug.gameObject)
+                .WithGameObjectName("[Service] DEBUG")
+                .UnderTransform(_container)
+                .AsSingle()
+                .NonLazy();
+        }
+#endif
     }
 }

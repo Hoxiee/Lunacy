@@ -12,19 +12,30 @@ namespace Debug.Scripts.Components.Drawers
         [Header("Components")]
         [SerializeField] private RectTransform _content;
         [SerializeField] private Button _buttonPrefab;
-        
+
         private MenuViewer _menuViewer;
-        
-        public override void Initial()
+
+        public override void Init()
         {
             SceneManager.sceneLoaded += delegate
             {
-                _menuViewer ??= FindObjectOfType<MenuViewer>();
+                _menuViewer = null;
 
                 ManualButtonsUpdate();
             };
         }
-        
+
+        public override void OnOpen()
+        {
+            base.OnOpen();
+
+            if (_menuViewer != null) return;
+            
+            _menuViewer = FindObjectOfType<MenuViewer>();
+
+            ManualButtonsUpdate();
+        }
+
         public void Button_CloseMenu()
         {
             if (_menuViewer != null)
