@@ -6,16 +6,12 @@ using Mirror;
 using UnityEngine;
 using Zenject;
 
-#if UNITY_DEBUG
-using Debug.Scripts;
-#endif
-
 namespace Game.Scripts.Runtime.Installers
 {
     public sealed class BootstrapInstaller : MonoInstaller
     {
         #if UNITY_DEBUG
-        [SerializeField] private DebugBehaviour _debug;
+        [SerializeField] private Debug.Scripts.DebugBehaviour _debug;
         [Space]
         #endif
         #if UNITY_STANDALONE
@@ -78,7 +74,7 @@ namespace Game.Scripts.Runtime.Installers
         {
             #if UNITY_DEBUG
             Container
-                .Bind<DebugBehaviour>()
+                .Bind<Debug.Scripts.DebugBehaviour>()
                 .FromComponentInNewPrefab(_debug.gameObject)
                 .WithGameObjectName("[DEBUG]")
                 .AsSingle();
