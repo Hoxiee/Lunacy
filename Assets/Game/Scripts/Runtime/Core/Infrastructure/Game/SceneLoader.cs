@@ -7,12 +7,12 @@ namespace Lunacy.Core.Infrastructure.Game
 {
     public sealed class SceneLoader
     {
-        public async void LoadSceneAsync(string name, bool validateSceneName = true, float delay = 1f, Action onLoaded = null)
+        public async void LoadSceneAsync(string name, bool validateSceneName = true, float delay = 1f, Action<Scene> onLoaded = null)
         {
             await LoadSceneTask(name, validateSceneName, delay, onLoaded);
         }
 
-        private async UniTask LoadSceneTask(string name, bool validateSceneName, float delay = 1f, Action onLoaded = null)
+        private async UniTask LoadSceneTask(string name, bool validateSceneName, float delay = 1f, Action<Scene> onLoaded = null)
         {
             if (validateSceneName && SceneManager.GetActiveScene().name == name)
             {
@@ -30,7 +30,7 @@ namespace Lunacy.Core.Infrastructure.Game
             while (!loadOperation.isDone)
                 await UniTask.Yield();
 
-            onLoaded?.Invoke();
+            onLoaded?.Invoke(SceneManager.GetSceneByName(name));
         }
     }
 }

@@ -1,10 +1,12 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace Lunacy.Core.Infrastructure.Game.StateMachine.States
 {
     public sealed class GameplayState : GameState
     {
         private GameMode _gameMode;
+        private List<GameObject> _gameObjects;
 
         private readonly SceneLoader _sceneLoader;
 
@@ -17,11 +19,10 @@ namespace Lunacy.Core.Infrastructure.Game.StateMachine.States
         internal override void Enter()
         {
             Debug.Log($"[GAME STATES] Entered to GameplayState with {_gameMode.ToString()} game mode");
-            
-            // SceneManager.LoadScene("GameplayScene", LoadSceneMode.Single);
+
             _sceneLoader.LoadSceneAsync("GameplayScene", delay: 0);
         }
-
+        
         internal override void Exit()
         {
             

@@ -25,7 +25,7 @@ namespace Debug.PROTO.Scripts
         private void OnTriggerEnter2D(Collider2D other)
         {
             LerpRunes(1);
-            StartCoroutine(nameof(DoInvokeEventAfterDelay));
+            StartCoroutine(DoInvokeEventAfterDelay());
         }
 
         private void OnTriggerExit2D(Collider2D other)
@@ -45,7 +45,7 @@ namespace Debug.PROTO.Scripts
         private IEnumerator DoInvokeEventAfterDelay()
         {
             yield return new WaitForSeconds(_triggeringDelay);
-            
+
             _gameRunner.RequestState(_gameRunner.GameplayState.WithGameMode(_triggeringGameMode));
         }
     }

@@ -434,7 +434,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <IsFollow>k__BackingField: 1
   <Target>k__BackingField: {fileID: 0}
-  <SmoothTime>k__BackingField: 0.1
+  <SmoothTime>k__BackingField: 0.15
   <Offset>k__BackingField: {x: 0, y: 0, z: -10}
   <Zoom>k__BackingField: 5
 --- !u!1 &6478444430619202406
