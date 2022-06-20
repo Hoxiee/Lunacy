@@ -27,7 +27,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         [field: BoxGroup("Info", false), LabelText("Info")]
         [field: SerializeField]
-        public CharacterStats Stats { get; private set; } = new();
+        public CharacterStats Stats { get; private set; }
 
         [field: FoldoutGroup("References")]
         [field: SerializeField]
@@ -47,9 +47,6 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         internal WalkingState WalkingState { get; private set; }
         internal DashingState DashingState { get; private set; }
 
-        private readonly CharacterStateMachine _stateMachine = new();
-        private float _cooldownBetweenDash;
-
         public bool IsPlayable => Input != null;
         public bool HasDef => BaseStats.Def > 0;
         public bool HasDash => BaseStats.Dash != CharacterBaseStats.DashType.None;
@@ -57,6 +54,9 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         public bool IsDead => Stats.Hp <= 0;
         public bool CanDash => HasDash && Stats.Stamina > 0 && _cooldownBetweenDash <= 0;
 
+        private readonly CharacterStateMachine _stateMachine = new();
+        private float _cooldownBetweenDash;
+        
         private void Awake()
         {
             ID = ID.ToLower();
@@ -69,6 +69,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             Collider = GetComponent<CapsuleCollider2D>();
             Rigidbody = GetComponent<Rigidbody2D>();
             
+            Stats = new CharacterStats(BaseStats);
             ModuleResolver = new ModuleResolver<CharacterModule>();
         }
 
@@ -122,6 +123,9 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             
             Direction = direction;
             Animator.transform.SetLocalScaleX(Mathf.Abs(Animator.transform.localScale.x) * (float)Direction);
+            // Animator.transform.localScale = new Vector3(
+                // Mathf.Abs(Animator.transform.localScale.x) * (float)Direction, 
+                // Animator.transform.localScale.y);
         }
 
         public enum CharacterDirection

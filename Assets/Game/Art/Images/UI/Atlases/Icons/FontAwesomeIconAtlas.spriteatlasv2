@@ -1,13 +1,14 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!687078895 &4343727234628468602
-SpriteAtlas:
+--- !u!612988286 &1
+SpriteAtlasAsset:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: FontAwesomeIconAtlas
-  m_EditorData:
+  m_Name: 
+  m_MasterAtlas: {fileID: 0}
+  m_ImporterData:
     serializedVersion: 2
     textureSettings:
       serializedVersion: 2
@@ -63,47 +64,6 @@ SpriteAtlas:
     - {fileID: 2800000, guid: 48dbf4cd116ff430290a0800bf2a3773, type: 3}
     - {fileID: 2800000, guid: 2337671694fc1454f9684ea5ccb5f2ef, type: 3}
     bindAsDefault: 1
-    isAtlasV2: 0
+    isAtlasV2: 1
     cachedData: {fileID: 0}
-  m_MasterAtlas: {fileID: 0}
-  m_PackedSprites:
-  - {fileID: 21300000, guid: db10086070a904623bd9fe33a1e28c70, type: 3}
-  - {fileID: 21300000, guid: 5200af41d8c5a4168a04908d58e88764, type: 3}
-  - {fileID: 21300000, guid: 92d58051ca9944d5e82b3fcf08180ccb, type: 3}
-  - {fileID: 21300000, guid: 15fc7a6146ab74dfabe6df889454f3c4, type: 3}
-  - {fileID: 21300000, guid: 79b82aa1d3cde4c089ecd6df49df7b17, type: 3}
-  - {fileID: 21300000, guid: 6450d3a29c31a6a468147247c715169d, type: 3}
-  - {fileID: 21300000, guid: c2e18fb2f9031485697ac0d340819204, type: 3}
-  - {fileID: 21300000, guid: 4bd8e4c3b8cab40a4bc12e50fd83892b, type: 3}
-  - {fileID: 21300000, guid: 2337671694fc1454f9684ea5ccb5f2ef, type: 3}
-  - {fileID: 21300000, guid: 85fb4916001bb4fb0ab2bb0c3cb4f847, type: 3}
-  - {fileID: 21300000, guid: 7a1145d666ed24ae29d983186d790160, type: 3}
-  - {fileID: 21300000, guid: 34fff9a77b10648b7b897b011e0e61ed, type: 3}
-  - {fileID: 21300000, guid: 346c833a80c7a40848b34e8ed77960a6, type: 3}
-  - {fileID: 21300000, guid: c3b92e6ad2da44103a184f96c691f1d6, type: 3}
-  - {fileID: 21300000, guid: 3c947abb2bd3d4de4aace08621442df8, type: 3}
-  - {fileID: 21300000, guid: 559576ccd11874eb6a3307bfee9b11c3, type: 3}
-  - {fileID: 21300000, guid: 48dbf4cd116ff430290a0800bf2a3773, type: 3}
-  - {fileID: 21300000, guid: 2715eb5f0e6df439ebee30861bb64e7d, type: 3}
-  m_PackedSpriteNamesToIndex:
-  - thumbs-down-solid
-  - thumbs-down-regular
-  - chevron-down-solid
-  - caret-down-solid
-  - thumbs-up-solid
-  - settings
-  - chevron-left-solid
-  - trash-alt-solid
-  - user
-  - trash-solid
-  - thumbs-up-regular
-  - times-solid
-  - undo-alt-solid
-  - caret-left-solid
-  - angle-down-solid
-  - angle-left-solid
-  - undo-solid
-  - download-solid
-  m_RenderDataMap: {}
-  m_Tag: FontAwesomeIconAtlas
   m_IsVariant: 0

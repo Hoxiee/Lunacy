@@ -3,6 +3,7 @@ using Lunacy.Core;
 using Lunacy.Core.Infrastructure.Game;
 using Lunacy.Core.Integrations.Discord;
 using Mirror;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Zenject;
 
@@ -10,52 +11,25 @@ namespace Game.Scripts.Runtime.Installers
 {
     public sealed class BootstrapInstaller : MonoInstaller
     {
+        #region Services
+        
         #if UNITY_DEBUG
-        [SerializeField] private Debug.Scripts.DebugBehaviour _debug;
-        [Space]
+        [FoldoutGroup("Services")] [SerializeField] private Debug.Scripts.DebugBehaviour _debug;
         #endif
+        [FoldoutGroup("Services")] [SerializeField] private GameSettings _gameSettings;
+        [FoldoutGroup("Services")] [SerializeField] private GameLocalization _localization;
         #if UNITY_STANDALONE
-        [SerializeField] private DiscordBehaviour _discord;
+        [FoldoutGroup("Services")] [SerializeField] private DiscordBehaviour _discord;
         #endif
-        [SerializeField] private GameLocalization _localization;
-        [SerializeField] private GameSettings _gameSettings;
-        [SerializeField] private NetworkManager _networkManager;
-
-        private Transform _container;
+        [FoldoutGroup("Services")] [SerializeField] private NetworkManager _networkManager;
+        
+        #endregion
 
         public override void InstallBindings()
         {
-            CreateServicesContainer();
-            
-            BindGameBootstrapper();
             BindSceneLoader();
             BindGameRunner();
             BindGameServices();
-            
-            #if UNITY_DEBUG
-            BindDebug();
-            #endif
-        }
-
-        private void CreateServicesContainer()
-        {
-            _container = new GameObject("[SERVICES]").transform;
-            
-            DontDestroyOnLoad(_container);
-            
-            _container.SetAsFirstSibling();
-        }
-
-        private void BindGameBootstrapper()
-        {
-            Container
-                .Bind<ICoroutineRunner>()
-                .To<GameBootstrapper>()
-                .FromNewComponentOnNewGameObject()
-                .WithGameObjectName("[Service] Game Bootstrapper")
-                .UnderTransform(_container)
-                .AsSingle()
-                .NonLazy();
         }
 
         private void BindSceneLoader()
@@ -65,63 +39,60 @@ namespace Game.Scripts.Runtime.Installers
                 .AsSingle()
                 .NonLazy();
         }
-        
+
         private void BindGameRunner()
         {
             Container
-                .Bind<GameRunner>()
+                .BindInterfacesAndSelfTo<GameRunner>()
                 .AsSingle()
                 .NonLazy();
         }
-        
+
         private void BindGameServices()
         {
-            #if UNITY_STANDALONE
+            #if UNITY_DEBUG
             Container
-                .Bind<DiscordBehaviour>()
-                .FromComponentInNewPrefab(_discord.gameObject)
-                .WithGameObjectName("[Service] Discord")
-                .UnderTransform(_container)
+                .Bind<Debug.Scripts.DebugBehaviour>()
+                .FromComponentInNewPrefab(_debug.gameObject)
+                .WithGameObjectName("[Service] DEBUG")
+                .UnderTransformGroup("[SERVICES]")
                 .AsSingle()
                 .NonLazy();
             #endif
 
             Container
-                .Bind<GameLocalization>()
-                .FromComponentInNewPrefab(_localization.gameObject)
-                .WithGameObjectName("[Service] Localization")
-                .UnderTransform(_container)
-                .AsSingle()
-                .NonLazy();
-
-            Container
                 .Bind<GameSettings>()
                 .FromComponentInNewPrefab(_gameSettings.gameObject)
                 .WithGameObjectName("[Service] Game Settings")
-                .UnderTransform(_container)
+                .UnderTransformGroup("[SERVICES]")
                 .AsSingle()
                 .NonLazy();
-
+            
+            Container
+                .Bind<GameLocalization>()
+                .FromComponentInNewPrefab(_localization.gameObject)
+                .WithGameObjectName("[Service] Localization")
+                .UnderTransformGroup("[SERVICES]")
+                .AsSingle()
+                .NonLazy();
+            
             Container
                 .Bind<NetworkManager>()
                 .FromComponentInNewPrefab(_networkManager.gameObject)
                 .WithGameObjectName("[Service] Network Manager")
-                .UnderTransform(_container)
+                .UnderTransformGroup("[SERVICES]")
                 .AsSingle()
                 .NonLazy();
-        }
-
-#if UNITY_DEBUG
-        private void BindDebug()
-        {
+            
+            #if UNITY_STANDALONE
             Container
-                .Bind<Debug.Scripts.DebugBehaviour>()
-                .FromComponentInNewPrefab(_debug.gameObject)
-                .WithGameObjectName("[Service] DEBUG")
-                .UnderTransform(_container)
+                .Bind<DiscordBehaviour>()
+                .FromComponentInNewPrefab(_discord.gameObject)
+                .WithGameObjectName("[Service] Discord")
+                .UnderTransformGroup("[SERVICES]")
                 .AsSingle()
                 .NonLazy();
+            #endif
         }
-#endif
     }
 }

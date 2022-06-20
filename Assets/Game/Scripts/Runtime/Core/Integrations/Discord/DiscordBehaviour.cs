@@ -2,7 +2,6 @@
 using Discord;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using Zenject;
 
 namespace Lunacy.Core.Integrations.Discord
 {
@@ -30,25 +29,17 @@ namespace Lunacy.Core.Integrations.Discord
         private LobbyManager _lobbyManager;
 
         private Lobby _lobby;
-
-        private GameSettings _gameSettings;
         
-        [Inject]
-        public void Construct(GameSettings gameSettings)
-        {
-            _gameSettings = gameSettings;
-        }
-
         private void Start()
         {
             _timeStart = DateTimeOffset.Now.ToUnixTimeSeconds();
 
-            _gameSettings.DiscordRPUpdated += OnDiscordStatusUpdated;
+            GameSettings.Instance.DiscordRPUpdated += OnDiscordStatusUpdated;
         }
 
         private void OnDestroy()
         {
-            _gameSettings.DiscordRPUpdated -= OnDiscordStatusUpdated;
+            GameSettings.Instance.DiscordRPUpdated -= OnDiscordStatusUpdated;
 
             _discord?.Dispose();
         }

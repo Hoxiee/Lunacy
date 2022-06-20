@@ -75,7 +75,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1243359991
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: e0eab2fea8c906b4bbccf15d8e0bb7f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -101,7 +101,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <AnimationSpeed>k__BackingField: 1
-  <AnimationFramerate>k__BackingField: 8
+  <AnimationFramerate>k__BackingField: 6
   <Animations>k__BackingField:
   - {fileID: 11400000, guid: c26f1fa275011d643bf46a766695fac8, type: 2}
   - {fileID: 11400000, guid: 9f61efe9150e4a0498307ed6afbf37cf, type: 2}
@@ -217,7 +217,7 @@ MonoBehaviour:
     <Stamina>k__BackingField: 5
     <DefRegen>k__BackingField: 5
     <StaminaRegen>k__BackingField: 2
-    <Speed>k__BackingField: 0.6
+    <Speed>k__BackingField: 0.8
     <Dash>k__BackingField: 2
     <DashLength>k__BackingField: 4
     <DashCooldown>k__BackingField: 0.5
@@ -226,14 +226,6 @@ MonoBehaviour:
     <Chance>k__BackingField: 0.5
     <Materials>k__BackingField: []
     <EmitTrailIf>k__BackingField: 3
-  <Stats>k__BackingField:
-    <Hp>k__BackingField: 5
-    <Def>k__BackingField: 5
-    <Stamina>k__BackingField: 5
-    <DefRegen>k__BackingField: 5
-    <StaminaRegen>k__BackingField: 2
-    <DefRegenCooldown>k__BackingField: 0
-    <StaminaRegenCooldown>k__BackingField: 0
   <Animator>k__BackingField: {fileID: 6196298105072573321}
 --- !u!50 &6196298105702965532
 Rigidbody2D:

@@ -75,7 +75,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _debug: {fileID: 2039324286118209901, guid: 5d4164d549b5da0418d864007cd9e527, type: 3}
-  _discord: {fileID: 353938343209594134, guid: db8026eaf9cb54f45ad6ad5a36e33699, type: 3}
+  _gameSettings: {fileID: 6271103079437356310, guid: 6aa3194f47c6fa84aa367da899c2584c, type: 3}
   _localization: {fileID: 1323841357033450722, guid: 2cf6aeea372d3234c9df0e102e9fffe7, type: 3}
-  _gameSettings: {fileID: 6050748242471581346, guid: c7262791dae663e4b8d3ca8ad4d2e6ef, type: 3}
+  _discord: {fileID: 353938343209594134, guid: db8026eaf9cb54f45ad6ad5a36e33699, type: 3}
   _networkManager: {fileID: 639693170266486418, guid: 9a1ef4478e2dc4842a222ee31b6dfca3, type: 3}
+  _prefabsToInstantiating:
+  - {fileID: 6478444431986544058, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}

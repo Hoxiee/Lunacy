@@ -1,40 +1,34 @@
 ﻿using System;
-using System.Collections;
-using UnityEngine;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine.SceneManagement;
 
 namespace Lunacy.Core.Infrastructure.Game
 {
     public sealed class SceneLoader
     {
-        private readonly ICoroutineRunner _coroutineRunner;
-
-        public SceneLoader(ICoroutineRunner coroutineRunner)
+        public async void LoadSceneAsync(string name, bool validateSceneName = true, float delay = 1f, Action onLoaded = null)
         {
-            _coroutineRunner = coroutineRunner;
-        }
-        
-        public void LoadScene(string name, bool validateSceneName = true, Action onLoaded = null)
-        {
-            _coroutineRunner.StartCoroutine(LoadSceneCoroutine(name, validateSceneName, onLoaded));
+            await LoadSceneTask(name, validateSceneName, delay, onLoaded);
         }
 
-        private IEnumerator LoadSceneCoroutine(string name, bool validateSceneName, Action onLoaded = null)
+        private async UniTask LoadSceneTask(string name, bool validateSceneName, float delay = 1f, Action onLoaded = null)
         {
             if (validateSceneName && SceneManager.GetActiveScene().name == name)
             {
-                onLoaded?.Invoke();
-                yield break;
+                await UniTask.Yield(new CancellationToken());
             }
 
             var loadOperation = SceneManager.LoadSceneAsync(name);
+
             loadOperation.allowSceneActivation = false;
 
-            yield return new WaitForSeconds(1f);
+            await UniTask.Delay((int) (delay * 1000f));
+
             loadOperation.allowSceneActivation = true;
 
             while (!loadOperation.isDone)
-                yield return null;
+                await UniTask.Yield();
 
             onLoaded?.Invoke();
         }

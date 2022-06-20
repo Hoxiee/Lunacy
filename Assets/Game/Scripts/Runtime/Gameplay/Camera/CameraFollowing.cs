@@ -18,6 +18,8 @@ namespace Lunacy.Gameplay.Camera
 
         public UnityEngine.Camera Camera { get; private set; }
 
+        public bool CanMove => Camera != null && Target != false;
+
         private Vector3 _velocity;
 
         private void Awake()
@@ -32,28 +34,31 @@ namespace Lunacy.Gameplay.Camera
 
         private void LateUpdate()
         {
-            if (IsFollow)
-            {
-                Follow();
-            }
+            if (!CanMove) return;
+            
+            if (IsFollow) Follow();
         }
 
         public void ChangeZoom(float value)
         {
+            if (!CanMove) return;
+            
             Camera.DOOrthoSize(value, 0.5f);
         }
 
         public void ChangeTarget(Transform newTarget)
         {
-            if (newTarget == false || Target.GetInstanceID() == newTarget.GetInstanceID()) return;
+            if (newTarget == null || Target.GetInstanceID() == newTarget.GetInstanceID()) return;
 
             Target = newTarget;
         }
 
         private void Follow()
         {
-            if (Target == false) return;
-
+            if (!CanMove) return;
+            
+            if (!IsFollow) return;
+            
             transform.position =
                 Vector3.SmoothDamp(transform.position, Target.position + Offset, ref _velocity, SmoothTime);
         }

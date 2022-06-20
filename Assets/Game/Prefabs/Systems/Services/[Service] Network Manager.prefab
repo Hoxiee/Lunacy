@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8805851124686564659}
   - component: {fileID: 5380583877954133478}
   m_Layer: 0
-  m_Name: '[NetworkManager]'
+  m_Name: '[Service] Network Manager'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

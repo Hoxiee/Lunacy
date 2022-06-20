@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using Kato.Components.Singleton;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -9,6 +8,8 @@ namespace Lunacy.Core
     [DisallowMultipleComponent]
     public sealed class GameSettings : MonoBehaviour
     {
+        public static GameSettings Instance { get; private set; }
+        
         #region Serialized fields
 
         #if UNITY_EDITOR
@@ -92,27 +93,25 @@ namespace Lunacy.Core
 
         #endregion
 
-        #region MonoBehaviour
-
-        private void Start()
+        public void Awake()
         {
-            #if UNITY_EDITOR
-            if (loadFromPlayerPrefs)
-            {
+        #if UNITY_EDITOR
+            if (loadFromPlayerPrefs) 
                 LoadSettings();
-            }
-            else
-            {
+            else 
                 SaveSettings();
-            }
-            #else
-            LoadSettings();
-            #endif
 
             InitSettings();
-        }
+            
+            Instance = this;
+        #else
+            LoadSettings();
+            
+            InitSettings();
 
-        #endregion
+            Instance = this;
+        #endif
+        }
 
         private void InitSettings()
         {
@@ -192,7 +191,7 @@ namespace Lunacy.Core
             
             DisplayModeUpdated?.Invoke(screenMode);
         }
-
+        
         /// <summary>
         /// Setting the resolution of the game window from the available resolutions for the current screen
         /// </summary>
@@ -230,9 +229,12 @@ namespace Lunacy.Core
         /// <param name="target"></param>
         public void SetFPS(int target)
         {
-            if (target % 2 != 0) return;
-            if (target is <= 1 or >= 1001) return;
-            
+            if (target != -1)
+            {
+                if (target % 2 != 0) return;
+                if (target is <= 1 or >= 1001) return;
+            }
+
             _fps = target;
             Application.targetFrameRate = target;
             PlayerPrefs.SetInt("settings.fps", target);
@@ -255,5 +257,6 @@ namespace Lunacy.Core
 #endif
         
         #endregion
+        
     }
 }

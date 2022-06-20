@@ -11,6 +11,9 @@ namespace Lunacy.Core.Infrastructure.Game.StateMachine.States
         internal override void Enter()
         {
             Debug.Log("[GAME STATES] Entered to BootstrapState");
+            Debug.Log("[GAME STATES] Game booted");
+            
+            StateMachine.ChangeState(GameRunner.MainMenuState);
         }
 
         internal override void Exit()

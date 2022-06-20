@@ -1,19 +1,22 @@
 ﻿using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace Lunacy.Core.Infrastructure.Game.StateMachine.States
 {
     public sealed class LobbyState : GameState
     {
-        public LobbyState(GameRunner gameRunner, GameStateMachine stateMachine) : base(gameRunner, stateMachine)
+        private readonly SceneLoader _sceneLoader;
+        
+        public LobbyState(GameRunner gameRunner, GameStateMachine stateMachine, SceneLoader sceneLoader) 
+            : base(gameRunner, stateMachine)
         {
+            _sceneLoader = sceneLoader;
         }
 
         internal override void Enter()
         {
             Debug.Log("[GAME STATES] Entered to LobbyState");
 
-            SceneManager.LoadScene("LobbyScene", LoadSceneMode.Single);
+            _sceneLoader.LoadSceneAsync("LobbyScene", delay: 0);
         }
 
         internal override void Exit()

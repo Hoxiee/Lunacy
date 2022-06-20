@@ -46,10 +46,9 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            if (Character.CanDash)
-            {
-                StateMachine.ChangeState(Character.DashingState);
-            }
+            if (!Character.CanDash) return;
+            
+            StateMachine.ChangeState(Character.DashingState);
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Lunacy.Core.Components
+namespace Lunacy.Core.Extensions.Components
 {
     [AddComponentMenu("Lunacy/Components/DontDestroyOnLoad")]
     public sealed class DontDestroyOnLoad : MonoBehaviour

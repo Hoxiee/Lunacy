@@ -35,12 +35,8 @@ namespace Kato.Components.Singleton
             {
                 Destroy(allInstances[i]);
             }
-
-            _instance = instance;
             
-            _instance.name = $"[Singleton] {_instance.name}";
-
-            return _instance;
+            return _instance = instance;
         }
 
         private static TSingleton CreateInstance(bool canBeNull)
