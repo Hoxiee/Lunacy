@@ -1,4 +1,5 @@
 ﻿using Kato.PxAnimator;
+using Lunacy.Core.Systems;
 using Lunacy.Core.Systems.Module;
 using Lunacy.Gameplay.Units.Player.Characters.StateMachine;
 using Lunacy.Gameplay.Units.Player.Characters.StateMachine.States;
@@ -7,6 +8,7 @@ using Redcode.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Zenject;
 
 namespace Lunacy.Gameplay.Units.Player.Characters
 {
@@ -40,6 +42,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         internal CapsuleCollider2D Collider { get; private set; }
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
+        internal PostProcessingWorker PostProcessing { get; private set; }
 
         internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
 
@@ -56,6 +59,12 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         private readonly CharacterStateMachine _stateMachine = new();
         private float _cooldownBetweenDash;
+        
+        [Inject]
+        public void Construct(PostProcessingWorker postProcessingWorker)
+        {
+            PostProcessing = postProcessingWorker;
+        }
         
         private void Awake()
         {
@@ -123,9 +132,6 @@ namespace Lunacy.Gameplay.Units.Player.Characters
             
             Direction = direction;
             Animator.transform.SetLocalScaleX(Mathf.Abs(Animator.transform.localScale.x) * (float)Direction);
-            // Animator.transform.localScale = new Vector3(
-                // Mathf.Abs(Animator.transform.localScale.x) * (float)Direction, 
-                // Animator.transform.localScale.y);
         }
 
         public enum CharacterDirection

@@ -226,6 +226,7 @@ MonoBehaviour:
     <Chance>k__BackingField: 0.5
     <Materials>k__BackingField: []
     <EmitTrailIf>k__BackingField: 3
+    <UsePostProcessInDash>k__BackingField: 1
   <Animator>k__BackingField: {fileID: 6196298105072573321}
 --- !u!50 &6196298105702965532
 Rigidbody2D:

@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
+using DG.Tweening;
 using Lunacy.Gameplay.Game.Scripts.Runtime.Gameplay.Environment;
 using Lunacy.Gameplay.Units.Player.Characters.Modules;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 {
@@ -30,6 +32,15 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
                 : new Vector2((int)Character.Direction, 0);
             _direction *= Character.BaseStats.DashLength;
 
+            if (Character.BaseStats.UsePostProcessInDash)
+            {
+                Character.PostProcessing.DoProcess<ChromaticAberration>(a =>
+                {
+                    DOTween.To(setter => a.intensity.value = setter,
+                        a.intensity.value, 0.35f, DefaultDashingTime / 2).Play();
+                });
+            }
+
             if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
             {
                 DeactivateBarrierColliders();
@@ -45,6 +56,15 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         internal override void Exit()
         {
             Character.Animator.StopAnimation();
+
+            if (Character.BaseStats.UsePostProcessInDash)
+            {
+                Character.PostProcessing.DoProcess<ChromaticAberration>(a =>
+                {
+                    DOTween.To(setter => a.intensity.value = setter,
+                        a.intensity.value, 0.05f, DefaultDashingTime / 2).Play();
+                });
+            }
 
             if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
             {

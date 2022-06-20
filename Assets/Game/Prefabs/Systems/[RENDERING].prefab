@@ -312,7 +312,7 @@ GameObject:
   - component: {fileID: 6478444430421408838}
   - component: {fileID: 6478444430421408839}
   m_Layer: 0
-  m_Name: Cam_Main
+  m_Name: Camera Main
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1154,7 +1154,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_SortingLayerID: 1411890021
   m_SortingOrder: 0
   m_TargetDisplay: 0
