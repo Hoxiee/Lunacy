@@ -991,6 +991,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1318845873705826502}
   - component: {fileID: 2039324286118209901}
+  - component: {fileID: 4014282884864944021}
   m_Layer: 30
   m_Name: '[DEBUG]'
   m_TagString: Untagged
@@ -1027,7 +1028,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78657213269a1ad4bb958fea84c9cd78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _uiComponent: {fileID: 7726081918550529011, guid: 987af1360c295384f86911269ec872dd, type: 3}
+--- !u!114 &4014282884864944021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318845873705826501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d841fa1ed3834fb6ae7880067521693f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _windowsContainer: {fileID: 1861055498669721357}
 --- !u!1 &1529861445541302903
 GameObject:
   m_ObjectHideFlags: 0
@@ -1571,7 +1584,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1861055498669721357}
-  - component: {fileID: 1459899939}
   m_Layer: 30
   m_Name: Windows
   m_TagString: Untagged
@@ -1601,18 +1613,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1459899939
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3613675041361640354}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dae0a9d74ca04364bb6b5668f344159e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &3690752449597033716
 GameObject:
   m_ObjectHideFlags: 0
