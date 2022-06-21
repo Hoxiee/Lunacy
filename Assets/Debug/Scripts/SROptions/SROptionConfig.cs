@@ -24,7 +24,7 @@ namespace Debug.Scripts.SROptions
                 value =>
                 {
                     _networkManagerHudVisibility = value;
-                    networkManagerHUD.gameObject.SetActive(_networkManagerHudVisibility);
+                    networkManagerHUD.enabled = value;
                 },
                 "Debug Config");
         }
