@@ -29,9 +29,11 @@ namespace Kato.PxAnimator
 
 #if UNITY_EDITOR && ODIN_INSPECTOR
         [FoldoutGroup("DEBUG")]
-        [Button("Start animation", ButtonStyle.FoldoutButton, Expanded = true), DisableInEditorMode]
+        [Button("Start animation", ButtonStyle.FoldoutButton), DisableInEditorMode]
         private void DebugStartAnimation(string animationName, bool startRepeated)
         {
+            if (string.IsNullOrEmpty(animationName)) return;
+            
             Debug.Log($"[DEBUG] Starting \"{animationName}\" animation");
             _spriteRenderer ??= GetComponent<SpriteRenderer>();
             StartAnimation(animationName, startRepeated);
