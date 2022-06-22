@@ -50,7 +50,7 @@ MonoBehaviour:
   runInBackground: 1
   autoStartServerBuild: 1
   serverTickRate: 30
-  offlineScene: 
+  offlineScene: Assets/Game/Levels/Scenes/MainMenuScene.unity
   onlineScene: 
   transport: {fileID: 8805851124686564659}
   networkAddress: localhost
