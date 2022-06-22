@@ -5,8 +5,8 @@ namespace Lunacy.Core.Infrastructure.Game.StateMachine.States
 {
     public sealed class GameplayState : GameState
     {
-        private GameMode _gameMode;
-        private List<GameObject> _gameObjects;
+        private GameMode _gameMode = GameMode.Default;
+        private List<GameObject> _gameObjects = new();
 
         private readonly SceneLoader _sceneLoader;
 

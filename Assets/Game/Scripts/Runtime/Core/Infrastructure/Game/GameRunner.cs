@@ -1,7 +1,5 @@
-﻿using System;
-using Lunacy.Core.Infrastructure.Game.StateMachine;
+﻿using Lunacy.Core.Infrastructure.Game.StateMachine;
 using Lunacy.Core.Infrastructure.Game.StateMachine.States;
-using UnityEngine.SceneManagement;
 using Zenject;
 
 namespace Lunacy.Core.Infrastructure.Game
@@ -33,16 +31,25 @@ namespace Lunacy.Core.Infrastructure.Game
         #if UNITY_EDITOR
         public void Initialize()
         {
-            _stateMachine.Init(SceneManager.GetActiveScene().name switch {
-                "BootScene" => BootstrapState,
+            GameState state = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name switch
+            {
+                "BootstrapScene" => BootstrapState,
                 "MainMenuScene" => MainMenuState,
                 "LobbyScene" => LobbyState,
-                "GameplayState" => GameplayState,
-                _ => throw new ArgumentOutOfRangeException()
-            });
+                "GameplayScene" => GameplayState,
+                _ => null
+            };
+
+            if (state == null)
+            {
+                UnityEngine.Debug.LogWarning($"<color=red>Game can't start from this scene!</color> Auto-redirect to BootstrapScene");
+                state = BootstrapState;
+            }
+            
+            _stateMachine.Init(state);
         }
         #endif
-        
+
         public void RequestState(GameState newState)
         {
             if (_stateMachine.CurrentState.GetType() == newState.GetType()) return;
