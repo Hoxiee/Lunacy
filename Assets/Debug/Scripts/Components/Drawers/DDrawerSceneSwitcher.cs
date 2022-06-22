@@ -12,7 +12,7 @@ namespace Debug.Scripts.Components.Drawers
         [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
         [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
 
-        public override void Init()
+        protected override void Init()
         {
             ManualButtonsUpdate();
         }

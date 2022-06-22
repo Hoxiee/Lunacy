@@ -13,29 +13,37 @@ namespace Debug.Scripts
         [FoldoutGroup("General")]
         [SerializeField] private Graphic _focusGraphic;
 
+        [FoldoutGroup("General")]
+        [SerializeField] protected RectTransform Container;
+
         public void OnPointerDown(PointerEventData eventData)
         {
             if (eventData.pointerCurrentRaycast.gameObject == _focusGraphic.gameObject)
             {
-                transform.SetAsLastSibling();
+                Focus();
             }
         }
 
         public void Open()
         {
-            gameObject.SetActive(true);
+            Container.gameObject.SetActive(true);
         }
 
         public void Close()
         {
-            gameObject.SetActive(false);
+            Container.gameObject.SetActive(false);
         }
 
         public void Toggle()
         {
-            gameObject.SetActive(!gameObject.activeSelf);
+            Container.gameObject.SetActive(!Container.gameObject.activeSelf);
         }
 
-        public abstract void Init();
+        protected virtual void Focus()
+        {
+            transform.SetAsLastSibling();
+        }
+
+        protected abstract void Init();
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using Kato.Localization;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,23 +11,21 @@ namespace Debug.Scripts.Components.Windows
     [DisallowMultipleComponent]
     public sealed class DWindowLocalization : DebugWindow
     {
-        [Header("Components")]
-        [SerializeField] private RectTransform _content;
-        [SerializeField] private TextMeshProUGUI _infoText;
-        [Space]
-        [SerializeField] private Button _buttonPrefab;
+        [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
+        [FoldoutGroup("Components")] [SerializeField] private TextMeshProUGUI _infoText;
+        [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
 
         private GameLocalization _localization;
-        
-        public override void Init()
-        {
-            InstantiateButtons();
-        }
-        
+
         [Inject]
         public void Construct(GameLocalization localization)
         {
             _localization = localization;
+        }
+
+        protected override void Init()
+        {
+            InstantiateButtons();
         }
 
         private void OnEnable()

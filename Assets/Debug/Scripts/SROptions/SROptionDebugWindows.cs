@@ -1,25 +1,20 @@
 ﻿using Debug.Scripts.SROptions.Base;
-using UnityEngine;
 
 namespace Debug.Scripts.SROptions
 {
     // ReSharper disable once InconsistentNaming
     public sealed class SROptionDebugWindows : SROption
     {
-        public SROptionDebugWindows(RectTransform container)
+        public SROptionDebugWindows(DebugWindowViewer windowViewer)
         {
-            InstallDebugWindows(container);
+            InstallDebugWindows(windowViewer);
         }
 
-        private void InstallDebugWindows(RectTransform container)
+        private void InstallDebugWindows(DebugWindowViewer windowViewer)
         {
-            var windows = container.GetComponentsInChildren<DebugWindow>(true);
-
-            if (windows.Length == 0) return;
-
-            foreach (var window in windows)
+            foreach (var window in windowViewer.Windows)
             {
-                if (string.IsNullOrEmpty(window.Name)) continue;
+                if (string.IsNullOrEmpty(window.name)) return;
 
                 AddMethodOption(window.Name, window.Toggle, "Debug Windows");
             }

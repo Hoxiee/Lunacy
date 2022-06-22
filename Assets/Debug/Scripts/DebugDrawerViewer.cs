@@ -10,7 +10,7 @@ namespace Debug.Scripts
 
         public List<DebugDrawer> Drawers { get; } = new();
 
-        private void Start()
+        private void Awake()
         {
             foreach (var drawer in GetComponentsInChildren<DebugDrawer>())
             {
@@ -19,16 +19,21 @@ namespace Debug.Scripts
             }
         }
 
-        public void CloseAllDrawers(bool withoutActive = false)
+        public void CloseAllWithoutActive()
         {
             foreach (var drawer in Drawers)
             {
-                if (drawer == ActiveDrawer)
-                {
-                    if (withoutActive) continue;
-                    
-                    ActiveDrawer = null;
-                }
+                if (drawer == ActiveDrawer) continue;
+
+                drawer.Close();
+            }
+        }
+
+        public void CloseAll()
+        {
+            foreach (var drawer in Drawers)
+            {
+                if (drawer == ActiveDrawer) ActiveDrawer = null;
 
                 drawer.Close();
             }

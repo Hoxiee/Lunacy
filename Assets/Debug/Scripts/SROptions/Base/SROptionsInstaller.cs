@@ -7,11 +7,11 @@ namespace Debug.Scripts.SROptions.Base
     // ReSharper disable once InconsistentNaming
     public sealed class SROptionsInstaller : MonoBehaviour
     {
-        [FoldoutGroup("Windows")]
+        [FoldoutGroup("Viewers")]
         [SerializeField]
-        private RectTransform _windowsContainer;
+        private DebugWindowViewer _windowViewer;
         
-        [FoldoutGroup("Drawers")]
+        [FoldoutGroup("Viewers")]
         [SerializeField]
         private DebugDrawerViewer _drawerViewer;
 
@@ -29,7 +29,7 @@ namespace Debug.Scripts.SROptions.Base
         {
             _optionConfig = new SROptionConfig(FindObjectOfType<NetworkManagerHUD>());
             _optionDebugDrawers = new SROptionDebugDrawers(_drawerViewer);
-            _optionDebugWindows = new SROptionDebugWindows(_windowsContainer);
+            _optionDebugWindows = new SROptionDebugWindows(_windowViewer);
         }
 
         private void InstallOptions()

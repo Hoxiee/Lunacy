@@ -7,7 +7,7 @@ namespace Debug.Scripts
     {
         public List<DebugWindow> Windows { get; } = new();
 
-        private void Start()
+        private void Awake()
         {
             foreach (var window in GetComponentsInChildren<DebugWindow>())
             {
@@ -15,7 +15,7 @@ namespace Debug.Scripts
             }
         }
 
-        public void CloseAllWindows()
+        public void CloseAll()
         {
             foreach (var window in Windows)
             {

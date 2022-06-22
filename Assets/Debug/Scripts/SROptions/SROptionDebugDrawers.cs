@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using Debug.Scripts.SROptions.Base;
+﻿using Debug.Scripts.SROptions.Base;
 
 namespace Debug.Scripts.SROptions
 {
@@ -13,8 +12,10 @@ namespace Debug.Scripts.SROptions
 
         private void InstallDebugDrawers(DebugDrawerViewer drawerViewer)
         {
-            foreach (var drawer in drawerViewer.Drawers.Where(drawer => !string.IsNullOrEmpty(drawer.Name)))
+            foreach (var drawer in drawerViewer.Drawers)
             {
+                if (string.IsNullOrEmpty(drawer.name)) return;
+
                 AddMethodOption(drawer.Name, drawer.Toggle, "Debug Drawers");
             }
         }

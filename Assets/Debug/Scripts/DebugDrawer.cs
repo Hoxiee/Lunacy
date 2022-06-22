@@ -41,7 +41,7 @@ namespace Debug.Scripts
         public void Toggle()
         {
             if (!Container.gameObject.activeSelf) Open();
-            else  _debugDrawerViewer.CloseAllDrawers();
+            else  _debugDrawerViewer.CloseAll();
         }
 
         public void Open()
@@ -54,7 +54,7 @@ namespace Debug.Scripts
             tween.onComplete += AfterOpen;
 
             _debugDrawerViewer.ActiveDrawer = this;
-            _debugDrawerViewer.CloseAllDrawers(true);
+            _debugDrawerViewer.CloseAllWithoutActive();
         }
 
         public void Close()
@@ -87,14 +87,14 @@ namespace Debug.Scripts
         {
             _closeInput.AddBinding("<Keyboard>/escape");
             _closeInput.Enable();
-            _closeInput.started += delegate { _debugDrawerViewer.CloseAllDrawers(); };
+            _closeInput.started += delegate { _debugDrawerViewer.CloseAll(); };
         }
         
         public virtual void OnOpen() { }
         public virtual void OnClose() { }
         public virtual void AfterOpen() { }
         public virtual void AfterClose() { }
-        
-        public abstract void Init();
+
+        protected abstract void Init();
     }
 }

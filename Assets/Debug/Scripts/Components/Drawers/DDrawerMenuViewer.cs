@@ -15,7 +15,7 @@ namespace Debug.Scripts.Components.Drawers
 
         private MenuViewer _menuViewer;
 
-        public override void Init()
+        protected override void Init()
         {
             SceneManager.sceneLoaded += delegate
             {
