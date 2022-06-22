@@ -7,21 +7,21 @@ namespace Debug.Scripts
     public sealed class DebugDrawerViewer : MonoBehaviour
     {
         [ReadOnly, HideInEditorMode] public DebugDrawer ActiveDrawer;
-        
-        private readonly List<DebugDrawer> _drawers = new();
-        
+
+        public List<DebugDrawer> Drawers { get; } = new();
+
         private void Start()
         {
             foreach (var drawer in GetComponentsInChildren<DebugDrawer>())
             {
                 drawer.AddDrawerViewer(this);
-                _drawers.Add(drawer);
+                Drawers.Add(drawer);
             }
         }
 
         public void CloseAllDrawers(bool withoutActive = false)
         {
-            foreach (var drawer in _drawers)
+            foreach (var drawer in Drawers)
             {
                 if (drawer == ActiveDrawer)
                 {

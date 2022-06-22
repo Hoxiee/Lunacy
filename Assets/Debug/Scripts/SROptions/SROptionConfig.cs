@@ -17,7 +17,7 @@ namespace Debug.Scripts.SROptions
         {
             if (networkManagerHUD == null) return;
 
-            _networkManagerHudVisibility = networkManagerHUD.enabled;
+            _networkManagerHudVisibility = networkManagerHUD.gameObject.activeSelf;
 
             AddVarOption("Network Manager HUD",
                 () => _networkManagerHudVisibility,

@@ -1,5 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 using Kato.MenuManagement;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,9 +10,8 @@ namespace Debug.Scripts.Components.Drawers
 {
     public sealed class DDrawerMenuViewer : DebugDrawer
     {
-        [Header("Components")]
-        [SerializeField] private RectTransform _content;
-        [SerializeField] private Button _buttonPrefab;
+        [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
+        [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
 
         private MenuViewer _menuViewer;
 
@@ -27,8 +27,6 @@ namespace Debug.Scripts.Components.Drawers
 
         public override void OnOpen()
         {
-            base.OnOpen();
-
             if (_menuViewer != null) return;
             
             _menuViewer = FindObjectOfType<MenuViewer>();

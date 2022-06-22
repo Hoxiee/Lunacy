@@ -1,21 +1,23 @@
-﻿using UnityEngine;
+﻿using Sirenix.OdinInspector;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Debug.Scripts
 {
     [RequireComponent(typeof(RectTransform))]
-    public class DebugWindow : MonoBehaviour, IPointerDownHandler
+    public abstract class DebugWindow : MonoBehaviour, IPointerDownHandler
     {
         [field: SerializeField] public string Name { get; private set; }
         
-        [Space] [SerializeField] private Graphic focusGraphic;
+        [FoldoutGroup("General")]
+        [SerializeField] private Graphic _focusGraphic;
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (eventData.pointerCurrentRaycast.gameObject == focusGraphic.gameObject)
+            if (eventData.pointerCurrentRaycast.gameObject == _focusGraphic.gameObject)
             {
-                Focus();
+                transform.SetAsLastSibling();
             }
         }
 
@@ -34,9 +36,6 @@ namespace Debug.Scripts
             gameObject.SetActive(!gameObject.activeSelf);
         }
 
-        private void Focus()
-        {
-            transform.SetAsLastSibling();
-        }
+        public abstract void Init();
     }
 }

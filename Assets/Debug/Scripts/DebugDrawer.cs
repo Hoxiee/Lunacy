@@ -6,8 +6,11 @@ using UnityEngine.InputSystem;
 
 namespace Debug.Scripts
 {
+    [RequireComponent(typeof(RectTransform))]
     public abstract class DebugDrawer : MonoBehaviour
     {
+        [field: SerializeField] public string Name { get; private set; }
+        
         [FoldoutGroup("General"), PropertySpace(SpaceAfter = 8)]
         [SerializeField] protected InputAction ToggleInput = new();
         

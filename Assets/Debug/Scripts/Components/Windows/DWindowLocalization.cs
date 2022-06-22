@@ -5,10 +5,10 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace Debug.Scripts.Components
+namespace Debug.Scripts.Components.Windows
 {
     [DisallowMultipleComponent]
-    public class DcLocalizationWindow : MonoBehaviour
+    public sealed class DWindowLocalization : DebugWindow
     {
         [Header("Components")]
         [SerializeField] private RectTransform _content;
@@ -18,14 +18,9 @@ namespace Debug.Scripts.Components
 
         private GameLocalization _localization;
         
-        private void Start()
+        public override void Init()
         {
             InstantiateButtons();
-        }
-
-        private void OnEnable()
-        {
-            UpdateLanguagesInfo();
         }
         
         [Inject]
@@ -33,7 +28,12 @@ namespace Debug.Scripts.Components
         {
             _localization = localization;
         }
-        
+
+        private void OnEnable()
+        {
+            UpdateLanguagesInfo();
+        }
+
         private void UpdateLanguagesInfo()
         {
             var info = new StringBuilder();

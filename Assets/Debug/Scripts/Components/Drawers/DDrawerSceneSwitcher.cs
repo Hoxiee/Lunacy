@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,10 +9,8 @@ namespace Debug.Scripts.Components.Drawers
 {
     public sealed class DDrawerSceneSwitcher : DebugDrawer
     {
-        [Header("Components")] [SerializeField]
-        private RectTransform _content;
-
-        [SerializeField] private Button _buttonPrefab;
+        [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
+        [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
 
         public override void Init()
         {
