@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Game/Levels/Scenes/BootScene.unity
+    path: Assets/Game/Levels/Scenes/BootstrapScene.unity
     guid: 51ccaafeb186e0445adabfd2e3702c5e
   - enabled: 1
     path: Assets/Game/Levels/Scenes/MainMenuScene.unity
