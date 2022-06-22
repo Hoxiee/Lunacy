@@ -2,7 +2,7 @@
 
 namespace Lunacy.Core.Extensions
 {
-    public sealed class Observed<T>
+    public struct Observed<T>
     {
         public event Action OnValueChanged;
 
@@ -19,7 +19,7 @@ namespace Lunacy.Core.Extensions
             }
         }
 
-        public Observed(T value)
+        public Observed(T value) : this()
         {
             Value = value;
         }
