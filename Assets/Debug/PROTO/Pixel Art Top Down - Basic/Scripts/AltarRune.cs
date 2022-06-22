@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using Lunacy.Core.Infrastructure.Game;
@@ -25,13 +24,13 @@ namespace Debug.PROTO.Scripts
         private void OnTriggerEnter2D(Collider2D other)
         {
             LerpRunes(1);
-            StartCoroutine(DoInvokeEventAfterDelay());
+            Invoke(nameof(RequestGameplayState), _triggeringDelay);
         }
 
         private void OnTriggerExit2D(Collider2D other)
         {
             LerpRunes(0);
-            StopCoroutine(nameof(DoInvokeEventAfterDelay));
+            CancelInvoke(nameof(RequestGameplayState));
         }
 
         private void LerpRunes(float fade)
@@ -42,10 +41,8 @@ namespace Debug.PROTO.Scripts
             }
         }
 
-        private IEnumerator DoInvokeEventAfterDelay()
+        private void RequestGameplayState()
         {
-            yield return new WaitForSeconds(_triggeringDelay);
-
             _gameRunner.RequestState(_gameRunner.GameplayState.WithGameMode(_triggeringGameMode));
         }
     }
