@@ -1,7 +1,6 @@
 ﻿using Kato.MenuManagement;
 using Lunacy.Core.Infrastructure.Game;
 using Lunacy.UI.Menus.Settings;
-using UnityEditor;
 using Zenject;
 using Menu = Kato.MenuManagement.Menu;
 
@@ -32,9 +31,9 @@ namespace Lunacy.UI.Menus.Main
         public void Button_Exit()
         {
             #if UNITY_EDITOR
-            EditorApplication.ExitPlaymode();
+            UnityEditor.EditorApplication.ExitPlaymode();
             #else
-            Application.Quit();
+            UnityEngine.Application.Quit();
             #endif
         }
     }
