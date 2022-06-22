@@ -26,56 +26,20 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         internal override void Enter()
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Dash);
-
-            _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
-                ? Character.Rigidbody.velocity.normalized
-                : new Vector2((int)Character.Direction, 0);
-            _direction *= Character.BaseStats.DashLength;
-
-            if (Character.BaseStats.UsePostProcessInDash)
-            {
-                Character.PostProcessing.DoProcess<ChromaticAberration>(a =>
-                {
-                    DOTween.To(setter => a.intensity.value = setter,
-                        a.intensity.value, 0.35f, DefaultDashingTime / 2).Play();
-                });
-            }
-
-            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
-            {
-                DeactivateBarrierColliders();
-            }
-
-            if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
-                CharacterBaseStats.TrailCondition.OnDash)
-            {
-                _characterTrail.EnableTrail();
-            }
+            
+            CalculateDirection();
+            
+            RunPostProcessingEffectsIfEnabled();
+            DeactivateBarriersIfEnabled();
+            StartTrailIfEnabled();
         }
 
         internal override void Exit()
         {
             Character.Animator.StopAnimation();
-
-            if (Character.BaseStats.UsePostProcessInDash)
-            {
-                Character.PostProcessing.DoProcess<ChromaticAberration>(a =>
-                {
-                    DOTween.To(setter => a.intensity.value = setter,
-                        a.intensity.value, 0.05f, DefaultDashingTime / 2).Play();
-                });
-            }
-
-            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
-            {
-                ActivateBarrierColliders();
-            }
-
-            if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or 
-                CharacterBaseStats.TrailCondition.OnDash)
-            {
-                _characterTrail.DisableTrail();
-            }
+            
+            ActivateBarriersIfEnabled();
+            StopTrailIfEnabled();
         }
 
         internal override void FixedUpdate()
@@ -92,6 +56,72 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
                     ? Character.WalkingState
                     : Character.StandingState);
         }
+        
+        #region On Enter/Exit Methods
+        
+        private void CalculateDirection()
+        {
+            _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
+                ? Character.Rigidbody.velocity.normalized
+                : new Vector2((int)Character.Direction, 0);
+            _direction *= Character.BaseStats.DashLength;
+        }
+        
+        private void RunPostProcessingEffectsIfEnabled()
+        {
+            if (!Character.BaseStats.Visual.UsePostProcessingInDash) return;
+            
+            Character.PostProcessing.DoProcess<ChromaticAberration>(fx =>
+            {
+                var tween = DOTween.To(setter => fx.intensity.value = setter,
+                        fx.intensity.value, 1f, DefaultDashingTime)
+                    .SetEase(Character.BaseStats.Visual.DashPostProcessingCurve)
+                    .Play();
+
+                tween.onComplete += () => DOTween.To(
+                        setter => fx.intensity.value = setter, 
+                        fx.intensity.value, 0.05f, 0.1f)
+                    .Play();
+            });
+        }
+
+        private void DeactivateBarriersIfEnabled()
+        {
+            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
+            {
+                DeactivateBarrierColliders();
+            }
+        }
+
+        private void ActivateBarriersIfEnabled()
+        {
+            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
+            {
+                ActivateBarrierColliders();
+            }
+        }
+
+        private void StartTrailIfEnabled()
+        {
+            if (Character.BaseStats.Visual.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
+                CharacterBaseStats.TrailCondition.OnDash)
+            {
+                _characterTrail.EnableTrail();
+            }
+        }
+
+        private void StopTrailIfEnabled()
+        {
+            if (Character.BaseStats.Visual.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
+                CharacterBaseStats.TrailCondition.OnDash)
+            {
+                _characterTrail.DisableTrail();
+            }
+        }
+        
+        #endregion
+
+        #region Other
 
         private void DeactivateBarrierColliders()
         {
@@ -124,5 +154,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
             
             _deactivatedBarriers.Clear();
         }
+        
+        #endregion
     }
 }

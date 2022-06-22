@@ -105,6 +105,7 @@ MonoBehaviour:
   <Animations>k__BackingField:
   - {fileID: 11400000, guid: c26f1fa275011d643bf46a766695fac8, type: 2}
   - {fileID: 11400000, guid: 9f61efe9150e4a0498307ed6afbf37cf, type: 2}
+  - {fileID: 11400000, guid: b28b8c8d62a608e44a5527e85328f6de, type: 2}
 --- !u!114 &8105451993109774140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,8 +226,42 @@ MonoBehaviour:
     <Cost>k__BackingField: 10
     <Chance>k__BackingField: 0.5
     <Materials>k__BackingField: []
-    <EmitTrailIf>k__BackingField: 3
-    <UsePostProcessInDash>k__BackingField: 1
+    <Visual>k__BackingField:
+      <EmitTrailIf>k__BackingField: 3
+      <UsePostProcessingInDash>k__BackingField: 1
+      <DashPostProcessingCurve>k__BackingField:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.05038452
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.6671077
+          value: 0.294856
+          inSlope: 0.830383
+          outSlope: 0.830383
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.15094404
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0.05023138
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
   <Animator>k__BackingField: {fileID: 6196298105072573321}
 --- !u!50 &6196298105702965532
 Rigidbody2D:

@@ -10,24 +10,24 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         #region Foldout Group -> DATA
 
         [field: Title("General")]
-        [field: FoldoutGroup("DATA")]
+        [field: FoldoutGroup("Data")]
         [field: SerializeField, Range(1, 100)]
         public int Hp { get; private set; }
 
-        [field: FoldoutGroup("DATA")]
+        [field: FoldoutGroup("Data")]
         [field: SerializeField, Range(0, 100)]
         public int Def { get; private set; }
 
-        [field: FoldoutGroup("DATA")]
+        [field: FoldoutGroup("Data")]
         [field: SerializeField, Range(0, 100)]
         public int Stamina { get; private set; }
 
         [field: Title("Timers")]
-        [field: FoldoutGroup("DATA"), ShowIf("@Def > 0")]
+        [field: FoldoutGroup("Data"), ShowIf("@Def > 0")]
         [field: SerializeField, Range(0, 100)]
         public float DefRegen { get; private set; }
 
-        [field: FoldoutGroup("DATA"), ShowIf("@Stamina > 0")]
+        [field: FoldoutGroup("Data"), ShowIf("@Stamina > 0")]
         [field: SerializeField, Range(0, 100)]
         public float StaminaRegen { get; private set; }
 
@@ -35,19 +35,19 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         #region Foldout Group -> MOVEMENT
 
-        [field: FoldoutGroup("MOVEMENT")]
+        [field: FoldoutGroup("Movement")]
         [field: SerializeField, Range(0.1f, 100)]
         public float Speed { get; private set; }
 
-        [field: FoldoutGroup("MOVEMENT"), PropertySpace]
+        [field: FoldoutGroup("Movement"), PropertySpace]
         [field: SerializeField]
         public DashType Dash { get; private set; }
         
-        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash != DashType.None")]
+        [field: FoldoutGroup("Movement"), ShowIf("@Dash != DashType.None")]
         [field: SerializeField, Range(1, 30), LabelText("Length")]
         public float DashLength { get; private set; }
 
-        [field: FoldoutGroup("MOVEMENT"), ShowIf("@Dash != DashType.None")]
+        [field: FoldoutGroup("Movement"), ShowIf("@Dash != DashType.None")]
         [field: SerializeField, Range(0.1f, 100), LabelText("Cooldown")]
         public float DashCooldown { get; private set; }
 
@@ -55,37 +55,32 @@ namespace Lunacy.Gameplay.Units.Player.Characters
 
         #region Foldout Group -> OBTAINING
 
-        [field: FoldoutGroup("OBTAINING")]
+        [field: FoldoutGroup("Obtaining")]
         [field: SerializeField]
         public ObtainingType Obtaining { get; private set; }
 
         [field: Title("Data")]
-        [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Recruitment")]
+        [field: FoldoutGroup("Obtaining"), ShowIf("@Obtaining == ObtainingType.Recruitment")]
         [field: SerializeField, Range(1, 10000)]
         public int Cost { get; private set; }
 
         [field: Title("Data")]
-        [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Salvation")]
+        [field: FoldoutGroup("Obtaining"), ShowIf("@Obtaining == ObtainingType.Salvation")]
         [field: SerializeField, Range(0.001f, 1)]
         public float Chance { get; private set; }
 
         [field: Title("Data")]
-        [field: FoldoutGroup("OBTAINING"), ShowIf("@Obtaining == ObtainingType.Summon")]
+        [field: FoldoutGroup("Obtaining"), ShowIf("@Obtaining == ObtainingType.Summon")]
         [field: SerializeField]
         public List<ObtainingMaterial> Materials { get; private set; }
 
         #endregion
 
         #region Foldout Group -> VISUAL
-
-        [field: FoldoutGroup("VISUAL")]
-        [field: SerializeField]
-        public TrailCondition EmitTrailIf { get; private set; }
         
-        [field: FoldoutGroup("VISUAL")]
         [field: SerializeField]
-        public bool UsePostProcessInDash { get; private set; }
-
+        public CharacterVisual Visual { get; private set; }
+        
         #endregion
 
         [System.Serializable]
@@ -93,6 +88,19 @@ namespace Lunacy.Gameplay.Units.Player.Characters
         {
             [field: SerializeField] public string Id { get; private set; }
             [field: SerializeField, Range(1, 100)] public int Count { get; private set; }
+        }
+        
+        [System.Serializable]
+        public struct CharacterVisual
+        {
+            [field: SerializeField]
+            public TrailCondition EmitTrailIf { get; private set; }
+        
+            [field: SerializeField]
+            public bool UsePostProcessingInDash { get; private set; }
+
+            [field: SerializeField, ShowIf("UsePostProcessingInDash")]
+            public AnimationCurve DashPostProcessingCurve { get; private set; }
         }
 
         public enum DashType

@@ -2226,7 +2226,8 @@ GameObject:
   - component: {fileID: 140800465}
   - component: {fileID: 140800464}
   - component: {fileID: 140800463}
-  m_Layer: 0
+  - component: {fileID: 140800466}
+  m_Layer: 10
   m_Name: FantomBarrier
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2350,6 +2351,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &140800466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140800461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcad4ecfff5d4e07b30acf3973e7e8c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _fadeAfterDeactivating: 1
 --- !u!1 &372333428
 GameObject:
   m_ObjectHideFlags: 0

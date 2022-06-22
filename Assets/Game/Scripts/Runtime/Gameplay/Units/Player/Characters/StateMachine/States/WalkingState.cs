@@ -25,7 +25,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
 
             Reset();
 
-            if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
+            if (Character.BaseStats.Visual.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
                 CharacterBaseStats.TrailCondition.OnWalk)
             {
                 _characterTrail.EnableTrail();
@@ -39,7 +39,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
         {
             Character.Animator.StopAnimation();
 
-            if (Character.BaseStats.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
+            if (Character.BaseStats.Visual.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
                 CharacterBaseStats.TrailCondition.OnWalk)
             {
                 _characterTrail.DisableTrail();
