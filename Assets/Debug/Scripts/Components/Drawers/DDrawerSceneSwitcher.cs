@@ -14,7 +14,7 @@ namespace Debug.Scripts.Components.Drawers
 
         public override void Init()
         {
-            ManualButtonsUpdate();
+            InstantiateButtons();
         }
 
         public void ManualButtonsUpdate()
@@ -25,7 +25,7 @@ namespace Debug.Scripts.Components.Drawers
 
         private void InstantiateButtons()
         {
-            for (var i = 0; i < SceneManager.sceneCount; i++)
+            for (var i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
             {
                 var sceneButton = Instantiate(_buttonPrefab, _content.transform);
                 sceneButton.gameObject.SetActive(true);
