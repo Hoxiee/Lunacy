@@ -4,6 +4,7 @@ using Kato.MenuManagement;
 using Lunacy.Gameplay.Units.Player;
 using Lunacy.Gameplay.Units.Player.Characters;
 using Lunacy.Gameplay.Units.Player.Factories;
+using UnityEngine;
 using Zenject;
 
 namespace Lunacy.UI.Menus.Character
@@ -34,7 +35,7 @@ namespace Lunacy.UI.Menus.Character
 
         private void Start()
         {
-            
+            _player = _playerUnitFactory.Create(Vector2.zero, true);
         }
 
         public void Button_Start()
