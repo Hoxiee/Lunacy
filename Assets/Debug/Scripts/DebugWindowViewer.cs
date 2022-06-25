@@ -9,7 +9,11 @@ namespace Debug.Scripts
 
         private void Awake()
         {
-            foreach (var window in GetComponentsInChildren<DebugWindow>())
+            var windows = GetComponentsInChildren<DebugWindow>();
+
+            if (windows == null) return;
+            
+            foreach (var window in windows)
             {
                 Windows.Add(window);
             }

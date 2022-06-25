@@ -1,10 +1,10 @@
-﻿using Lunacy.Core.Infrastructure.Game.StateMachine;
-using Lunacy.Core.Infrastructure.Game.StateMachine.States;
+﻿using Lunacy.Core.Services.Settings.StateMachine;
+using Lunacy.Core.Services.Settings.StateMachine.States;
 using Zenject;
 
-namespace Lunacy.Core.Infrastructure.Game
+namespace Lunacy.Core.Services.Settings
 {
-    public sealed class GameRunner : IInitializable
+    public sealed class GameRunner : IInitializable, ITickable
     {
         public BootstrapState BootstrapState { get; private set; }
         public MainMenuState MainMenuState { get; private set; }
@@ -49,6 +49,11 @@ namespace Lunacy.Core.Infrastructure.Game
             _stateMachine.Init(state);
         }
         #endif
+
+        public void Tick()
+        {
+            _stateMachine.CurrentState.Tick();
+        }
 
         public void RequestState(GameState newState)
         {

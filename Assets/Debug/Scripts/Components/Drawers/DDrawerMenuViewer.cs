@@ -15,9 +15,9 @@ namespace Debug.Scripts.Components.Drawers
 
         private MenuViewer _menuViewer;
 
-        protected override void Init()
+        public override void Init()
         {
-            SceneManager.sceneLoaded += delegate
+            SceneManager.activeSceneChanged += delegate
             {
                 _menuViewer = null;
 
@@ -91,7 +91,11 @@ namespace Debug.Scripts.Components.Drawers
 
         private void DestroyButtons()
         {
-            foreach (var button in _content.GetComponentsInChildren<Button>())
+            var buttons = _content.GetComponentsInChildren<Button>();
+
+            if (buttons == null) return;
+
+            foreach (var button in buttons)
             {
                 Destroy(button.gameObject);
             }

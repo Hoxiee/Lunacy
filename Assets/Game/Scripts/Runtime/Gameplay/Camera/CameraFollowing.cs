@@ -48,7 +48,8 @@ namespace Lunacy.Gameplay.Camera
 
         public void ChangeTarget(Transform newTarget)
         {
-            if (newTarget == null || Target.GetInstanceID() == newTarget.GetInstanceID()) return;
+            if (Target && !newTarget) return;
+            if (Target && Target.GetInstanceID() == newTarget.GetInstanceID()) return;
 
             Target = newTarget;
         }

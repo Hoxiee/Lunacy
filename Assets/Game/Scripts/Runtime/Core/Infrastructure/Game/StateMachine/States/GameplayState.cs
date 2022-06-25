@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Lunacy.Core.Infrastructure.Game.StateMachine.States
+namespace Lunacy.Core.Services.Settings.StateMachine.States
 {
     public sealed class GameplayState : GameState
     {

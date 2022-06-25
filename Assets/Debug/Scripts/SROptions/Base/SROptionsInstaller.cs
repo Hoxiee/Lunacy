@@ -1,4 +1,4 @@
-﻿using Mirror;
+﻿using Plugins.RuntimeInspector.Scripts;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -15,6 +15,10 @@ namespace Debug.Scripts.SROptions.Base
         [SerializeField]
         private DebugDrawerViewer _drawerViewer;
 
+        [FoldoutGroup("Viewers")]
+        [SerializeField]
+        private HierarchyAndInspectorViewer _hierarchyAndInspectorViewer;
+
         private SROptionConfig _optionConfig;
         private SROptionDebugDrawers _optionDebugDrawers;
         private SROptionDebugWindows _optionDebugWindows;
@@ -27,7 +31,7 @@ namespace Debug.Scripts.SROptions.Base
 
         private void InitializeOptions()
         {
-            _optionConfig = new SROptionConfig(FindObjectOfType<NetworkManagerHUD>());
+            _optionConfig = new SROptionConfig(_hierarchyAndInspectorViewer);
             _optionDebugDrawers = new SROptionDebugDrawers(_drawerViewer);
             _optionDebugWindows = new SROptionDebugWindows(_windowViewer);
         }

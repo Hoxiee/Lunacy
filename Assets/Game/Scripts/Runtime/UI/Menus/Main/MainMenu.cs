@@ -1,5 +1,5 @@
 ﻿using Kato.MenuManagement;
-using Lunacy.Core.Infrastructure.Game;
+using Lunacy.Core.Services.Settings;
 using Lunacy.UI.Menus.Settings;
 using Zenject;
 using Menu = Kato.MenuManagement.Menu;

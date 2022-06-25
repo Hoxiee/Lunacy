@@ -1,5 +1,4 @@
-﻿using Mirror;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
 
@@ -15,23 +14,21 @@ namespace Lunacy.Gameplay.Units.Player.Characters.Factories
         }
 
         public CharacterBehaviour Create(CharacterBehaviour characterPrefab, Vector3 position, Quaternion rotation,
-            Transform parent, PlayerInput input)
+            Transform parent, PlayerInput input = null)
         {
             var character = _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(
                 characterPrefab, position, rotation, parent);
 
-            character.SetPlayerInput(input);
-
-            if (NetworkManager.singleton != null && NetworkManager.singleton.isNetworkActive)
+            if (input != null)
             {
-                NetworkServer.Spawn(character.gameObject);
+                character.SetPlayerInput(input);
             }
-
+            
             return character;
         }
 
         public CharacterBehaviour Create(CharacterBehaviour characterPrefab, Transform parent,
-            PlayerInput input)
+            PlayerInput input = null)
         {
             return Create(characterPrefab, Vector3.zero, Quaternion.identity, parent, input);
         }

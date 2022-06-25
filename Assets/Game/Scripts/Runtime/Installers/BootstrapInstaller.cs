@@ -1,9 +1,5 @@
-using Kato.Localization;
-using Lunacy.Core;
-using Lunacy.Core.Infrastructure.Game;
-using Lunacy.Core.Integrations.Discord;
-using Mirror;
-using Sirenix.OdinInspector;
+using Lunacy.Core.Services.Settings;
+using Lunacy.Core.Services.Settings.Services;
 using UnityEngine;
 using Zenject;
 
@@ -11,25 +7,17 @@ namespace Game.Scripts.Runtime.Installers
 {
     public sealed class BootstrapInstaller : MonoInstaller
     {
-        #region Services
-        
-        #if UNITY_DEBUG
-        [FoldoutGroup("Services")] [SerializeField] private Debug.Scripts.DebugBehaviour _debug;
-        #endif
-        [FoldoutGroup("Services")] [SerializeField] private GameSettings _gameSettings;
-        [FoldoutGroup("Services")] [SerializeField] private GameLocalization _localization;
-        #if UNITY_STANDALONE
-        [FoldoutGroup("Services")] [SerializeField] private DiscordBehaviour _discord;
-        #endif
-        [FoldoutGroup("Services")] [SerializeField] private NetworkManager _networkManager;
-        
-        #endregion
+        [SerializeField] private MonoBehaviourService[] _services;
+        [SerializeField] private GameObject[] _staticServices;
+
+        private Transform _serviceContainer;
 
         public override void InstallBindings()
         {
             BindSceneLoader();
             BindGameRunner();
             BindGameServices();
+            BindStaticGameServices();
         }
 
         private void BindSceneLoader()
@@ -50,49 +38,41 @@ namespace Game.Scripts.Runtime.Installers
 
         private void BindGameServices()
         {
-            #if UNITY_DEBUG
-            Container
-                .Bind<Debug.Scripts.DebugBehaviour>()
-                .FromComponentInNewPrefab(_debug.gameObject)
-                .WithGameObjectName("[Service] DEBUG")
-                .UnderTransformGroup("[SERVICES]")
-                .AsSingle()
-                .NonLazy();
-            #endif
+            CreateServiceContainerIfNeeded();
+            
+            foreach (var service in _services)
+            {
+                Container
+                    .Bind(service.GetType())
+                    .FromComponentInNewPrefab(service.gameObject)
+                    .WithGameObjectName($"[Service] {service.name}")
+                    .UnderTransform(_serviceContainer)
+                    .AsSingle()
+                    .NonLazy();
+            }
+        }
 
-            Container
-                .Bind<GameSettings>()
-                .FromComponentInNewPrefab(_gameSettings.gameObject)
-                .WithGameObjectName("[Service] Game Settings")
-                .UnderTransformGroup("[SERVICES]")
-                .AsSingle()
-                .NonLazy();
-            
-            Container
-                .Bind<GameLocalization>()
-                .FromComponentInNewPrefab(_localization.gameObject)
-                .WithGameObjectName("[Service] Localization")
-                .UnderTransformGroup("[SERVICES]")
-                .AsSingle()
-                .NonLazy();
-            
-            Container
-                .Bind<NetworkManager>()
-                .FromComponentInNewPrefab(_networkManager.gameObject)
-                .WithGameObjectName("[Service] Network Manager")
-                .UnderTransformGroup("[SERVICES]")
-                .AsSingle()
-                .NonLazy();
-            
-            #if UNITY_STANDALONE
-            Container
-                .Bind<DiscordBehaviour>()
-                .FromComponentInNewPrefab(_discord.gameObject)
-                .WithGameObjectName("[Service] Discord")
-                .UnderTransformGroup("[SERVICES]")
-                .AsSingle()
-                .NonLazy();
-            #endif
+        private void BindStaticGameServices()
+        {
+            CreateServiceContainerIfNeeded();
+
+            foreach (var service in _staticServices)
+            {
+                var serviceObj = Instantiate(service, _serviceContainer);
+
+                serviceObj.name = $"[Static Service] {service.name}";
+                
+                Container.QueueForInject(serviceObj);
+            }
+        }
+
+        private void CreateServiceContainerIfNeeded()
+        {
+            if (_serviceContainer == true) return;
+
+            _serviceContainer = new GameObject("[SERVICES]").transform;
+
+            DontDestroyOnLoad(_serviceContainer);
         }
     }
 }

@@ -1,5 +1,6 @@
 {
     "name": "StompyRobot.SRDebugger.Editor",
+    "rootNamespace": "",
     "references": [
         "StompyRobot.SRDebugger",
         "StompyRobot.SRF"
@@ -7,5 +8,14 @@
     "includePlatforms": [
         "Editor"
     ],
-    "excludePlatforms": []
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "UNITY_DEBUG"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

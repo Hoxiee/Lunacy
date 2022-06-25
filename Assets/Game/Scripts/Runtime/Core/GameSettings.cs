@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Linq;
+using Lunacy.Core.Services.Settings.Services;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Lunacy.Core
 {
     [DisallowMultipleComponent]
-    public sealed class GameSettings : MonoBehaviour
+    public sealed class GameSettings : MonoBehaviourService
     {
         public static GameSettings Instance { get; private set; }
         
@@ -124,22 +125,22 @@ namespace Lunacy.Core
         private void LoadSettings()
         {
             #if UNITY_STANDALONE
-            SetDiscordRP(PlayerPrefs.GetInt("settings.discordRP", DiscordRP ? 1 : 0) == 1);
+            SetDiscordRP(PlayerPrefs.GetInt("Settings.DiscordRP", DiscordRP ? 1 : 0) == 1);
             #endif
-            SetFPSCounter(PlayerPrefs.GetInt("settings.fpsCounter", FPSCounter ? 1 : 0) == 1);
+            SetFPSCounter(PlayerPrefs.GetInt("Settings.FpsCounter", FPSCounter ? 1 : 0) == 1);
                 
             #if UNITY_STANDALONE
-            SetVSync(PlayerPrefs.GetInt("settings.vsync", VSync ? 1 : 0) == 1);
+            SetVSync(PlayerPrefs.GetInt("Settings.VSync", VSync ? 1 : 0) == 1);
             #endif
-            SetFPS(PlayerPrefs.GetInt("settings.fps", FPS));
+            SetFPS(PlayerPrefs.GetInt("Settings.FPS", FPS));
         }
 
         private void SaveSettings()
         {
-            PlayerPrefs.SetInt("settings.discordRP", DiscordRP ? 1 : 0);
-            PlayerPrefs.SetInt("settings.fpsCounter", FPSCounter ? 1 : 0);
-            PlayerPrefs.SetInt("settings.vsync", VSync ? 1 : 0);
-            PlayerPrefs.SetInt("settings.fps", FPS);
+            PlayerPrefs.SetInt("Settings.DiscordRP", DiscordRP ? 1 : 0);
+            PlayerPrefs.SetInt("Settings.FpsCounter", FPSCounter ? 1 : 0);
+            PlayerPrefs.SetInt("Settings.VSync", VSync ? 1 : 0);
+            PlayerPrefs.SetInt("Settings.FPS", FPS);
         }
 
         #region Updating settings methods
@@ -150,24 +151,24 @@ namespace Lunacy.Core
         /// Setting up Discord Rich Presence
         /// </summary>
         /// <remarks>Available only for UNITY_STANDALONE.</remarks>
-        /// <param name="enabled"></param>
-        public void SetDiscordRP(bool enabled)
+        /// <param name="value"></param>
+        public void SetDiscordRP(bool value)
         {
-            _discordRP = enabled;
-            PlayerPrefs.SetInt("settings.discordRP", enabled ? 1 : 0);
-            DiscordRPUpdated?.Invoke(enabled);
+            _discordRP = value;
+            PlayerPrefs.SetInt("Settings.DiscordRP", value ? 1 : 0);
+            DiscordRPUpdated?.Invoke(value);
         }
         #endif
         
         /// <summary>
         /// Setting up FPS counter on the game screen
         /// </summary>
-        /// <param name="enabled"></param>
-        public void SetFPSCounter(bool enabled)
+        /// <param name="value"></param>
+        public void SetFPSCounter(bool value)
         {
-            _fpsCounter = enabled;
-            PlayerPrefs.SetInt("settings.fpsCounter", enabled ? 1 : 0);
-            FPSCounterUpdated?.Invoke(enabled);
+            _fpsCounter = value;
+            PlayerPrefs.SetInt("Settings.FpsCounter", value ? 1 : 0);
+            FPSCounterUpdated?.Invoke(value);
         }
         #endregion
 
@@ -213,13 +214,13 @@ namespace Lunacy.Core
         /// Setting the vertical synchronisation.
         /// </summary>
         /// <remarks>Available only for UNITY_STANDALONE.</remarks>
-        /// <param name="enabled"></param>
-        public void SetVSync(bool enabled)
+        /// <param name="value"></param>
+        public void SetVSync(bool value)
         {
-            _vsync = enabled;
+            _vsync = value;
             QualitySettings.vSyncCount = VSync ? 1 : 0;
-            PlayerPrefs.SetInt("settings.vsync", enabled ? 1 : 0);
-            VSyncUpdated?.Invoke(enabled);
+            PlayerPrefs.SetInt("Settings.VSync", value ? 1 : 0);
+            VSyncUpdated?.Invoke(value);
         }
         #endif
 
@@ -237,7 +238,7 @@ namespace Lunacy.Core
 
             _fps = target;
             Application.targetFrameRate = target;
-            PlayerPrefs.SetInt("settings.fps", target);
+            PlayerPrefs.SetInt("Settings.FPS", target);
             FPSUpdated?.Invoke(target);
         }
         #endregion

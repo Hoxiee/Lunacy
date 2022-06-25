@@ -1,4 +1,4 @@
-﻿namespace Lunacy.Core.Infrastructure.Game
+﻿namespace Lunacy.Core.Services.Settings
 {
     public enum GameMode
     {

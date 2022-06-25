@@ -23,5 +23,19 @@ namespace Lunacy.Core.Extensions
         {
             Value = value;
         }
+
+        public void SetValue(T value)
+        {
+            Value = value;
+        }
+
+        public bool SetValue(T value, Func<bool> validation)
+        {
+            if (!validation.Invoke()) return false;
+            
+            Value = value;
+            
+            return true;
+        }
     }
 }

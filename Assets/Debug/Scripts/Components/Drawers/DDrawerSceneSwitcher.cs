@@ -12,7 +12,7 @@ namespace Debug.Scripts.Components.Drawers
         [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
         [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
 
-        protected override void Init()
+        public override void Init()
         {
             ManualButtonsUpdate();
         }
@@ -46,7 +46,11 @@ namespace Debug.Scripts.Components.Drawers
 
         private void DestroyButtons()
         {
-            foreach (var button in _content.GetComponentsInChildren<Button>())
+            var buttons = _content.GetComponentsInChildren<Button>();
+            
+            if (buttons == null) return;
+            
+            foreach (var button in buttons)
             {
                 Destroy(button.gameObject);
             }

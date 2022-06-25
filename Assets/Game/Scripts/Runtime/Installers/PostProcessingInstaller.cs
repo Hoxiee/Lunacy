@@ -1,4 +1,4 @@
-﻿using Lunacy.Core.Systems;
+﻿using Lunacy.Core.Systems.PostProcessor;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Zenject;
@@ -18,8 +18,9 @@ namespace Game.Scripts.Runtime.Installers
         {
             Container
                 .Bind<PostProcessingWorker>()
-                .FromNewComponentOn(_volume.gameObject)
+                .FromNew()
                 .AsSingle()
+                .WithArguments(_volume)
                 .NonLazy();
         }
     }

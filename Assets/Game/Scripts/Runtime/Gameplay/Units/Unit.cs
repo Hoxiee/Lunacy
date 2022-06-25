@@ -1,8 +1,8 @@
-﻿using Mirror;
+﻿using UnityEngine;
 
 namespace Lunacy.Gameplay.Units
 {
-    public abstract class Unit : NetworkBehaviour
+    public abstract class Unit : MonoBehaviour
     {
     }
 }

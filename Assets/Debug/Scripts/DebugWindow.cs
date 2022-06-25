@@ -16,6 +16,11 @@ namespace Debug.Scripts
         [FoldoutGroup("General")]
         [SerializeField] protected RectTransform Container;
 
+        private void Start()
+        {
+            Init();
+        }
+
         public void OnPointerDown(PointerEventData eventData)
         {
             if (eventData.pointerCurrentRaycast.gameObject == _focusGraphic.gameObject)

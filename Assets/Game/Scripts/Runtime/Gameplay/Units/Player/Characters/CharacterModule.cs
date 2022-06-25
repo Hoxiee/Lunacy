@@ -1,4 +1,4 @@
-﻿using Lunacy.Core.Systems.Module;
+﻿using Lunacy.Core.Systems.PostProcessor.ModuleResolver;
 using UnityEngine;
 
 namespace Lunacy.Gameplay.Units.Player.Characters

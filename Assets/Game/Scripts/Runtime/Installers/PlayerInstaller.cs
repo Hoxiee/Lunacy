@@ -4,6 +4,7 @@ using Lunacy.Gameplay.Units.Player.Characters;
 using Lunacy.Gameplay.Units.Player.Characters.Factories;
 using Lunacy.Gameplay.Units.Player.Factories;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Zenject;
 
 namespace Game.Scripts.Runtime.Installers
@@ -11,6 +12,7 @@ namespace Game.Scripts.Runtime.Installers
     public sealed class PlayerInstaller : MonoInstaller
     {
         [SerializeField] private PlayerUnit _playerPrefab;
+        [SerializeField] private InputActionAsset _playerInputActionAsset;
         [SerializeField] private CameraFollowing _cameraFollowing;
         [Space]
         [SerializeField] private CharactersData _characters;
@@ -27,7 +29,7 @@ namespace Game.Scripts.Runtime.Installers
                 .Bind<IPlayerUnitFactory>()
                 .To<DefaultPlayerUnitFactory>()
                 .AsSingle()
-                .WithArguments(_playerPrefab, _cameraFollowing);
+                .WithArguments(_playerPrefab, _cameraFollowing, _playerInputActionAsset);
         }
 
         private void BindCharacter()

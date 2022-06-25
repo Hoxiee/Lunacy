@@ -11,7 +11,6 @@ using Zenject;
 
 namespace Lunacy.Gameplay.Units.Player
 {
-    [RequireComponent(typeof(PlayerInput))]
     public sealed class PlayerUnit : Unit
     {
         [ShowInInspector, ReadOnly]
@@ -31,8 +30,6 @@ namespace Lunacy.Gameplay.Units.Player
 
         private void Awake()
         {
-            _input = GetComponent<PlayerInput>();
-
             LoadPlayerData();
         }
 
@@ -58,8 +55,23 @@ namespace Lunacy.Gameplay.Units.Player
             _camera = cameraFollowing;
         }
 
+        public void SetPlayerInput(InputActionAsset inputAsset)
+        {
+            if (_input != null) return;
+
+            var input = gameObject.AddComponent<PlayerInput>();
+            input.actions = inputAsset;
+            input.defaultActionMap = "Player";
+
+            _input = input;
+            
+            _input.ActivateInput();
+        }
+
         public void LoadPlayerData()
         {
+            // if (!isLocalPlayer) return;
+            
             // TODO: Write normal data loading system
             AvailableCharacters = _characters.AllCharacters.Select(x => x.ID).ToList();
         }

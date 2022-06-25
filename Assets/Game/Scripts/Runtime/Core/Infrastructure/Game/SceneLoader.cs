@@ -3,10 +3,19 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine.SceneManagement;
 
-namespace Lunacy.Core.Infrastructure.Game
+namespace Lunacy.Core.Services.Settings
 {
     public sealed class SceneLoader
     {
+        public void LoadScene(string name, bool validateSceneName = true, float delay = 1f, Action<Scene> onLoaded = null)
+        {
+            if (validateSceneName && SceneManager.GetActiveScene().name == name) return;
+
+            SceneManager.LoadScene(name);
+            
+            onLoaded?.Invoke(SceneManager.GetSceneByName(name));
+        }
+        
         public async void LoadSceneAsync(string name, bool validateSceneName = true, float delay = 1f, Action<Scene> onLoaded = null)
         {
             await LoadSceneTask(name, validateSceneName, delay, onLoaded);

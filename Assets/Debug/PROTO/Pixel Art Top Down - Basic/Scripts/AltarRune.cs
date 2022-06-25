@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using DG.Tweening;
-using Lunacy.Core.Infrastructure.Game;
+using Lunacy.Core.Services.Settings;
 using UnityEngine;
 using Zenject;
 

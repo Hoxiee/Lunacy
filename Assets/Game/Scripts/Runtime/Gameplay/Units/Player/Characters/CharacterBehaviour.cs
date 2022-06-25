@@ -1,9 +1,8 @@
 ﻿using Kato.PxAnimator;
-using Lunacy.Core.Systems;
-using Lunacy.Core.Systems.Module;
+using Lunacy.Core.Systems.PostProcessor;
+using Lunacy.Core.Systems.PostProcessor.ModuleResolver;
 using Lunacy.Gameplay.Units.Player.Characters.StateMachine;
 using Lunacy.Gameplay.Units.Player.Characters.StateMachine.States;
-using Mirror;
 using Redcode.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -13,7 +12,7 @@ using Zenject;
 namespace Lunacy.Gameplay.Units.Player.Characters
 {
     [RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
-    public sealed class CharacterBehaviour : NetworkBehaviour
+    public sealed class CharacterBehaviour : MonoBehaviour
     {
         #region Inspector
         

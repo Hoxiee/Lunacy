@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using Kato.Localization;
+using Lunacy.Core.Services.Localization;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -25,12 +25,18 @@ namespace Debug.Scripts.Components.Windows
 
         protected override void Init()
         {
-            InstantiateButtons();
+            ManualButtonsUpdate();
         }
 
         private void OnEnable()
         {
             UpdateLanguagesInfo();
+        }
+        
+        public void ManualButtonsUpdate()
+        {
+            DestroyButtons();
+            InstantiateButtons();
         }
 
         private void UpdateLanguagesInfo()
@@ -66,6 +72,18 @@ namespace Debug.Scripts.Components.Windows
                     _localization.UpdateLanguage(language.Code);
                     UpdateLanguagesInfo();
                 });
+            }
+        }
+
+        private void DestroyButtons()
+        {
+            var buttons = _content.GetComponentsInChildren<Button>();
+
+            if (buttons == null) return;
+
+            foreach (var button in buttons)
+            {
+                Destroy(button.gameObject);
             }
         }
     }

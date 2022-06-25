@@ -31,11 +31,12 @@ namespace Debug.Scripts
         private void Awake()
         {
             ResetContainer();
-            
+        }
+
+        private void Start()
+        {
             BindToggleInput();
             BindEscapeInput();
-            
-            Init();
         }
 
         public void Toggle()
@@ -95,6 +96,6 @@ namespace Debug.Scripts
         public virtual void AfterOpen() { }
         public virtual void AfterClose() { }
 
-        protected abstract void Init();
+        public abstract void Init();
     }
 }

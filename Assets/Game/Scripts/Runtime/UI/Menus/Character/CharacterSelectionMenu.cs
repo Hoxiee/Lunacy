@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Kato.MenuManagement;
 using Lunacy.Gameplay.Units.Player;
 using Lunacy.Gameplay.Units.Player.Characters;
@@ -14,6 +15,8 @@ namespace Lunacy.UI.Menus.Character
 
         private PlayerUnit _player;
         private string _selectedCharacterId;
+
+        private readonly List<string> _alreadySelectedCharactersId = new();
 
         [Inject]
         public void Construct(MenuViewer menuViewer, IPlayerUnitFactory playerUnitFactory)
@@ -31,13 +34,23 @@ namespace Lunacy.UI.Menus.Character
 
         private void Start()
         {
-            _player = _playerUnitFactory.Create(UnityEngine.Vector2.zero);
+            
         }
 
         public void Button_Start()
         {
+            if (string.IsNullOrEmpty(_selectedCharacterId)) return;
+            // if (NetworkClient.isConnected && _alreadySelectedCharactersId.Contains(_selectedCharacterId)) return;
+
             _menuViewer.HideCurrent(true);
+
+            if (_player.CurrentCharacter)
+            {
+                _alreadySelectedCharactersId.Remove(_player.CurrentCharacter.ID);
+            }
+            
             _player.ChangeCharacter(_selectedCharacterId);
+            _alreadySelectedCharactersId.Add(_selectedCharacterId);
         }
     }
 }

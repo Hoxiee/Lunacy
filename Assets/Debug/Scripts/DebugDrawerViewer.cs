@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -12,10 +13,22 @@ namespace Debug.Scripts
 
         private void Awake()
         {
-            foreach (var drawer in GetComponentsInChildren<DebugDrawer>())
+            var drawers = GetComponentsInChildren<DebugDrawer>();
+            
+            if (drawers == null) return;
+            
+            foreach (var drawer in drawers)
             {
                 drawer.AddDrawerViewer(this);
                 Drawers.Add(drawer);
+            }
+        }
+
+        private void Start()
+        {
+            foreach (var drawer in Drawers)
+            {
+                drawer.Init();
             }
         }
 

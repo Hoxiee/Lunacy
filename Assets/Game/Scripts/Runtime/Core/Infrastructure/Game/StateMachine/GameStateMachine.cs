@@ -1,4 +1,4 @@
-﻿namespace Lunacy.Core.Infrastructure.Game.StateMachine
+﻿namespace Lunacy.Core.Services.Settings.StateMachine
 {
     public sealed class GameStateMachine
     {

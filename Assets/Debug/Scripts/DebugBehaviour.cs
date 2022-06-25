@@ -1,8 +1,8 @@
-﻿using UnityEngine;
+﻿using Lunacy.Core.Services.Settings.Services;
 
 namespace Debug.Scripts
 {
-    public class DebugBehaviour : MonoBehaviour
+    public class DebugBehaviour : MonoBehaviourService
     {
     }
 }
