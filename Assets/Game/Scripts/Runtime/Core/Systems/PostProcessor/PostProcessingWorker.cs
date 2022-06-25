@@ -1,5 +1,4 @@
 ﻿using System;
-using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace Lunacy.Core.Systems.PostProcessor
