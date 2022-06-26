@@ -26,7 +26,7 @@ namespace Lunacy.Gameplay.Units.Player
         private PlayerInput _input;
         private CameraFollowing _camera;
         private CharactersData _characters;
-        
+
         private ICharacterFactory _characterFactory;
 
         private void Awake()
