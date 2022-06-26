@@ -33,8 +33,6 @@ namespace Lunacy.Gameplay.Units.Player
         {
             LoadPlayerData();
         }
-        
-        
 
         [Inject]
         public void Construct(ICharacterFactory characterFactory, CharactersData characters)
