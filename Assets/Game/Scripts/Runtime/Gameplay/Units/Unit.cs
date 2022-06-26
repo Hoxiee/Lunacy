@@ -1,8 +1,8 @@
-﻿using UnityEngine;
+﻿using FishNet.Object;
 
 namespace Lunacy.Gameplay.Units
 {
-    public abstract class Unit : MonoBehaviour
+    public abstract class Unit : NetworkBehaviour
     {
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FishNet;
 using Lunacy.Gameplay.Camera;
 using Lunacy.Gameplay.Units.Player.Characters;
 using Lunacy.Gameplay.Units.Player.Characters.Factories;
@@ -32,6 +33,8 @@ namespace Lunacy.Gameplay.Units.Player
         {
             LoadPlayerData();
         }
+        
+        
 
         [Inject]
         public void Construct(ICharacterFactory characterFactory, CharactersData characters)
