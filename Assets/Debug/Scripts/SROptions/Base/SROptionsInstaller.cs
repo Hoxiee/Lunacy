@@ -5,12 +5,13 @@ using UnityEngine;
 namespace Debug.Scripts.SROptions.Base
 {
     // ReSharper disable once InconsistentNaming
+    [DefaultExecutionOrder(999)]
     public sealed class SROptionsInstaller : MonoBehaviour
     {
         [FoldoutGroup("Viewers")]
         [SerializeField]
         private DebugWindowViewer _windowViewer;
-        
+
         [FoldoutGroup("Viewers")]
         [SerializeField]
         private DebugDrawerViewer _drawerViewer;

@@ -114,7 +114,7 @@ namespace Kato.PxAnimator
         #endif
         
         #endregion
-
+        
         #region Events
         
         public event Action<PxAnimation> AnimationContinued, AnimationPaused, AnimationStarted, AnimationChanged, AnimationStopped;
@@ -274,10 +274,12 @@ namespace Kato.PxAnimator
         {
             if (IncreaseFrame() == false) return;
 
-            RenderFrame(
-                CurrentAnimation.Clips[CurrentFrame].Sprite,
-                CurrentAnimation.Clips[CurrentFrame].Offset,
-                CurrentAnimation.Clips[CurrentFrame].Size);
+            // RenderFrame(
+            //     CurrentAnimation.Clips[CurrentFrame].Sprite,
+            //     CurrentAnimation.Clips[CurrentFrame].Offset,
+            //     CurrentAnimation.Clips[CurrentFrame].Size);
+            
+            RenderFrame(CurrentAnimation.Clips[CurrentFrame]);
 
             if (CurrentFrame != NextFrame) return;
 
@@ -307,6 +309,6 @@ namespace Kato.PxAnimator
             return true;
         }
 
-        protected abstract void RenderFrame(Sprite frame, Vector2 offset, Vector2 size);
+        protected abstract void RenderFrame(Sprite frame);
     }
 }

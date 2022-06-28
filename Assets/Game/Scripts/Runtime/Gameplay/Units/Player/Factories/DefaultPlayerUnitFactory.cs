@@ -28,8 +28,7 @@ namespace Lunacy.Gameplay.Units.Player.Factories
 
             if (!localPlayer) return playerUnit;
             
-            playerUnit.SetCamera(_camera);
-            playerUnit.SetPlayerInput(_inputAsset);
+            playerUnit.Initialize(_camera, _inputAsset);
 
             return playerUnit;
         }

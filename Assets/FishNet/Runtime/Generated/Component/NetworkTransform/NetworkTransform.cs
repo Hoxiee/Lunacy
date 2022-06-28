@@ -231,7 +231,7 @@ namespace FishNet.Component.Transforming
         [Range(1, MAX_INTERPOLATION)]
         [SerializeField]
         private ushort _interpolation = 2;
-#pragma warning disable CS0067
+#pragma warning disable CS0414
         /// <summary>
         /// How many ticks to extrapolate.
         /// </summary>
@@ -239,7 +239,7 @@ namespace FishNet.Component.Transforming
         [Range(0, 1024)]
         [SerializeField]
         private ushort _extrapolation = 2;
-#pragma warning disable CS0067
+#pragma warning disable CS0414
         /// <summary>
         /// True to enable teleport threshhold.
         /// </summary>

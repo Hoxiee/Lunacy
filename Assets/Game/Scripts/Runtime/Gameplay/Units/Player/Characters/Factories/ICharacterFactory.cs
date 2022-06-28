@@ -9,5 +9,7 @@ namespace Lunacy.Gameplay.Units.Player.Characters.Factories
             Transform parent, PlayerInput input);
 
         public CharacterBehaviour Create(CharacterBehaviour characterPrefab, Transform parent, PlayerInput input);
+
+        public CharacterBehaviour Create(CharacterBehaviour characterPrefab, PlayerInput input);
     }
 }

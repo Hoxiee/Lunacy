@@ -17,12 +17,6 @@ namespace Debug.Scripts.Components.Drawers
             InstantiateButtons();
         }
 
-        public void ManualButtonsUpdate()
-        {
-            DestroyButtons();
-            InstantiateButtons();
-        }
-
         private void InstantiateButtons()
         {
             for (var i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
@@ -41,18 +35,6 @@ namespace Debug.Scripts.Components.Drawers
                         SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
                     }
                 });
-            }
-        }
-
-        private void DestroyButtons()
-        {
-            var buttons = _content.GetComponentsInChildren<Button>();
-            
-            if (buttons == null) return;
-            
-            foreach (var button in buttons)
-            {
-                Destroy(button.gameObject);
             }
         }
     }

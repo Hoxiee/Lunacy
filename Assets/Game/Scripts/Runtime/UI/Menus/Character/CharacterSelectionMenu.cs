@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using FishNet;
+using FishNet.Transporting;
 using Kato.MenuManagement;
 using Lunacy.Gameplay.Units.Player;
 using Lunacy.Gameplay.Units.Player.Characters;
@@ -15,42 +17,53 @@ namespace Lunacy.UI.Menus.Character
         private IPlayerUnitFactory _playerUnitFactory;
 
         private PlayerUnit _player;
+        private CharactersData _characters;
         private string _selectedCharacterId;
 
         private readonly List<string> _alreadySelectedCharactersId = new();
 
         [Inject]
-        public void Construct(MenuViewer menuViewer, IPlayerUnitFactory playerUnitFactory)
+        public void Construct(MenuViewer menuViewer, IPlayerUnitFactory playerUnitFactory, CharactersData characters)
         {
             _menuViewer = menuViewer;
             _playerUnitFactory = playerUnitFactory;
+            _characters = characters;
         }
-
-        // TODO: Remove after adding functional
-        [Inject]
-        public void Construct(CharactersData characters)
-        {
-            _selectedCharacterId = characters.AllCharacters.First().ID;
-        }
-
+ 
         private void Start()
         {
-            _player = _playerUnitFactory.Create(Vector2.zero, true);
+            InstanceFinder.ServerManager.StartConnection();
+            InstanceFinder.ClientManager.StartConnection();
+
+            InstanceFinder.ServerManager.OnServerConnectionState += OnServerConnected;
         }
+        
+        private void OnServerConnected(ServerConnectionStateArgs obj)
+        {
+            _player = _playerUnitFactory.Create(Vector2.zero, true);
+
+            InstanceFinder.ServerManager.Spawn(_player.gameObject, InstanceFinder.ClientManager.Connection);
+            
+            _selectedCharacterId = _player.AvailableCharacters.First();
+        }
+
+        
+        
+        // TODO: Add spawn with RPC
 
         public void Button_Start()
         {
             if (string.IsNullOrEmpty(_selectedCharacterId)) return;
-            // if (NetworkClient.isConnected && _alreadySelectedCharactersId.Contains(_selectedCharacterId)) return;
-
-            _menuViewer.HideCurrent(true);
-
+            if (_alreadySelectedCharactersId.Contains(_selectedCharacterId)) return;
+            
             if (_player.CurrentCharacter)
             {
-                _alreadySelectedCharactersId.Remove(_player.CurrentCharacter.ID);
+                _alreadySelectedCharactersId.Remove(_player.CurrentCharacter.Id);
             }
             
-            _player.ChangeCharacter(_selectedCharacterId);
+            if (!_player.ChangeCharacter(_selectedCharacterId)) return;
+            
+            _menuViewer.HideCurrent(true);
             _alreadySelectedCharactersId.Add(_selectedCharacterId);
         }
     }

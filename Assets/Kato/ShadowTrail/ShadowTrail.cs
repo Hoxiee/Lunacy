@@ -12,7 +12,7 @@ namespace Kato.ShadowTrail
     [AddComponentMenu("Kato/Game/Shadow Trail", 36)]
     public sealed class ShadowTrail : MonoBehaviour
     {
-        #region Inspector
+        #region Serialized
 
         #if ODIN_INSPECTOR
         [FoldoutGroup("General")]
@@ -46,7 +46,7 @@ namespace Kato.ShadowTrail
         [FoldoutGroup("Object Pool")]
         [SerializeField, Range(1, 1000)]
         private int _startingShadowsInPool = 10;
-        
+
         [FoldoutGroup("Object Pool")]
         [SerializeField, Range(1, 1000)]
         private int _maxShadowsInPool = 50;
@@ -59,15 +59,22 @@ namespace Kato.ShadowTrail
         [SerializeField]
         private Transform _poolParentObject;
 
-        [FoldoutGroup("Components")]
-        [SerializeField, Required]
+        [FoldoutGroup("Components"), Required]
+        [SerializeField]
         private GameObject _shadowPrefab;
 
-        [FoldoutGroup("Components")]
+        [FoldoutGroup("Components"), Required]
         [SerializeField]
         private SpriteRenderer _spriteRenderer;
 
-        #else
+        [FoldoutGroup("Components")]
+        [SerializeField]
+        private Transform _shadowTransformTarget;
+        
+        #endif
+
+        #if !ODIN_INSPECTOR
+        
         [Header("General")]
         public bool Emitting;
         public bool SmoothAttenuation;
@@ -88,6 +95,8 @@ namespace Kato.ShadowTrail
         [SerializeField] private Transform _poolParentObject;
         [SerializeField] private GameObject _shadowPrefab;
         [SerializeField] private SpriteRenderer _spriteRenderer;
+        [SerializeField]private Transform _shadowTransformTarget;
+        
         #endif
         
         #endregion
@@ -112,6 +121,7 @@ namespace Kato.ShadowTrail
         private void OnDestroy()
         {
             _shadowPool.Dispose();
+            Destroy(_poolParentObject.gameObject);
         }
 
         private void LateUpdate()
@@ -130,7 +140,7 @@ namespace Kato.ShadowTrail
                     throw new ArgumentOutOfRangeException();
             }
         }
-
+        
         private void SpawnShadowWithDistance()
         {
             if (Vector2.Distance(_latestPosition, transform.position) < _distanceBetweenShadowSpawn) return;
@@ -153,7 +163,7 @@ namespace Kato.ShadowTrail
         {
             var shadow = _shadowPool.Get().GetComponent<SpriteRenderer>();
 
-            SetShadowValues(shadow);
+            SetShadowValues(shadow, _shadowTransformTarget);
 
             if (SmoothAttenuation == false)
                 _shadowPool.Release(shadow.gameObject);
@@ -174,22 +184,30 @@ namespace Kato.ShadowTrail
 
             _shadowPool = new ObjectPool<GameObject>(
                 () => Instantiate(_shadowPrefab, _poolParentObject),
-                obj => obj.SetActive(true), 
+                obj => obj.SetActive(true),
                 obj => obj.SetActive(false),
                 Destroy, false, _startingShadowsInPool, _maxShadowsInPool);
         }
 
-        private void SetShadowValues(SpriteRenderer shadowRenderer)
+        private void SetShadowValues(SpriteRenderer shadowRenderer, Transform transformTarget = null)
         {
-            shadowRenderer.transform.localScale = _spriteRenderer.transform.localScale;
+            shadowRenderer.transform.localScale = transformTarget == null
+                ? _spriteRenderer.transform.localScale
+                : new Vector3(
+                    Mathf.Abs(_spriteRenderer.transform.localScale.x) * transformTarget.localScale.x,
+                    Mathf.Abs(_spriteRenderer.transform.localScale.y) * transformTarget.localScale.y, 1);
+            
             shadowRenderer.transform.position = _spriteRenderer.transform.position;
-            shadowRenderer.drawMode = _spriteRenderer.drawMode;
+            
             shadowRenderer.flipX = _spriteRenderer.flipX;
+            shadowRenderer.flipY = _spriteRenderer.flipY;
+            
+            shadowRenderer.drawMode = _spriteRenderer.drawMode;
             shadowRenderer.sprite = _spriteRenderer.sprite;
             shadowRenderer.size = _spriteRenderer.size;
             shadowRenderer.color = _color;
         }
-
+        
         private enum SpawnType
         {
             Distance,

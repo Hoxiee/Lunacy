@@ -17,19 +17,16 @@ namespace Debug.Scripts
         [FoldoutGroup("General")]
         [SerializeField] protected RectTransform Container;
         
-        private readonly InputAction _closeInput = new();
+        protected DebugDrawerViewer DebugDrawerViewer;
 
-        private DebugDrawerViewer _debugDrawerViewer;
+        private readonly InputAction _closeInput = new();
 
         private float _disabledPosition;
         
-        public void AddDrawerViewer(DebugDrawerViewer debugDrawerViewer)
-        {
-            _debugDrawerViewer = debugDrawerViewer;
-        }
-
         private void Awake()
         {
+            DebugDrawerViewer = GetComponentInParent<DebugDrawerViewer>();
+            
             ResetContainer();
         }
 
@@ -37,12 +34,13 @@ namespace Debug.Scripts
         {
             BindToggleInput();
             BindEscapeInput();
+            Init();
         }
 
         public void Toggle()
         {
             if (!Container.gameObject.activeSelf) Open();
-            else  _debugDrawerViewer.CloseAll();
+            else  DebugDrawerViewer.CloseAll();
         }
 
         public void Open()
@@ -54,8 +52,8 @@ namespace Debug.Scripts
             
             tween.onComplete += AfterOpen;
 
-            _debugDrawerViewer.ActiveDrawer = this;
-            _debugDrawerViewer.CloseAllWithoutActive();
+            DebugDrawerViewer.ActiveDrawer = this;
+            DebugDrawerViewer.CloseAllWithoutActive();
         }
 
         public void Close()
@@ -88,7 +86,7 @@ namespace Debug.Scripts
         {
             _closeInput.AddBinding("<Keyboard>/escape");
             _closeInput.Enable();
-            _closeInput.started += delegate { _debugDrawerViewer.CloseAll(); };
+            _closeInput.started += delegate { DebugDrawerViewer.CloseAll(); };
         }
         
         public virtual void OnOpen() { }

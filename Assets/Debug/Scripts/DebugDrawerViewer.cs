@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -9,27 +8,17 @@ namespace Debug.Scripts
     {
         [ReadOnly, HideInEditorMode] public DebugDrawer ActiveDrawer;
 
-        public List<DebugDrawer> Drawers { get; } = new();
-
-        private void Awake()
+        [field: SerializeField] public List<DebugDrawer> Drawers { get; private set; }
+        
+        public void AddDrawer(DebugDrawer drawer)
         {
-            var drawers = GetComponentsInChildren<DebugDrawer>();
-            
-            if (drawers == null) return;
-            
-            foreach (var drawer in drawers)
-            {
-                drawer.AddDrawerViewer(this);
-                Drawers.Add(drawer);
-            }
+            Drawers.Add(drawer);
         }
 
-        private void Start()
+        public void RemoveDrawer(DebugDrawer drawer)
         {
-            foreach (var drawer in Drawers)
-            {
-                drawer.Init();
-            }
+            drawer.Close();
+            Drawers.Remove(drawer);
         }
 
         public void CloseAllWithoutActive()

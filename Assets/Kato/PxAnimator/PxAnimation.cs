@@ -11,11 +11,12 @@ namespace Kato.PxAnimator
     {
         [field: SerializeField]
         public string Name { get; private set; }
-        
-        [field: SerializeField]
-        public Clip[] Clips { get; private set; }
 
-        public PxAnimation(string name, Clip[] clips)
+        [field: SerializeField]
+        [field: InlineEditor(InlineEditorModes.LargePreview)]
+        public Sprite[] Clips { get; private set; }
+
+        public PxAnimation(string name, Sprite[] clips)
         {
             Name = name;
             Clips = clips;
@@ -28,22 +29,13 @@ namespace Kato.PxAnimator
             [field: SerializeField, InlineEditor(InlineEditorModes.LargePreview)]
             public Sprite Sprite { get; private set; }
             
-            [field: SerializeField]
-            public Vector2 Offset { get; private set; }
-            
-            [field: SerializeField]
-            public Vector2 Size { get; private set; }
             #else
             [field: SerializeField] public Sprite Sprite { get; private set; }
-            [field: SerializeField] public Vector2 Offset { get; private set; }
-            [field: SerializeField] public Vector2 Size { get; private set; }
             #endif
 
-            public Clip(Sprite sprite, Vector2 offset, Vector2 size)
+            public Clip(Sprite sprite)
             {
                 Sprite = sprite;
-                Offset = offset;
-                Size = size;
             }
         }
     }

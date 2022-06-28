@@ -1,7 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using FishNet;
 using Lunacy.Gameplay.Camera;
 using Lunacy.Gameplay.Units.Player.Characters;
 using Lunacy.Gameplay.Units.Player.Characters.Factories;
@@ -29,11 +29,6 @@ namespace Lunacy.Gameplay.Units.Player
 
         private ICharacterFactory _characterFactory;
 
-        private void Awake()
-        {
-            LoadPlayerData();
-        }
-
         [Inject]
         public void Construct(ICharacterFactory characterFactory, CharactersData characters)
         {
@@ -41,23 +36,100 @@ namespace Lunacy.Gameplay.Units.Player
             _characters = characters;
         }
 
-        private void Update()
+        public void Initialize()
         {
-            if (Input.GetKeyDown(KeyCode.V))
-            {
-                ChangeCharacter("test_id");
-            }
+            LoadPlayerData();
         }
 
-        public void SetCamera(CameraFollowing cameraFollowing)
+        public void Initialize(CameraFollowing cameraFollowing, InputActionAsset inputAsset)
         {
+            LoadPlayerData();
+            SetCamera(cameraFollowing);
+            SetPlayerInput(inputAsset);
+        }
+
+        public bool ChangeCharacterTemporary(string id, float time, bool onlyAvailable = true)
+        {
+            if (string.IsNullOrEmpty(id)) return false;
+            if (!CurrentCharacter || CurrentCharacter.Id == id) return false;
+            if (!_characters.Contains(id)) return false;
+            if (onlyAvailable && !AvailableCharacters.Contains(id)) return false;
+            
+            StartCoroutine(ChangeCharacterTemporaryRoutine(id, time));
+
+            return true;
+        }
+
+        public bool ChangeCharacter(string id, bool onlyAvailable = true)
+        {
+            // if (!base.IsOwner) return false;
+            
+            id = id.ToLower();
+
+            if (string.IsNullOrEmpty(id)) return false;
+            if (!_characters.Contains(id)) return false;
+            if (onlyAvailable && !AvailableCharacters.Contains(id)) return false;
+
+            CharacterBehaviour previousCharacter = null;
+            if (CurrentCharacter)
+            {
+                if (CurrentCharacter.Id == id) return false;
+                
+                previousCharacter = CurrentCharacter;
+                
+                Destroy(CurrentCharacter.gameObject);
+            }
+
+            var newCharacter = _characters.GetCharacterById(id);
+
+            CurrentCharacter = previousCharacter
+                ? _characterFactory.Create(
+                    newCharacter, previousCharacter.Container.position, previousCharacter.Container.rotation, transform, _input)
+                : _characterFactory.Create(
+                    newCharacter, _spawnPoint, Quaternion.identity, transform, _input);
+
+            if (_camera)
+            {
+                _camera.ChangeTarget(CurrentCharacter.Container);
+            }
+
+            CharacterChanged?.Invoke(CurrentCharacter);
+
+            return true;
+        }
+
+        private IEnumerator ChangeCharacterTemporaryRoutine(string id, float time)
+        {
+            var previousCharacter = CurrentCharacter.Id;
+
+            ChangeCharacter(id);
+            
+            yield return new WaitForSeconds(time);
+
+            ChangeCharacter(previousCharacter);
+        }
+
+        private void LoadPlayerData()
+        {
+            // if (!base.IsOwner) return;
+            
+            // TODO: Write normal data loading system
+            AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
+        }
+
+        private void SetCamera(CameraFollowing cameraFollowing)
+        {
+            // if (!base.IsOwner) return;
+
             if (_camera != null) return;
             
             _camera = cameraFollowing;
         }
 
-        public void SetPlayerInput(InputActionAsset inputAsset)
+        private void SetPlayerInput(InputActionAsset inputAsset)
         {
+            // if (!base.IsOwner) return;
+            
             if (_input != null) return;
 
             var input = gameObject.AddComponent<PlayerInput>();
@@ -67,45 +139,6 @@ namespace Lunacy.Gameplay.Units.Player
             _input = input;
             
             _input.ActivateInput();
-        }
-
-        public void LoadPlayerData()
-        {
-            // if (!isLocalPlayer) return;
-            
-            // TODO: Write normal data loading system
-            AvailableCharacters = _characters.AllCharacters.Select(x => x.ID).ToList();
-        }
-
-        public bool ChangeCharacter(string id)
-        {
-            id = id.ToLower();
-
-            if (string.IsNullOrEmpty(id) || !AvailableCharacters.Contains(id)) return false;
-
-            var character = _characters.GetCharacterById(id);
-
-            if (character == null) return false;
-
-            var cachedCurrentCharacter = CurrentCharacter;
-
-            if (CurrentCharacter != null) Destroy(CurrentCharacter.gameObject);
-
-            CurrentCharacter = cachedCurrentCharacter != null
-                ? _characterFactory.Create(
-                    character, cachedCurrentCharacter.transform.position, cachedCurrentCharacter.transform.rotation,
-                    transform, _input)
-                : _characterFactory.Create(
-                    character, _spawnPoint, Quaternion.identity, transform, _input);
-
-            if (_camera != null)
-            {
-                _camera.ChangeTarget(CurrentCharacter.transform);
-            }
-
-            CharacterChanged?.Invoke(CurrentCharacter);
-
-            return true;
         }
     }
 }

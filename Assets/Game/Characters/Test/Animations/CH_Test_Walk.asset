@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 969178ca4f099484dbc4e6b9bfdcb048, type: 3}
+  m_Name: CH_Test_Walk
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: walk
+  <Clips>k__BackingField:
+  - {fileID: 21300000, guid: 30401f9cdb505a544b71e548aed73dd8, type: 3}
+  - {fileID: 21300000, guid: 4c835a84590a0ec4f9dc7d4da7fccb6b, type: 3}
+  - {fileID: 21300000, guid: 8d4531dd02ecad947aff92f0ab45de27, type: 3}
+  - {fileID: 21300000, guid: 98a09b0e91721a34cb0a2a62a893a05b, type: 3}
+  - {fileID: 21300000, guid: 13092db58b8a55643b26003328f813b5, type: 3}
+  - {fileID: 21300000, guid: 073c4b780336ff64a9fcfb9074945d6a, type: 3}

@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <AllCharacters>k__BackingField:
   - {fileID: 6196298105702965535, guid: 8f793b64f541ec7438d2ece792134983, type: 3}
+  - {fileID: 3398103808480163279, guid: 1750eee264830564ba91f20dcbc36c7b, type: 3}
+  - {fileID: 2908346635560723582, guid: 203425a2fdaa0a34ab36da6d694071a4, type: 3}

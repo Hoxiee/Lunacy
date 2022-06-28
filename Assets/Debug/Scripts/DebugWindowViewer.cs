@@ -5,18 +5,17 @@ namespace Debug.Scripts
 {
     public sealed class DebugWindowViewer : MonoBehaviour
     {
-        public List<DebugWindow> Windows { get; } = new();
-
-        private void Awake()
+        [field: SerializeField] public List<DebugWindow> Windows { get; private set; }
+        
+        public void AddWindow(DebugWindow window)
         {
-            var windows = GetComponentsInChildren<DebugWindow>();
+            Windows.Add(window);
+        }
 
-            if (windows == null) return;
-            
-            foreach (var window in windows)
-            {
-                Windows.Add(window);
-            }
+        public void RemoveWindow(DebugWindow window)
+        {
+            window.Close();
+            Windows.Remove(window);
         }
 
         public void CloseAll()
