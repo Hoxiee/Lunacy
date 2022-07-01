@@ -1,7 +1,7 @@
 ﻿using Kato.ShadowTrail;
 using UnityEngine;
 
-namespace Lunacy.Gameplay.Units.Player.Characters.Modules
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Modules
 {
     [RequireComponent(typeof(ShadowTrail))]
     public sealed class TrailCharacterModule : CharacterModule

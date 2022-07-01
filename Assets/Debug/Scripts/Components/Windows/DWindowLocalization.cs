@@ -1,5 +1,5 @@
 ﻿using System.Text;
-using Lunacy.Core.Services.Localization;
+using Game.Scripts.Runtime.Core.Services.Localization;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;

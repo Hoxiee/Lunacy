@@ -59,7 +59,7 @@ namespace Kato.MenuManagement
             return null;
         }
 
-        public void Show(Menu menu, bool remember = true, bool destroy = false)
+        public Menu Show(Menu menu, bool remember = true, bool destroy = false)
         {
             if (CurrentMenu != null)
             {
@@ -72,16 +72,18 @@ namespace Kato.MenuManagement
             }
             
             ShowOrInstantiate(menu);
+
+            return CurrentMenu;
         }
 
-        public void Show(string menuName, bool remember = true, bool destroy = false)
+        public Menu Show(string menuName, bool remember = true, bool destroy = false)
         {
-            if (string.IsNullOrEmpty(menuName)) return;
+            if (string.IsNullOrEmpty(menuName)) return null;
 
             var menu = _menus.ToList().Find(m => 
                 string.Equals(m.GetType().Name, menuName, StringComparison.CurrentCultureIgnoreCase));
 
-            if (menu == null) return;
+            if (menu == null) return null;
 
             if (CurrentMenu != null)
             {
@@ -94,9 +96,11 @@ namespace Kato.MenuManagement
             }
 
             ShowOrInstantiate(menu);
+
+            return CurrentMenu;
         }
 
-        public void Show(Type menuType, bool remember = true, bool destroy = false)
+        public Menu Show(Type menuType, bool remember = true, bool destroy = false)
         {
             foreach (var menu in _menus)
             {
@@ -114,27 +118,43 @@ namespace Kato.MenuManagement
 
                 ShowOrInstantiate(menu);
             }
+
+            return CurrentMenu;
         }
 
-        public void Show<T>(bool remember = true, bool destroy = false) where T: Menu
+        public T Show<T>(bool remember = true, bool destroy = false) where T: Menu
         {
-            Show(typeof(T), remember, destroy);
+            return (T)Show(typeof(T), remember, destroy);
         }
 
-        public void ShowLast(bool closeIfNot = false, bool destroy = false)
+        public Menu ShowWithoutCaching(Menu menu)
+        {
+            if (CurrentMenu != null)
+            {
+                HideCurrent();
+            }
+
+            var menuObj = _factory.Create(menu);
+            CurrentMenu = menuObj;
+            CurrentMenu.Show();
+
+            return CurrentMenu;
+        }
+
+        public Menu ShowLast(bool closeIfNot = false, bool destroy = false)
         {
             if (HasLast)
             {
-                Show(_history.Pop().GetType(), false);
-
-                return;
+                return Show(_history.Pop().GetType(), false);
             }
 
-            if (!closeIfNot) return;
+            if (!closeIfNot) return null;
             
             _history.Clear();
             
             HideCurrent(destroy);
+            
+            return null;
         }
 
         public void ShowStartingMenu()

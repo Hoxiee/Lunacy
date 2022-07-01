@@ -1,6 +1,7 @@
-﻿using UnityEngine;
+﻿using FishNet;
+using UnityEngine;
 
-namespace Lunacy.Core.Services.Settings.StateMachine.States
+namespace Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine.States
 {
     public sealed class BootstrapState : GameState
     {
@@ -12,10 +13,14 @@ namespace Lunacy.Core.Services.Settings.StateMachine.States
         {
             Debug.Log("[GAME STATES] Entered to BootstrapState. Game is running");
             
-            #if UNITY_EDITOR
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "BootstrapScene")
+            #if UNITY_DEBUG
+            try
             {
-                UnityEngine.SceneManagement.SceneManager.LoadScene("BootstrapScene");
+                InstanceFinder.ServerManager.StartConnection();
+            }
+            catch
+            {
+                // ignored
             }
             #endif
             
@@ -25,14 +30,6 @@ namespace Lunacy.Core.Services.Settings.StateMachine.States
         internal override void Exit()
         {
             
-        }
-
-        internal override void Tick()
-        {
-            if (Input.GetKeyDown(KeyCode.RightAlt))
-            {
-                StateMachine.ChangeState(GameRunner.MainMenuState);
-            } 
         }
     }
 }

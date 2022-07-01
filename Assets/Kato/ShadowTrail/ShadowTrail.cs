@@ -121,7 +121,7 @@ namespace Kato.ShadowTrail
         private void OnDestroy()
         {
             _shadowPool.Dispose();
-            Destroy(_poolParentObject.gameObject);
+            if (_poolParentObject) Destroy(_poolParentObject.gameObject);
         }
 
         private void LateUpdate()

@@ -1,6 +1,6 @@
 ﻿using FishNet.Object;
 
-namespace Lunacy.Gameplay.Units
+namespace Game.Scripts.Runtime.Gameplay.Units
 {
     public abstract class Unit : NetworkBehaviour
     {

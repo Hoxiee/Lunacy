@@ -70,7 +70,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34e4a322dca349547989b14021da4e23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Transport: {fileID: 806396279332086466}
+  Transport: {fileID: 7519309598062876598}
 --- !u!114 &-6695867287541722601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 6064260408089722424}
   - component: {fileID: 7519309598062876598}
   m_Layer: 0
-  m_Name: Multipass (Steam & Remote)
+  m_Name: Multipass (Remote & Steam)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -262,7 +262,6 @@ MonoBehaviour:
   GlobalServerActions: 1
   _transports:
   - {fileID: 806396279332086466}
-  - {fileID: 1746266741844366021}
 --- !u!1 &5856244298828727914
 GameObject:
   m_ObjectHideFlags: 0

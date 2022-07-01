@@ -1,8 +1,10 @@
-﻿using Lunacy.Gameplay.Units.Player.Characters.Modules;
+﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
+using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Modules;
+using Lunacy.Gameplay.Units.Player.Characters;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
 {
     public sealed class WalkingState : CharacterState
     {

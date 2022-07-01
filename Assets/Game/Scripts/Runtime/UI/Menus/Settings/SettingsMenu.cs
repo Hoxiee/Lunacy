@@ -1,6 +1,6 @@
 ﻿using Kato.MenuManagement;
 
-namespace Lunacy.UI.Menus.Settings
+namespace Game.Scripts.Runtime.UI.Menus.Settings
 {
     public sealed class SettingsMenu : Menu
     {

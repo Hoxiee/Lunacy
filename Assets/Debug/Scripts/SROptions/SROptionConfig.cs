@@ -1,35 +1,24 @@
 ﻿using Debug.Scripts.SROptions.Base;
 using Plugins.RuntimeInspector.Scripts;
+using UnityEngine;
 
 namespace Debug.Scripts.SROptions
 {
     // ReSharper disable once InconsistentNaming
     public sealed class SROptionConfig : SROption
     {
-        // private bool _networkManagerHudVisibility;
         private bool _hierarchyAndInspectorVisibility;
 
         public SROptionConfig(HierarchyAndInspectorViewer hierarchyAndInspectorViewer)
         {
-            // InstallNetworkManagerHUD(networkManagerHUD);
+            InstallQuit();
             InstallHierarchyAndInspectorViewer(hierarchyAndInspectorViewer);
         }
 
-        // private void InstallNetworkManagerHUD(NetworkManagerHUD networkManagerHUD)
-        // {
-        //     if (networkManagerHUD == null) return;
-        //
-        //     _networkManagerHudVisibility = networkManagerHUD.enabled;
-        //
-        //     AddVarOption("Network Manager HUD",
-        //         () => _networkManagerHudVisibility,
-        //         value =>
-        //         {
-        //             _networkManagerHudVisibility = value;
-        //             networkManagerHUD.enabled = value;
-        //         },
-        //         "Debug Config");
-        // }
+        private void InstallQuit()
+        {
+            AddMethodOption("Quit Game", Application.Quit, "Debug Config");
+        }
 
         private void InstallHierarchyAndInspectorViewer(HierarchyAndInspectorViewer viewer)
         {

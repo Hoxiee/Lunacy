@@ -1,8 +1,8 @@
-﻿using Lunacy.Core.Services.Settings.Containers;
-using Lunacy.Core.Services.Settings.Services;
+﻿using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
+using Game.Scripts.Runtime.Core.Services.Settings.Containers;
 using UnityEngine;
 
-namespace Lunacy.Core.Services.Settings
+namespace Game.Scripts.Runtime.Core.Services.Settings
 {
     public sealed class GameSettings : MonoBehaviourService
     {

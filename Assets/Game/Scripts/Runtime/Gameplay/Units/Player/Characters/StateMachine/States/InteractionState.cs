@@ -1,4 +1,7 @@
-﻿namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
+﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
+using Lunacy.Gameplay.Units.Player.Characters;
+
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
 {
     public sealed class InteractionState : CharacterState
     {

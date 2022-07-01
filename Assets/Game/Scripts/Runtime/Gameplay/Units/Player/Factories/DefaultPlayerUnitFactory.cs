@@ -1,9 +1,9 @@
-﻿using Lunacy.Gameplay.Camera;
+﻿using Game.Scripts.Runtime.Gameplay.Camera;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
 
-namespace Lunacy.Gameplay.Units.Player.Factories
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Factories
 {
     public sealed class DefaultPlayerUnitFactory : IPlayerUnitFactory
     {
@@ -21,13 +21,11 @@ namespace Lunacy.Gameplay.Units.Player.Factories
             _inputAsset = inputAsset;
         }
 
-        public PlayerUnit Create(Vector2 at, bool localPlayer = true)
+        public PlayerUnit Create(Vector2 at)
         {
-            var playerUnit = _diContainer.InstantiatePrefabForComponent<PlayerUnit>(
-                _playerUnitPrefab, at, Quaternion.identity, null);
+            var playerUnit =
+                _diContainer.InstantiatePrefabForComponent<PlayerUnit>(_playerUnitPrefab, at, Quaternion.identity, null);
 
-            if (!localPlayer) return playerUnit;
-            
             playerUnit.Initialize(_camera, _inputAsset);
 
             return playerUnit;

@@ -1,6 +1,6 @@
 ﻿using System.Collections;
-using Lunacy.Gameplay.Units.Player;
-using Lunacy.Gameplay.Units.Player.Characters;
+using Game.Scripts.Runtime.Gameplay.Units.Player;
+using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
 using Sirenix.OdinInspector;
 using SRDebugger;
 using TMPro;
@@ -11,7 +11,7 @@ namespace Debug.Scripts.Components.Drawers
 {
     public sealed class DDrawerCharacterSelection : DebugDrawer
     {
-        [FoldoutGroup("General")] [SerializeField] private CharactersData _characters;
+        [FoldoutGroup("General")] [SerializeField] private CharactersHolder _characters;
         [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
         [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
 

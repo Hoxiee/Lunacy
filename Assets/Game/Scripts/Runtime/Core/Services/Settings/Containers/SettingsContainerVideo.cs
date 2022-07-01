@@ -1,8 +1,8 @@
 ﻿using System;
-using Lunacy.Core.Extensions;
+using Game.Scripts.Runtime.Core.Extensions;
 using UnityEngine;
 
-namespace Lunacy.Core.Services.Settings.Containers
+namespace Game.Scripts.Runtime.Core.Services.Settings.Containers
 {
     [Serializable]
     public sealed class SettingsContainerVideo : ISettingsContainer

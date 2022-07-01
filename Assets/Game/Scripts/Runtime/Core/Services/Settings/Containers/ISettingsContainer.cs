@@ -1,4 +1,4 @@
-﻿namespace Lunacy.Core.Services.Settings.Containers
+﻿namespace Game.Scripts.Runtime.Core.Services.Settings.Containers
 {
     public interface ISettingsContainer
     {

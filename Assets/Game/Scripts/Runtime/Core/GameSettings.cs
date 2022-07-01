@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Linq;
-using Lunacy.Core.Services.Settings.Services;
+using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -11,7 +11,7 @@ namespace Lunacy.Core
     {
         public static GameSettings Instance { get; private set; }
         
-        #region Serialized fields
+        #region Serialized
 
         #if UNITY_EDITOR
         [SerializeField]
@@ -94,9 +94,11 @@ namespace Lunacy.Core
 
         #endregion
 
+        #region Unity
+        
+#if UNITY_EDITOR
         public void Awake()
         {
-        #if UNITY_EDITOR
             if (loadFromPlayerPrefs) 
                 LoadSettings();
             else 
@@ -105,14 +107,21 @@ namespace Lunacy.Core
             InitSettings();
             
             Instance = this;
-        #else
+        }
+#endif
+        
+#if !UNITY_EDITOR
+        public void Awake()
+        {
             LoadSettings();
             
             InitSettings();
 
             Instance = this;
-        #endif
         }
+#endif
+        
+        #endregion
 
         private void InitSettings()
         {

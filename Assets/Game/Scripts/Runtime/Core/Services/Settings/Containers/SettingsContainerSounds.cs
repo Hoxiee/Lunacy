@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Lunacy.Core.Services.Settings.Containers
+namespace Game.Scripts.Runtime.Core.Services.Settings.Containers
 {
     [Serializable]
     public sealed class SettingsContainerSounds : ISettingsContainer

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Lunacy.UI.Base.Markers
+namespace Game.Scripts.Runtime.UI.Base.Markers
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Canvas))]

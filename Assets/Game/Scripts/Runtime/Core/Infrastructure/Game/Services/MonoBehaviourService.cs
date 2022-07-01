@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Lunacy.Core.Services.Settings.Services
+namespace Game.Scripts.Runtime.Core.Infrastructure.Game.Services
 {
     public class MonoBehaviourService : MonoBehaviour, IService
     {

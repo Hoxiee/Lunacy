@@ -1,7 +1,8 @@
-﻿using UnityEngine;
+﻿using Lunacy.Gameplay.Units;
+using UnityEngine;
 using Zenject;
 
-namespace Lunacy.Gameplay.Units.Enemy
+namespace Game.Scripts.Runtime.Gameplay.Units.Enemy
 {
     public sealed class EnemyUnit : Unit
     {

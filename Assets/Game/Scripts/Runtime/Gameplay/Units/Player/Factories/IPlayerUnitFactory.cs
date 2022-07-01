@@ -1,9 +1,9 @@
 ﻿using UnityEngine;
 
-namespace Lunacy.Gameplay.Units.Player.Factories
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Factories
 {
     public interface IPlayerUnitFactory
     {
-        public PlayerUnit Create(Vector2 at, bool localPlayer);
+        public PlayerUnit Create(Vector2 at);
     }
 }

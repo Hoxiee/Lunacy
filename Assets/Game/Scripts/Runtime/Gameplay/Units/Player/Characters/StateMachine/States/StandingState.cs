@@ -1,6 +1,7 @@
-﻿using UnityEngine.InputSystem;
+﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
+using UnityEngine.InputSystem;
 
-namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine.States
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
 {
     public sealed class StandingState : CharacterState
     {

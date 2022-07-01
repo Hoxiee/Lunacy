@@ -1,4 +1,4 @@
-﻿namespace Lunacy.Gameplay.Units.Player.Characters
+﻿namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
 {
     public static class CharacterConst
     {

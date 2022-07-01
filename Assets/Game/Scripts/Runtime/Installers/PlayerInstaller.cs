@@ -1,8 +1,8 @@
-﻿using Lunacy.Gameplay.Camera;
-using Lunacy.Gameplay.Units.Player;
-using Lunacy.Gameplay.Units.Player.Characters;
-using Lunacy.Gameplay.Units.Player.Characters.Factories;
-using Lunacy.Gameplay.Units.Player.Factories;
+﻿using Game.Scripts.Runtime.Gameplay.Camera;
+using Game.Scripts.Runtime.Gameplay.Units.Player;
+using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
+using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Factories;
+using Game.Scripts.Runtime.Gameplay.Units.Player.Factories;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
@@ -15,7 +15,7 @@ namespace Game.Scripts.Runtime.Installers
         [SerializeField] private InputActionAsset _playerInputActionAsset;
         [SerializeField] private CameraFollowing _cameraFollowing;
         [Space]
-        [SerializeField] private CharactersData _characters;
+        [SerializeField] private CharactersHolder _characters;
 
         public override void InstallBindings()
         {
@@ -35,7 +35,7 @@ namespace Game.Scripts.Runtime.Installers
         private void BindCharacter()
         {
             Container
-                .Bind<CharactersData>()
+                .Bind<CharactersHolder>()
                 .FromScriptableObject(_characters)
                 .AsSingle();
             

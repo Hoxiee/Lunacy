@@ -2,7 +2,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Lunacy.Gameplay.Units.Player.Characters
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
 {
     [System.Serializable]
     public class CharacterBaseStats

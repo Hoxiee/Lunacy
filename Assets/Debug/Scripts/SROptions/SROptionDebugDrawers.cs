@@ -13,7 +13,7 @@ namespace Debug.Scripts.SROptions
 
         private void InstallCloseDrawers(DebugDrawerViewer drawerViewer)
         {
-            AddMethodOption("Close Drawer", drawerViewer.CloseAll, "Debug Drawers", 100);
+            AddMethodOption("Close Drawer", drawerViewer.CloseAll, "Debug Drawers", -1);
         }
 
         private void InstallDebugDrawers(DebugDrawerViewer drawerViewer)

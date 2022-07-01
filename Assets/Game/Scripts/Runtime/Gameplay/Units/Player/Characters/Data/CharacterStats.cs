@@ -1,4 +1,5 @@
-﻿using Sirenix.OdinInspector;
+﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
+using Sirenix.OdinInspector;
 
 namespace Lunacy.Gameplay.Units.Player.Characters
 {

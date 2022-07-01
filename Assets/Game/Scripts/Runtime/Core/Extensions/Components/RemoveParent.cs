@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Lunacy.Core.Extensions.Components
+namespace Game.Scripts.Runtime.Core.Extensions.Components
 {
     [AddComponentMenu("Lunacy/Components/RemoveParent")]
     public sealed class RemoveParent : MonoBehaviour

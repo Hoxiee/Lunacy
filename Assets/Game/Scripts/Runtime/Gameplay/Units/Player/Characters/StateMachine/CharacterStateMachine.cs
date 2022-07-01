@@ -1,4 +1,4 @@
-﻿namespace Lunacy.Gameplay.Units.Player.Characters.StateMachine
+﻿namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine
 {
     public sealed class CharacterStateMachine
     {

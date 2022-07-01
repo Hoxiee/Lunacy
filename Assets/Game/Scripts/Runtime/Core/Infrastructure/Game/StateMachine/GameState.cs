@@ -1,4 +1,4 @@
-﻿namespace Lunacy.Core.Services.Settings.StateMachine
+﻿namespace Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine
 {
     public abstract class GameState
     {
@@ -13,7 +13,5 @@
 
         internal abstract void Enter();
         internal abstract void Exit();
-
-        internal virtual void Tick() { }
     }
 }

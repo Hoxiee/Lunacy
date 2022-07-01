@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Lunacy.Gameplay.Units.Player.Characters.Factories
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Factories
 {
     public interface ICharacterFactory
     {

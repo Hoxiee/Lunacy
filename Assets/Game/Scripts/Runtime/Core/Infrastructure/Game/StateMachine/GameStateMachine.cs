@@ -1,4 +1,4 @@
-﻿namespace Lunacy.Core.Services.Settings.StateMachine
+﻿namespace Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine
 {
     public sealed class GameStateMachine
     {
@@ -7,18 +7,18 @@
         public GameStateMachine()
         {
         }
-        
+
         public GameStateMachine(GameState initState)
         {
-            Init(initState);
+            Initialize(initState);
         }
 
-        internal void Init(GameState initState)
+        internal void Initialize(GameState initState)
         {
             CurrentState = initState;
             CurrentState.Enter();
         }
-        
+
         internal void ChangeState(GameState newState)
         {
             CurrentState?.Exit();
@@ -26,7 +26,7 @@
             CurrentState.Enter();
         }
 
-        internal void ExitState()
+        internal void Dispose()
         {
             CurrentState?.Exit();
         }

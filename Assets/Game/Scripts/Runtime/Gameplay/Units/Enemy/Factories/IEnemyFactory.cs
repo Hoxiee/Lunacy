@@ -1,6 +1,4 @@
-using Lunacy.Gameplay.Units.Enemy;
-
-namespace Lunacy.Gameplay
+namespace Game.Scripts.Runtime.Gameplay.Units.Enemy.Factories
 {
     public interface IEnemyFactory
     {

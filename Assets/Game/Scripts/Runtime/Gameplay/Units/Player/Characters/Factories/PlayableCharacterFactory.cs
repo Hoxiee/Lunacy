@@ -1,10 +1,10 @@
 ﻿using System;
+using FishNet;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
-using Object = UnityEngine.Object;
 
-namespace Lunacy.Gameplay.Units.Player.Characters.Factories
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Factories
 {
     public sealed class PlayableCharacterFactory : ICharacterFactory
     {
@@ -18,16 +18,15 @@ namespace Lunacy.Gameplay.Units.Player.Characters.Factories
         public CharacterBehaviour Create(CharacterBehaviour characterPrefab, Vector3 position, Quaternion rotation,
             Transform parent, PlayerInput input)
         {
-            var character = _diContainer != null
-                ? _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(characterPrefab, position, rotation, parent)
-                : Object.Instantiate(characterPrefab, position, rotation, parent);
-
             if (input == null)
             {
                 throw new Exception("PlayableCharacterFactory must have PlayerInput!");
             }
 
-            character.Initialize(input);
+            var character =
+                _diContainer.InstantiatePrefabForComponent<CharacterBehaviour>(characterPrefab, position, rotation, parent);
+
+            character.Initialize(input, InstanceFinder.ClientManager.Connection);
             
             return character;
         }

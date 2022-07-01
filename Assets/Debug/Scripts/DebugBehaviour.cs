@@ -1,4 +1,4 @@
-﻿using Lunacy.Core.Services.Settings.Services;
+﻿using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
 
 namespace Debug.Scripts
 {

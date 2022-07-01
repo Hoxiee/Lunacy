@@ -210,7 +210,7 @@ MonoBehaviour:
   _timeBetweenShadowSpawn: 0.1
   _startingShadowsInPool: 10
   _maxShadowsInPool: 50
-  _useParentFromParent: 1
+  _useParentFromParent: 0
   _poolParentObject: {fileID: 2908346635560723579}
   _shadowPrefab: {fileID: 8467591062516488370, guid: 7ec087b968efd1f41982d2df7de68834, type: 3}
   _spriteRenderer: {fileID: 2908346635217247977}
@@ -237,6 +237,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2908346635560723579}
   - component: {fileID: 2908346635560723582}
+  - component: {fileID: 947908264007603761}
   m_Layer: 8
   m_Name: Finn
   m_TagString: Untagged
@@ -272,6 +273,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8d507655def4ef591147faea26d3ab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 947908264007603761}
+  _networkObjectCache: {fileID: 947908264007603761}
   <Id>k__BackingField: finn
   <Name>k__BackingField: Finn
   <BaseStats>k__BackingField:
@@ -337,6 +341,31 @@ MonoBehaviour:
   <Animator>k__BackingField: {fileID: 2908346635217247976}
   <Collider>k__BackingField: {fileID: 2982939561788937761}
   <Rigidbody>k__BackingField: {fileID: 5063663688730773562}
+--- !u!114 &947908264007603761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2908346635560723578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _networkBehaviours:
+  - {fileID: 2908346635560723582}
+  SceneTransformProperties:
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0, w: 1}
+    LocalScale: {x: 1, y: 1, z: 1}
+  _isNetworked: 1
+  _hasParentNetworkObjectAtEdit: 0
+  NetworkObserver: {fileID: 0}
+  _prefabId: -1
+  _scenePathHash: 0
+  _sceneId: 0
+  _sceneNetworkObjects: []
 --- !u!1 &7134818349964240273
 GameObject:
   m_ObjectHideFlags: 0
@@ -348,6 +377,7 @@ GameObject:
   - component: {fileID: 2002977976548329838}
   - component: {fileID: 2982939561788937761}
   - component: {fileID: 5063663688730773562}
+  - component: {fileID: 2762556104051637066}
   m_Layer: 8
   m_Name: Container
   m_TagString: Untagged
@@ -408,3 +438,45 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &2762556104051637066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7134818349964240273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 947908264007603761}
+  _networkObjectCache: {fileID: 0}
+  _synchronizeParent: 0
+  _packing:
+    Position: 1
+    Rotation: 1
+    Scale: 0
+  _interpolation: 2
+  _extrapolation: 2
+  _enableTeleport: 0
+  _teleportThreshold: 1
+  _clientAuthoritative: 1
+  _sendToOwner: 1
+  _interval: 1
+  _synchronizePosition: 1
+  _positionSnapping:
+    X: 0
+    Y: 0
+    Z: 0
+  _synchronizeRotation: 1
+  _rotationSnapping:
+    X: 0
+    Y: 0
+    Z: 0
+  _synchronizeScale: 1
+  _scaleSnapping:
+    X: 0
+    Y: 0
+    Z: 0

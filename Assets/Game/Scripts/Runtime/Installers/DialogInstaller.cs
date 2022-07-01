@@ -1,5 +1,5 @@
-﻿using Kato.DialogManagement;
-using Lunacy.UI.Base.Markers;
+﻿using Game.Scripts.Runtime.UI.Base.Markers;
+using Kato.DialogManagement;
 using UnityEngine;
 using Zenject;
 

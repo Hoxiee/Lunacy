@@ -1,4 +1,4 @@
-﻿using Lunacy.Core.Systems.PostProcessor;
+﻿using Game.Scripts.Runtime.Core.Systems.PostProcessor;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Zenject;
