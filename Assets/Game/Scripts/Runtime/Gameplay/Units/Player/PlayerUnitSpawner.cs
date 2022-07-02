@@ -1,49 +1,36 @@
-﻿using FishNet.Object;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Factories;
-using Game.Scripts.Runtime.UI.Menus.Character;
-using Kato.MenuManagement;
+﻿using FishNet.Connection;
+using FishNet.Object;
 using UnityEngine;
-using Zenject;
 
 namespace Game.Scripts.Runtime.Gameplay.Units.Player
 {
     public sealed class PlayerUnitSpawner : NetworkBehaviour
     {
+        [SerializeField] private PlayerUnit _playerUnit;
         [SerializeField] private Transform[] _spawnPoints = new Transform[0];
 
-        private IPlayerUnitFactory _playerUnitFactory;
-        private MenuViewer _menuViewer;
-
         private int _nextPoint;
-
-        [Inject]
-        public void Construct(IPlayerUnitFactory playerUnitFactory, MenuViewer menuViewer)
-        {
-            _playerUnitFactory = playerUnitFactory;
-            _menuViewer = menuViewer;
-        }
 
         public override void OnStartClient()
         {
             base.OnStartClient();
 
-            Debug.LogWarning($"[NET] PlayerUnitSpawner_IsOwner={base.IsOwner}");
-            
-            RequestSpawnPlayerUnit();
+            RpcSpawnPlayerUnit(LocalConnection);
         }
 
         [ServerRpc(RequireOwnership = false)]
-        public void RequestSpawnPlayerUnit()
+        private void RpcSpawnPlayerUnit(NetworkConnection connection = null)
         {
-            if (!LocalConnection.IsActive) return;
+            if (connection == null)
+            {
+                Debug.LogError("[NETWORK] RpsSpawnPlayerUnit no have connection");
+                return;
+            }
 
-            var player = _playerUnitFactory.Create(_spawnPoints[_nextPoint].position);
+            var player = 
+                Instantiate(_playerUnit.gameObject, _spawnPoints[_nextPoint].position, Quaternion.identity);
 
-            base.Spawn(player.gameObject, LocalConnection);
-
-            var menu = (CharacterSelectionMenu)_menuViewer.ShowWithoutCaching(_menuViewer.GetMenu<CharacterSelectionMenu>());
-
-            menu.SelectPlayer(player);
+            base.Spawn(player.gameObject, connection);
 
             _nextPoint = _nextPoint < _spawnPoints.Length 
                 ? _nextPoint + 1 

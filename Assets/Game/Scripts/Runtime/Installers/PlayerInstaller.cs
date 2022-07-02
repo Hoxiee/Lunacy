@@ -1,8 +1,6 @@
 ﻿using Game.Scripts.Runtime.Gameplay.Camera;
 using Game.Scripts.Runtime.Gameplay.Units.Player;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Factories;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Factories;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
@@ -26,10 +24,14 @@ namespace Game.Scripts.Runtime.Installers
         private void BindPlayer()
         {
             Container
-                .Bind<IPlayerUnitFactory>()
-                .To<DefaultPlayerUnitFactory>()
-                .AsSingle()
-                .WithArguments(_playerPrefab, _cameraFollowing, _playerInputActionAsset);
+                .Bind<InputActionAsset>()
+                .FromInstance(_playerInputActionAsset)
+                .AsSingle();
+
+            Container
+                .Bind<CameraFollowing>()
+                .FromInstance(_cameraFollowing)
+                .AsSingle();
         }
 
         private void BindCharacter()
@@ -37,11 +39,6 @@ namespace Game.Scripts.Runtime.Installers
             Container
                 .Bind<CharactersHolder>()
                 .FromScriptableObject(_characters)
-                .AsSingle();
-            
-            Container
-                .Bind<ICharacterFactory>()
-                .To<PlayableCharacterFactory>()
                 .AsSingle();
         }
     }

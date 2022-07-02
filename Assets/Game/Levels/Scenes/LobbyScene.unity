@@ -3192,7 +3192,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1073285246}
-  - component: {fileID: 1073285247}
   m_Layer: 0
   m_Name: '[CORE]'
   m_TagString: Untagged
@@ -3219,32 +3218,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1073285247
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1073285245}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _networkBehaviours:
-  - {fileID: 1093461154}
-  SceneTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 1}
-    LocalScale: {x: 1, y: 1, z: 1}
-  _isNetworked: 1
-  _hasParentNetworkObjectAtEdit: 0
-  NetworkObserver: {fileID: 0}
-  _prefabId: -1
-  _scenePathHash: 1254093633
-  _sceneId: 5386291142004670809
-  _sceneNetworkObjects:
-  - {fileID: 1073285247}
 --- !u!1 &1093461152
 GameObject:
   m_ObjectHideFlags: 0
@@ -3295,8 +3268,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 1073285247}
+  _addedNetworkObject: {fileID: 1093461155}
   _networkObjectCache: {fileID: 1093461155}
+  _playerUnit: {fileID: 5374514911552640086, guid: 96bd5c1c0f482374fbbb0bf7d34e6696, type: 3}
   _spawnPoints:
   - {fileID: 863204610}
   - {fileID: 1162553249}
@@ -3328,7 +3302,6 @@ MonoBehaviour:
   _sceneId: 5386291140557377868
   _sceneNetworkObjects:
   - {fileID: 1093461155}
-  - {fileID: 1073285247}
 --- !u!1 &1146803203
 GameObject:
   m_ObjectHideFlags: 0

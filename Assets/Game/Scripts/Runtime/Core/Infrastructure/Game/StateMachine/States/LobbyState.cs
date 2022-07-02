@@ -24,7 +24,14 @@ namespace Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine.States
 
             if (_networkManager)
             {
-                var multipass = (Multipass) _networkManager.TransportManager.GetTransport<Multipass>();
+                #if UNITY_DEBUG
+                if (!_networkManager.ServerManager.Started)
+                {
+                    _networkManager.ServerManager.StartConnection();
+                }
+                #endif
+
+                var multipass = _networkManager.TransportManager.GetTransport<Multipass>() as Multipass;
                 if (multipass != null)
                 {
                     multipass.SetClientTransport(0);

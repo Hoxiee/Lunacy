@@ -3,7 +3,6 @@ using DG.Tweening;
 using Game.Scripts.Runtime.Gameplay.Environment;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Modules;
-using Lunacy.Gameplay.Units.Player.Characters;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 

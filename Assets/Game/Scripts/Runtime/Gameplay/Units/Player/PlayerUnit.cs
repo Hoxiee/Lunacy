@@ -2,10 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using FishNet.Connection;
+using FishNet.Object;
 using Game.Scripts.Runtime.Gameplay.Camera;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Factories;
+using Game.Scripts.Runtime.UI.Menus.Character;
+using Kato.MenuManagement;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,60 +22,84 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         [field: SerializeField]
         public List<string> AvailableCharacters { get; private set; } = new();
 
-        public bool IsInitialized => _camera && _inputAsset;
-        
         public event Action<CharacterBehaviour> CharacterChanged;
-
-        private Vector2 _spawnPoint;
-        private CharactersHolder _characters;
-        private ICharacterFactory _characterFactory;
         
+        private bool _constructed = false;
+
+        private CharactersHolder _characters;
         private CameraFollowing _camera;
         private InputActionAsset _inputAsset;
+        private MenuViewer _menuViewer;
 
         private PlayerInput _input;
 
         [Inject]
-        public void Construct(ICharacterFactory characterFactory, CharactersHolder characters)
+        public void Construct(CharactersHolder characters)
         {
-            _characterFactory = characterFactory;
             _characters = characters;
         }
 
-        public void Initialize(CameraFollowing cameraFollowing, InputActionAsset inputAsset)
+        [Inject]
+        public void Construct(MenuViewer menuViewer, InputActionAsset inputAsset, CameraFollowing cameraFollowing)
         {
-            LoadPlayerData();
-            
-            _camera = cameraFollowing;
+            _menuViewer = menuViewer;
             _inputAsset = inputAsset;
+            _camera = cameraFollowing;
+
+            _constructed = true;
         }
 
         public override void OnStartClient()
         {
             base.OnStartClient();
+
+            if (!_constructed)
+            {
+                FindObjectOfType<SceneContext>().Container.InjectGameObject(gameObject);
+
+                LoadPlayerData();
+                
+                if (!_constructed) return;
+            }
             
-            Debug.LogWarning($"[NET] PlayerUnit_IsOwner={base.IsOwner}");
+            if (base.IsOwner)
+            {
+                SetCameraOnce(_camera);
+                SetPlayerInputOnce(_inputAsset);
+                
+                var menu = (CharacterSelectionMenu) _menuViewer
+                    .ShowWithoutCaching(_menuViewer.GetMenu<CharacterSelectionMenu>());
+                
+                menu.SelectPlayer(this);
+                
+                name = $"Player [id={base.OwnerId}, conn=owner]";
+            }
+            else
+            {
+                name = $"Player [id={base.OwnerId}, conn=remote]";
+            }
 
-            SetCameraOnce(_camera);
-            SetPlayerInputOnce(_inputAsset);
-
-            name = $"Player [id={base.OwnerId}]";
+            CharacterChanged += character =>
+            {
+                base.Spawn(character.gameObject, base.Owner);
+            };
         }
 
-        public bool ChangeCharacter(string id, bool onlyAvailable = true)
+        [ServerRpc(RequireOwnership = true)]
+        public void RpcChangeCharacter(string id, bool onlyAvailable = true)
         {
-            if (!base.IsOwner) return false;
+            if (!base.IsOwner) return;
 
             id = id.ToLower();
 
-            if (string.IsNullOrEmpty(id)) return false;
-            if (!_characters.Contains(id)) return false;
-            if (onlyAvailable && !AvailableCharacters.Contains(id)) return false;
+            if (string.IsNullOrEmpty(id)) return;
+            if (!_characters.Contains(id)) return;
+            if (onlyAvailable && !AvailableCharacters.Contains(id)) return;
 
             CharacterBehaviour previousCharacter = null;
             if (CurrentCharacter)
             {
-                if (CurrentCharacter.Id == id) return false;
+                if (CurrentCharacter.Id == id) return;
                 
                 previousCharacter = CurrentCharacter;
                 
@@ -84,12 +109,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             var newCharacter = _characters.GetCharacterById(id);
 
             CurrentCharacter = previousCharacter
-                ? _characterFactory.Create(
-                    newCharacter, previousCharacter.Container.position, previousCharacter.Container.rotation, transform, _input)
-                : _characterFactory.Create(
-                    newCharacter, _spawnPoint, Quaternion.identity, transform, _input);
+                ? Instantiate(newCharacter, previousCharacter.Container.localPosition, previousCharacter.Container.rotation, 
+                    transform)
+                : Instantiate(newCharacter, transform.localPosition, Quaternion.identity, transform);
 
-            base.Spawn(CurrentCharacter.gameObject, LocalConnection);
+            Debug.Log($"CHANGE CHARACTER: [owner={base.OwnerId}, server={base.IsServer}, client={base.IsClient}]");
+            
+            // base.Spawn(CurrentCharacter.gameObject, base.Owner);
 
             if (_camera)
             {
@@ -97,28 +123,23 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             }
 
             CharacterChanged?.Invoke(CurrentCharacter);
-
-            return true;
         }
 
-        public bool ChangeCharacterTemporary(string id, float time, bool onlyAvailable = true)
+        [ServerRpc(RequireOwnership = true)]
+        public void RpcChangeCharacterTemporary(string id, float time, bool onlyAvailable = true)
         {
-            if (!base.IsOwner) return false;
+            if (!base.IsOwner) return;
             
-            if (string.IsNullOrEmpty(id)) return false;
-            if (!CurrentCharacter || CurrentCharacter.Id == id) return false;
-            if (!_characters.Contains(id)) return false;
-            if (onlyAvailable && !AvailableCharacters.Contains(id)) return false;
+            if (string.IsNullOrEmpty(id)) return;
+            if (!CurrentCharacter || CurrentCharacter.Id == id) return;
+            if (!_characters.Contains(id)) return;
+            if (onlyAvailable && !AvailableCharacters.Contains(id)) return;
             
             StartCoroutine(ChangeCharacterTemporaryRoutine(id, time));
-
-            return true;
         }
 
         private void LoadPlayerData()
         {
-            // if (!base.IsOwner) return;
-
             // TODO: Write normal data loading system
             AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
         }
@@ -150,11 +171,11 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         {
             var previousCharacter = CurrentCharacter.Id;
 
-            ChangeCharacter(id);
+            RpcChangeCharacter(id);
             
             yield return new WaitForSeconds(time);
 
-            ChangeCharacter(previousCharacter);
+            RpcChangeCharacter(previousCharacter);
         }
     }
 }

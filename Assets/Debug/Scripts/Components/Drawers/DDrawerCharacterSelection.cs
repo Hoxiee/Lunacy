@@ -39,7 +39,7 @@ namespace Debug.Scripts.Components.Drawers
                 
                 characterButton.onClick.AddListener(() =>
                 {
-                    _player.ChangeCharacter(character.Id, false);
+                    _player.RpcChangeCharacter(character.Id, false);
                 });
             }
         }
@@ -76,7 +76,7 @@ namespace Debug.Scripts.Components.Drawers
 
                     foreach (var player in FindObjectsOfType<PlayerUnit>())
                     {
-                        if (!player.IsClient) continue;
+                        if (!player.IsOwner) continue;
                         
                         _player = player;
                         

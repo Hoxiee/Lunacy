@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Game.Scripts.Runtime.Gameplay.Units.Player;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
 using Kato.MenuManagement;
@@ -16,26 +15,24 @@ namespace Game.Scripts.Runtime.UI.Menus.Character
         [Space]
         [SerializeField] private Button _startButton;
 
+        private CharactersHolder _characters;
         private MenuViewer _menuViewer;
         private PlayerUnit _player;
-        private CharactersHolder _characters;
 
-        private string _selectedCharacterId;
-
-        private readonly List<string> _alreadySelectedCharactersId = new();
+        private string _selectedCharacter;
+        
+        private readonly List<string> _selectedCharacters = new();
 
         [Inject]
         public void Construct(MenuViewer menuViewer, CharactersHolder characters)
         {
             _menuViewer = menuViewer;
             _characters = characters;
-
-            _menuViewer.GetMenu<CharacterSelectionMenu>().SelectPlayer(_player);
         }
 
-        private void Start()
+        private void Awake()
         {
-            foreach (var character in _characters.AllCharacters.Select(x => x.BaseStats))
+            foreach (var character in _characters.AllCharacters)
             {
                 // var obj = Instantiate(_characterCard.gameObject, _charactersContainer);
             }
@@ -54,25 +51,34 @@ namespace Game.Scripts.Runtime.UI.Menus.Character
 
         private void Button_Start()
         {
-            if (string.IsNullOrEmpty(_selectedCharacterId)) return;
-            if (_alreadySelectedCharactersId.Contains(_selectedCharacterId)) return;
+            if (string.IsNullOrEmpty(_selectedCharacter)) return;
+            // if (_selectedCharacters.Contains(_selectedCharacter)) return;
             
             if (_player.CurrentCharacter)
             {
-                _alreadySelectedCharactersId.Remove(_player.CurrentCharacter.Id);
+                _selectedCharacters.Remove(_player.CurrentCharacter.Id);
             }
-            
-            if (!_player.ChangeCharacter(_selectedCharacterId)) return;
-            
-            _menuViewer.HideCurrent(true);
-            _alreadySelectedCharactersId.Add(_selectedCharacterId);
+
+            _player.CharacterChanged += OnPlayerOnCharacterChanged;
+
+            _player.RpcChangeCharacter(_selectedCharacter);
+
+            void OnPlayerOnCharacterChanged(CharacterBehaviour character)
+            {
+                _menuViewer.HideCurrent(true);
+                _selectedCharacters.Add(_selectedCharacter);
+
+                _player.CharacterChanged -= OnPlayerOnCharacterChanged;
+
+                _player = null;
+            }
         }
 
         private void UpdatePlayerData()
         {
             _startButton.interactable = _player;
 
-            _selectedCharacterId = _player.AvailableCharacters[0];
+            _selectedCharacter = _player.AvailableCharacters[0];
         }
     }
 }
