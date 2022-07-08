@@ -197,7 +197,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         public void Flip(CharacterDirection direction)
         {
             if (Direction == direction) return;
-
+            
             Direction = direction;
             
             Flip();
@@ -209,22 +209,20 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         {
             _stateMachine.ChangeState(States[_currentState]);
         }
-
+        
         private void Flip()
         {
             Container.SetLocalScaleX(Mathf.Abs(transform.localScale.x) * (float)Direction);
         }
-
+        
         #endregion
-
+        
         #region SyncVar OnChange
-
+        
         private void OnDirectionChanged(CharacterDirection prev, CharacterDirection next, bool asServer)
         {
             if (asServer) return;
             if (prev == next) return;
-            
-            Debug.Log($"[SYNC VAR][ON DIRECTION CHANGED][{base.OwnerId}]: <color=orange>{next.ToString()}</color>");
             
             Flip();
         }
@@ -234,11 +232,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             if (asServer) return;
             if (prev == next) return;
             
-            Debug.Log($"[SYNC VAR][ON STATE CHANGED][{base.OwnerId}]: <color=magenta>{next.ToString()}</color>");
-            
             ChangeState();
         }
-
+        
         #endregion
         
         #region RPC
@@ -276,6 +272,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             SetupStateMachine();
         }
         
+        [Client]
         private void SetupStateMachine()
         {
             States = new Dictionary<State, CharacterState>
