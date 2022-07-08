@@ -1,5 +1,4 @@
 ﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
-using Lunacy.Gameplay.Units.Player.Characters;
 
 namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
 {
@@ -12,11 +11,21 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         internal override void Enter()
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Death);
+
+            if (Character.IsOwner)
+            {
+
+            }
         }
 
         internal override void Exit()
         {
             Character.Animator.StopAnimation();
+            
+            if (Character.IsOwner)
+            {
+                
+            }
         }
     }
 }

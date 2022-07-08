@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Game.Scripts.Runtime.Gameplay.Environment;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
@@ -12,53 +13,79 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
     {
         private float _currentDashingTime = DefaultDashingTime;
         private Vector2 _direction;
-
+        
         private readonly TrailCharacterModule _characterTrail;
         private readonly List<Collider2D> _deactivatedBarriers = new();
-
+        
         private const float DefaultDashingTime = .2f;
         private const string BarrierLayerName = "FantomBarrier";
-
+        
         public DashingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
             _characterTrail = Character.ModuleResolver.Resolve<TrailCharacterModule>();
         }
-
+        
         internal override void Enter()
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Dash);
-            
-            CalculateDirection();
-            
-            RunPostProcessingEffectsIfEnabled();
-            DeactivateBarriersIfEnabled();
-            StartTrailIfEnabled();
-        }
 
+            if (Character.IsOwner)
+            {
+                CalculateDirection();
+            
+                RunPostProcessingEffectsIfEnabled();
+                DeactivateBarriersIfEnabled();
+                StartTrailIfEnabled();
+            }
+            else
+            {
+                DeactivateBarriersIfEnabled();
+                StartTrailIfEnabled();
+            }
+            
+            UniTask.Void(ProcessDash);
+        }
+        
         internal override void Exit()
         {
             Character.Animator.StopAnimation();
             
-            ActivateBarriersIfEnabled();
-            StopTrailIfEnabled();
-        }
-
-        internal override void FixedUpdate()
-        {
-            Character.Rigidbody.MovePosition(Character.Rigidbody.position + _direction * _currentDashingTime);
-
-            if ((_currentDashingTime -= Time.fixedDeltaTime) > 0) return;
-
-            _currentDashingTime = DefaultDashingTime;
-            Character.Rigidbody.velocity = Vector2.zero;
-
-            StateMachine.ChangeState(
-                Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0
-                    ? Character.WalkingState
-                    : Character.StandingState);
+            if (Character.IsOwner)
+            {
+                ActivateBarriersIfEnabled();
+                StopTrailIfEnabled();
+            }
+            else
+            {
+                ActivateBarriersIfEnabled();
+                StopTrailIfEnabled();
+            }
         }
         
-        #region On Enter/Exit Methods
+        private async UniTaskVoid ProcessDash()
+        {
+            while (_currentDashingTime > 0)
+            {
+                _currentDashingTime -= Time.fixedDeltaTime;
+                
+                Character.Rigidbody.MovePosition(Character.Rigidbody.position + _direction * _currentDashingTime);
+                
+                await UniTask.Yield(PlayerLoopTiming.FixedUpdate);
+            }
+            
+            if (Character.IsOwner)
+            {
+                _currentDashingTime = DefaultDashingTime;
+                Character.Rigidbody.velocity = Vector2.zero;
+                
+                Character.ChangeState(
+                    Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0
+                        ? CharacterBehaviour.State.Walking
+                        : CharacterBehaviour.State.Standing);
+            }
+        }
+        
+        #region Enter/Exit Methods
         
         private void CalculateDirection()
         {

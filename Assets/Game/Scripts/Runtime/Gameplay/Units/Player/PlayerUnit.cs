@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using FishNet.Connection;
 using FishNet.Object;
+using FishNet.Object.Synchronizing;
 using Game.Scripts.Runtime.Gameplay.Camera;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
 using Game.Scripts.Runtime.UI.Menus.Character;
@@ -16,166 +18,290 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
 {
     public sealed class PlayerUnit : Unit
     {
-        [ShowInInspector, ReadOnly]
-        public CharacterBehaviour CurrentCharacter { get; private set; }
+        #region Properties & Fields
 
+        [field: SerializeField] [field: SyncVar]
+        public string Name { get; private set; }
+        
         [field: SerializeField]
         public List<string> AvailableCharacters { get; private set; } = new();
 
-        public event Action<CharacterBehaviour> CharacterChanged;
+        [ShowInInspector, ReadOnly]
+        public CharacterBehaviour CurrentCharacter { get; private set; }
+
+        // public CharacterBehaviour[] CharactersPool { get; private set; } = new CharacterBehaviour[2];
+
+        public PlayerInput Input { get; private set; } = null;
         
-        private bool _constructed = false;
+        public event Action<CharacterBehaviour> CharacterChanged;
 
         private CharactersHolder _characters;
         private CameraFollowing _camera;
         private InputActionAsset _inputAsset;
         private MenuViewer _menuViewer;
-
-        private PlayerInput _input;
-
+        
+        #endregion
+        
+        #region Injectors
+        
         [Inject]
         public void Construct(CharactersHolder characters)
         {
             _characters = characters;
         }
-
+        
         [Inject]
         public void Construct(MenuViewer menuViewer, InputActionAsset inputAsset, CameraFollowing cameraFollowing)
         {
             _menuViewer = menuViewer;
             _inputAsset = inputAsset;
             _camera = cameraFollowing;
-
-            _constructed = true;
         }
-
+        
+        #endregion
+        
+        #region Unity Callbacks
+        
+        private void Awake()
+        {
+            FindObjectOfType<SceneContext>().Container.InjectGameObject(gameObject);
+        }
+        
+        private void OnDestroy()
+        {
+            StopCoroutine(nameof(ChangeCharacterTemporarilyRoutine));
+        }
+        
+        #endregion
+        
+        #region Network Callbacks
+        
+        [Server]
+        public override void OnSpawnServer(NetworkConnection connection)
+        {
+            base.OnSpawnServer(connection);
+            
+            if (base.IsServerOnly)
+            {
+                name = $"Player [client_id={connection.ClientId}]";
+            }
+            
+            Name = $"Player {connection.ClientId}";
+        }
+        
+        [Client]
         public override void OnStartClient()
         {
             base.OnStartClient();
-
-            if (!_constructed)
-            {
-                FindObjectOfType<SceneContext>().Container.InjectGameObject(gameObject);
-
-                LoadPlayerData();
-                
-                if (!_constructed) return;
-            }
             
             if (base.IsOwner)
             {
-                SetCameraOnce(_camera);
-                SetPlayerInputOnce(_inputAsset);
-                
-                var menu = (CharacterSelectionMenu) _menuViewer
-                    .ShowWithoutCaching(_menuViewer.GetMenu<CharacterSelectionMenu>());
-                
-                menu.SelectPlayer(this);
-                
-                name = $"Player [id={base.OwnerId}, conn=owner]";
+                SetupWithOwner();
             }
             else
             {
-                name = $"Player [id={base.OwnerId}, conn=remote]";
+                SetupWithoutOwner();
             }
-
-            CharacterChanged += character =>
-            {
-                base.Spawn(character.gameObject, base.Owner);
-            };
+            
+            name = string.Format("Player [id={0}, conn={1}]",
+                base.OwnerId,
+                base.IsHost ? "host" : base.IsOwner ? "owner" : "remote");
         }
-
-        [ServerRpc(RequireOwnership = true)]
-        public void RpcChangeCharacter(string id, bool onlyAvailable = true)
+        
+        #endregion
+        
+        #region Client
+        
+        [Client]
+        public void RequestCharacterChange(string id, bool onlyAvailable = true)
         {
             if (!base.IsOwner) return;
 
             id = id.ToLower();
 
             if (string.IsNullOrEmpty(id)) return;
-            if (!_characters.Contains(id)) return;
+            if (CurrentCharacter && CurrentCharacter.Id == id) return;
             if (onlyAvailable && !AvailableCharacters.Contains(id)) return;
 
-            CharacterBehaviour previousCharacter = null;
             if (CurrentCharacter)
             {
-                if (CurrentCharacter.Id == id) return;
+                var position = (Vector2) CurrentCharacter.Container.localPosition;
+                var direction = CurrentCharacter.Direction;
                 
-                previousCharacter = CurrentCharacter;
+                CurrentCharacter.gameObject.SetActive(false);
                 
-                Destroy(CurrentCharacter.gameObject);
+                ServerRpcDespawnCharacter(base.Owner);
+                ServerRpcSpawnCharacter(id, position, direction, base.Owner);
             }
-
-            var newCharacter = _characters.GetCharacterById(id);
-
-            CurrentCharacter = previousCharacter
-                ? Instantiate(newCharacter, previousCharacter.Container.localPosition, previousCharacter.Container.rotation, 
-                    transform)
-                : Instantiate(newCharacter, transform.localPosition, Quaternion.identity, transform);
-
-            Debug.Log($"CHANGE CHARACTER: [owner={base.OwnerId}, server={base.IsServer}, client={base.IsClient}]");
-            
-            // base.Spawn(CurrentCharacter.gameObject, base.Owner);
-
-            if (_camera)
+            else
             {
-                _camera.ChangeTarget(CurrentCharacter.Container);
+                ServerRpcSpawnCharacter(id, connection: base.Owner);
             }
-
-            CharacterChanged?.Invoke(CurrentCharacter);
         }
-
-        [ServerRpc(RequireOwnership = true)]
-        public void RpcChangeCharacterTemporary(string id, float time, bool onlyAvailable = true)
+        
+        [Client]
+        public void RequestTemporarilyCharacterChange(string id, float time, bool onlyAvailable = true)
         {
             if (!base.IsOwner) return;
-            
+
             if (string.IsNullOrEmpty(id)) return;
             if (!CurrentCharacter || CurrentCharacter.Id == id) return;
-            if (!_characters.Contains(id)) return;
             if (onlyAvailable && !AvailableCharacters.Contains(id)) return;
-            
-            StartCoroutine(ChangeCharacterTemporaryRoutine(id, time));
+
+            StartCoroutine(ChangeCharacterTemporarilyRoutine(id, time));
         }
-
-        private void LoadPlayerData()
-        {
-            // TODO: Write normal data loading system
-            AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
-        }
-
-        private void SetCameraOnce(CameraFollowing cameraFollowing)
-        {
-            if (!base.IsOwner) return;
-
-            if (_camera) return;
-            
-            _camera = cameraFollowing;
-        }
-
+        
+        [Client]
         private void SetPlayerInputOnce(InputActionAsset inputAsset)
         {
             if (!base.IsOwner) return;
             
-            if (_input) return;
+            if (Input) return;
 
-            _input = gameObject.AddComponent<PlayerInput>();
+            Input = gameObject.AddComponent<PlayerInput>();
             
-            _input.actions = inputAsset;
-            _input.defaultActionMap = "Player";
+            Input.actions = inputAsset;
+            Input.defaultActionMap = "Player";
             
-            _input.ActivateInput();
+            Input.ActivateInput();
         }
+        
+        [Client]
+        private void OpenCharacterSelectionMenu()
+        {
+            if (!base.IsOwner) return;
+            
+            var menu = _menuViewer.ShowWithoutCaching(_menuViewer.GetMenu<CharacterSelectionMenu>()) 
+                as CharacterSelectionMenu;
 
-        private IEnumerator ChangeCharacterTemporaryRoutine(string id, float time)
+            if (menu) menu.SelectPlayer(this);
+        }
+        
+        [Client]
+        private IEnumerator ChangeCharacterTemporarilyRoutine(string id, float time, bool onlyAvailable = true)
         {
             var previousCharacter = CurrentCharacter.Id;
-
-            RpcChangeCharacter(id);
+            
+            RequestCharacterChange(id, onlyAvailable);
             
             yield return new WaitForSeconds(time);
-
-            RpcChangeCharacter(previousCharacter);
+            
+            RequestCharacterChange(previousCharacter, onlyAvailable);
         }
+
+        #endregion
+        
+        #region Shared
+        
+        // TODO: Write normal data loading system
+        private void LoadPlayerData()
+        {
+            if (base.IsOwner)
+            {
+                AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
+            }
+            else
+            {
+                AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
+            }
+        }
+
+        #endregion
+        
+        #region RPC
+        
+        [Server]
+        [ServerRpc]
+        private void ServerRpcSpawnCharacter(string newCharacterId, 
+            Vector2 position = new Vector2(), 
+            CharacterBehaviour.CharacterDirection direction = CharacterBehaviour.CharacterDirection.Right, 
+            NetworkConnection connection = null)
+        {
+            if (connection == null) return;
+            if (!_characters.Contains(newCharacterId)) return;
+            
+            CurrentCharacter = Instantiate(_characters.GetCharacterById(newCharacterId), transform);
+            
+            CurrentCharacter.transform.localPosition = position;
+            CurrentCharacter.Flip(direction);
+            
+            ServerManager.Spawn(CurrentCharacter.gameObject, connection);
+            
+            RpcFetchCharacter();
+            RpcSetupCharacter(connection);
+        }
+        
+        [Server]
+        [ServerRpc]
+        private void ServerRpcDespawnCharacter(NetworkConnection connection = null)
+        {
+            if (connection == null) return;
+            
+            ServerManager.Despawn(CurrentCharacter.gameObject);
+            CurrentCharacter = null;
+        }
+        
+        [Client]
+        [ObserversRpc(BufferLast = true)]
+        private void RpcFetchCharacter()
+        {
+            CurrentCharacter = GetComponentInChildren<CharacterBehaviour>(false);
+        }
+        
+        [Client]
+        [TargetRpc]
+        private void RpcSetupCharacter(NetworkConnection connection)
+        {
+            Debug.Log($"[TARGET RPC][RPC SETUP CHARACTER]");
+            
+            if (_camera) _camera.ChangeTarget(CurrentCharacter.Container);
+            
+            CharacterChanged?.Invoke(CurrentCharacter);
+        }
+        
+        #endregion
+        
+        #region Setup
+        
+        [Client]
+        private void SetupWithOwner()
+        {
+            LoadPlayerData();
+            
+            SetPlayerInputOnce(_inputAsset);
+            
+            if (!CurrentCharacter)
+            {
+                OpenCharacterSelectionMenu();
+            }
+        }
+        
+        private void SetupWithoutOwner()
+        {
+            if (Input && TryGetComponent(out PlayerInput input))
+            {
+                Input.DeactivateInput();
+                Input = null;
+                Destroy(input);
+            }
+        }
+        
+        #endregion
     }
 }
+
+// ⣿⣿⣿⣿⡟⠛⠁⠄⠄⠄⠄⢀⣀⣀⠄⠄⠄⠄⣤⣽⣿⣿⣿⣿⣿⣿⣿⣿ \\
+// ⣿⣿⣿⡋⠁⠄⠄⠄⣠⣶⣾⣿⣿⣿⣿⠄⢦⡄⠐⠬⠛⢿⣿⣿⣿⣿⣿⣿ \\
+// ⣿⡿⠇⠁⠄⠄⣠⣾⣿⣿⡿⠟⠋⠁⠄⠄⠈⠁⠄⠄⠄⠄⠙⢿⣿⣿⣿⣿ \\
+// ⣿⠃⠄⠄⠄⠘⣿⣿⣿⣿⢀⣠⠄⠄⠄⠄⣰⣶⣀⠄⠄⠄⠄⠸⣿⣿⣿⣿ \\
+// ⣏⠄⠄⠄⠄⠄⣿⣿⣿⡿⢟⣁⠄⣀⣠⣴⣿⣿⠿⠷⠶⠒⠄⠄⢹⣿⣿⣿ \\
+// ⡏⠄⠄⠄⠄⢰⣿⣿⣿⣿⣿⣿⣿⣿⡟⠄⠛⠁⠄⠄⠄⠄⠄⠄⢠⣿⣿⣿ \\
+// ⡇⠄⠄⠄⠄⠈⢿⣿⣿⣿⣿⣿⣿⣿⡇⠄⣼⣿⠇⠘⠄⠁⠄⠄⠄⢻⣿⣿ \\
+// ⣇⠄⠄⠄⠄⠄⠸⢿⣿⣿⣿⣿⣿⣿⠁⠸⠟⠁⣠⣤⣤⣶⣤⠄⠄⠄⢻⣿ \\
+// ⣿⡄⠄⡤⢤⣤⡀⠈⣿⣿⣿⣿⣿⣿⡆⠄⠄⠘⠋⠁⠄⠄⠈⠄⠄⠄⢸⣿ \\
+// ⣿⣿⡜⢰⡾⢻⣧⣰⣿⣿⣿⣿⣿⣿⣷⠄⣼⣷⣶⣶⡆⠄⠄⠄⠄⠄⠄⣿ \\
+// ⣿⣿⣧⢸⠄⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣿⣿⣿⣿⠄⠄⠄⠄⠄⠄⠄⣿ \\
+// ⣿⣿⣿⣿⡿⢿⡟⠉⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⠄⠄⢀⡀⠄⠘⣿ \\
+// ⣿⣿⣿⣿⣿⣆⢻⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠟⠋⠄⠄⠈⠁⠄⠄⣿ \\
+// ⣿⣿⣿⣿⣿⣿⡆⢻⣿⣿⣿⣿⣿⣿⡿⠛⠛⠛⠃⠄⠄⠄⠄⠄⠄⠄⢀⣿ \\
+// ⣿⣿⣿⣿⣿⣿⣿⣆⣻⣿⣿⣿⣿⣿⣷⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⠄⢸⣿ \\

@@ -1,6 +1,8 @@
-﻿namespace Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine
+﻿using System;
+
+namespace Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine
 {
-    public sealed class GameStateMachine
+    public sealed class GameStateMachine : IDisposable
     {
         internal GameState CurrentState { get; private set; }
 
@@ -26,7 +28,7 @@
             CurrentState.Enter();
         }
 
-        internal void Dispose()
+        public void Dispose()
         {
             CurrentState?.Exit();
         }

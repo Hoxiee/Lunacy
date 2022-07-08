@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Kato.UI.Animations
 {
@@ -10,7 +9,9 @@ namespace Kato.UI.Animations
         [SerializeField] private bool skipAnimation;
 
         [Header("Animations")]
-        [SerializeField] private List<UITweenerClip> clips;
+        [SerializeField] private UITweenerClip[] clips;
+
+        protected UITweenerClip[] Clips => clips;
 
         private void Start()
         {
@@ -27,12 +28,18 @@ namespace Kato.UI.Animations
 
         public void RunAnimation(string animationName)
         {
-            clips.Find(anim => anim.Name == animationName)?.RunAnimation(skipAnimation);
+            foreach (var clip in clips)
+            {
+                if (clip.Name == animationName) clip.RunAnimation(skipAnimation);
+            }
         }
 
         public void RollbackAnimation(string animationName)
         {
-            clips.Find(anim => anim.Name == animationName)?.RunAnimation(skipAnimation, true);
+            foreach (var clip in clips)
+            {
+                if (clip.Name == animationName) clip.RunAnimation(skipAnimation, true);
+            }
         }
 
         public void RollbackAnimations()

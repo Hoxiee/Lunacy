@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using Game.Scripts.Runtime.Gameplay.Units.Player;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
+using Kato.UI.TabSystem;
 using Sirenix.OdinInspector;
 using SRDebugger;
 using TMPro;
@@ -13,8 +14,10 @@ namespace Debug.Scripts.Components.Drawers
     {
         [FoldoutGroup("General")] [SerializeField] private CharactersHolder _characters;
         [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
-        [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
+        [FoldoutGroup("Components")] [SerializeField] private TabButton _tabPrefab;
+        [FoldoutGroup("Components")] [SerializeField] private TMP_InputField _inputField;
 
+        private string _selectedCharacter;
         private PlayerUnit _player;
 
         public override void Init()
@@ -22,29 +25,53 @@ namespace Debug.Scripts.Components.Drawers
             StartCoroutine(FindPlayerWithDelayRoutine());
         }
 
-        public void ManualButtonsUpdate()
+        public void ManualTabsUpdate()
         {
-            DestroyButtons();
-            InstantiateButtons();
+            DestroyTabs();
+            InstantiateTabs();
         }
 
-        private void InstantiateButtons()
+        public void Button_Change()
+        {
+            if (!string.IsNullOrEmpty(_selectedCharacter))
+            {
+                if (string.IsNullOrEmpty(_inputField.text) || _inputField.text == "0")
+                {
+                    _player.RequestCharacterChange(_selectedCharacter, false);
+                }
+                else
+                {
+                    if (int.TryParse(_inputField.text, out var time))
+                    {
+                        _player.RequestTemporarilyCharacterChange(_selectedCharacter, time, false);
+                    }
+                }
+            }
+        }
+
+        private void InstantiateTabs()
         {
             foreach (var character in _characters.AllCharacters)
             {
-                var characterButton = Instantiate(_buttonPrefab, _content);
-                characterButton.gameObject.SetActive(true);
-                
-                characterButton.GetComponentInChildren<TextMeshProUGUI>().SetText($"{character.Id} ({character.Name})");
-                
-                characterButton.onClick.AddListener(() =>
+                var characterTab = Instantiate(_tabPrefab, _content);
+                characterTab.gameObject.SetActive(true);
+
+                characterTab.name = $"Tab {character.Id} ({character.Name})";
+                characterTab.GetComponentInChildren<TextMeshProUGUI>().SetText($"{character.Id} ({character.Name})");
+
+                characterTab.TabEvents.selectionEvents.OnTabSelected.AddListener(() =>
                 {
-                    _player.RpcChangeCharacter(character.Id, false);
+                    _selectedCharacter = character.Id;
+                });
+                
+                characterTab.TabEvents.selectionEvents.OnTabDeselected.AddListener(() =>
+                {
+                    _selectedCharacter = null;
                 });
             }
         }
 
-        private void DestroyButtons()
+        private void DestroyTabs()
         {
             var buttons = _content.GetComponentsInChildren<Button>();
 
@@ -59,7 +86,7 @@ namespace Debug.Scripts.Components.Drawers
         private IEnumerator FindPlayerWithDelayRoutine()
         {
             var option = OptionDefinition.FromMethod("Character Selection", Toggle, "Debug Drawers");
-            
+
             while (Application.isPlaying)
             {
                 if (_player)
@@ -77,13 +104,14 @@ namespace Debug.Scripts.Components.Drawers
                     foreach (var player in FindObjectsOfType<PlayerUnit>())
                     {
                         if (!player.IsOwner) continue;
-                        
+
                         _player = player;
-                        
-                        ManualButtonsUpdate();
-                        
+
+                        ManualTabsUpdate();
+
                         DebugDrawerViewer.AddDrawer(this);
-                        SRDebug.Instance.AddOption(option); }
+                        SRDebug.Instance.AddOption(option);
+                    }
 
                     yield return new WaitForSeconds(5);
                 }

@@ -1,64 +1,54 @@
-﻿using FishNet.Managing;
-using FishNet.Managing.Scened;
-using FishNet.Transporting;
-using FishNet.Transporting.Multipass;
+﻿using System;
+using FishNet.Transporting.Tugboat;
+using Game.Scripts.Runtime.Core.Network;
 using UnityEngine;
 
 namespace Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine.States
 {
     public sealed class LobbyState : GameState
     {
-        private readonly SceneLoader _sceneLoader;
-        private readonly NetworkManager _networkManager;
+        private ConnectionProvider.ConnectionType _connectionType;
 
-        public LobbyState(GameRunner gameRunner, GameStateMachine stateMachine, SceneLoader sceneLoader,
-            NetworkManager networkManager) : base(gameRunner, stateMachine)
+        private readonly ConnectionProvider _connectionProvider;
+
+        public LobbyState(GameRunner gameRunner, GameStateMachine stateMachine, ConnectionProvider connectionProvider) 
+            : base(gameRunner, stateMachine)
         {
-            _sceneLoader = sceneLoader;
-            _networkManager = networkManager;
+            _connectionProvider = connectionProvider;
         }
 
         internal override void Enter()
         {
-            Debug.Log("[GAME STATES] Entered to LobbyState");
+            Debug.Log("[GAME STATES] Entered to LobbyState. Waiting network type selection...");
 
-            if (_networkManager)
+            switch (_connectionType)
             {
-                #if UNITY_DEBUG
-                if (!_networkManager.ServerManager.Started)
-                {
-                    _networkManager.ServerManager.StartConnection();
-                }
-                #endif
-
-                var multipass = _networkManager.TransportManager.GetTransport<Multipass>() as Multipass;
-                if (multipass != null)
-                {
-                    multipass.SetClientTransport(0);
-                }
-
-                _networkManager.ClientManager.StartConnection();
-
-                _networkManager.ClientManager.OnClientConnectionState += state =>
-                {
-                    if (state.ConnectionState == LocalConnectionState.Started)
-                    {
-                        _networkManager.SceneManager.LoadGlobalScenes(new SceneLoadData("LobbyScene")
-                        {
-                            ReplaceScenes = ReplaceOption.All
-                        });
-                    }
-                };
-            }
-            else
-            {
-                _sceneLoader.LoadSceneAsync("LobbyScene");
+                case ConnectionProvider.ConnectionType.None:
+                    Debug.Log("[GAME STATES][LOBBY STATE] Connection type not selected");
+                    StateMachine.ChangeState(GameRunner.MainMenuState);
+                    break;
+                case ConnectionProvider.ConnectionType.Client:
+                    _connectionProvider.StartClient();
+                    break;
+                case ConnectionProvider.ConnectionType.Server:
+                    _connectionProvider.StartServer();
+                    break;
+                case ConnectionProvider.ConnectionType.Host:
+                    _connectionProvider.StartHost<Tugboat>();
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
         }
 
         internal override void Exit()
         {
-            
+            _connectionType = ConnectionProvider.ConnectionType.None;
+        }
+
+        public void ChangeNetworkType(ConnectionProvider.ConnectionType connection)
+        {
+            _connectionType = connection;
         }
     }
 }

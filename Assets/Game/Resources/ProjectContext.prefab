@@ -74,10 +74,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16c19f4c71a9d0a4d86e786b559940b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _services:
+  _monoServices:
   - {fileID: 6271103079437356310, guid: 6aa3194f47c6fa84aa367da899c2584c, type: 3}
   - {fileID: 1323841357033450722, guid: 2cf6aeea372d3234c9df0e102e9fffe7, type: 3}
   - {fileID: 353938343209594134, guid: db8026eaf9cb54f45ad6ad5a36e33699, type: 3}
   - {fileID: 2039324286118209901, guid: 5d4164d549b5da0418d864007cd9e527, type: 3}
-  _staticServices:
+  _objectsToSpawn:
   - {fileID: 3007317841041315085, guid: 743757f2c76892449bf4d8485e913142, type: 3}

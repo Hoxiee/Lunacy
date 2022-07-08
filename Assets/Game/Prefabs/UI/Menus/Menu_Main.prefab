@@ -389,6 +389,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 3684307293890881571}
     m_Modifications:
     - target: {fileID: 4338555192749856040, guid: b02f51009917f4942bc9bbddd527d99e, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4338555192749856040, guid: b02f51009917f4942bc9bbddd527d99e, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}

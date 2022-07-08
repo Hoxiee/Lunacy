@@ -278,7 +278,6 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 947908264007603761}
   <Id>k__BackingField: finn
   <Name>k__BackingField: Finn
-  <Playable>k__BackingField: 1
   <BaseStats>k__BackingField:
     <Hp>k__BackingField: 30
     <Def>k__BackingField: 30
@@ -356,7 +355,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _networkBehaviours:
   - {fileID: 2908346635560723582}
-  - {fileID: 2762556104051637066}
+  - {fileID: 7780162881409291414}
   SceneTransformProperties:
     Position: {x: 0, y: 0, z: 0}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
@@ -379,7 +378,7 @@ GameObject:
   - component: {fileID: 2002977976548329838}
   - component: {fileID: 2982939561788937761}
   - component: {fileID: 5063663688730773562}
-  - component: {fileID: 2762556104051637066}
+  - component: {fileID: 7780162881409291414}
   m_Layer: 8
   m_Name: Container
   m_TagString: Untagged
@@ -440,7 +439,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &2762556104051637066
+--- !u!114 &7780162881409291414
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -477,7 +476,7 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
-  _synchronizeScale: 1
+  _synchronizeScale: 0
   _scaleSnapping:
     X: 1
     Y: 1

@@ -1,5 +1,7 @@
+using FishNet;
 using Game.Scripts.Runtime.Core.Infrastructure.Game;
 using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
+using Game.Scripts.Runtime.Core.Network;
 using UnityEngine;
 using Zenject;
 
@@ -7,17 +9,23 @@ namespace Game.Scripts.Runtime.Installers
 {
     public sealed class BootstrapInstaller : MonoInstaller
     {
-        [SerializeField] private MonoBehaviourService[] _services;
-        [SerializeField] private GameObject[] _staticServices;
+        [SerializeField] private MonoBehaviourService[] _monoServices;
+        [SerializeField] private GameObject[] _objectsToSpawn;
 
         private Transform _serviceContainer;
+        private Transform _spawnedObjectsContainer;
 
         public override void InstallBindings()
         {
             BindSceneLoader();
             BindGameRunner();
-            BindGameServices();
-            BindStaticGameServices();
+            
+            BindServices();
+            BindMonoServices();
+            
+            SpawnGameObjectServices();
+            
+            BindServerService();
         }
 
         private void BindSceneLoader()
@@ -36,11 +44,28 @@ namespace Game.Scripts.Runtime.Installers
                 .NonLazy();
         }
 
-        private void BindGameServices()
+        private void BindServices()
         {
-            CreateServiceContainerIfNeeded();
             
-            foreach (var service in _services)
+        }
+
+        private void BindServerService()
+        {
+            Container
+                .Bind<ConnectionProvider>()
+                .AsSingle()
+                .WithArguments(InstanceFinder.NetworkManager);
+        }
+
+        private void BindMonoServices()
+        {
+            if (_serviceContainer == true) return;
+
+            _serviceContainer = new GameObject("[MONO SERVICES]").transform;
+
+            DontDestroyOnLoad(_serviceContainer);
+            
+            foreach (var service in _monoServices)
             {
                 Container
                     .Bind(service.GetType())
@@ -52,27 +77,18 @@ namespace Game.Scripts.Runtime.Installers
             }
         }
 
-        private void BindStaticGameServices()
+        private void SpawnGameObjectServices()
         {
-            CreateServiceContainerIfNeeded();
+            if (_spawnedObjectsContainer == true) return;
 
-            foreach (var service in _staticServices)
-            {
-                var serviceObj = Instantiate(service, _serviceContainer);
-
-                serviceObj.name = $"[Static Service] {service.name}";
-                
-                Container.QueueForInject(serviceObj);
-            }
-        }
-
-        private void CreateServiceContainerIfNeeded()
-        {
-            if (_serviceContainer == true) return;
-
-            _serviceContainer = new GameObject("[SERVICES]").transform;
+            _serviceContainer = new GameObject("[SPAWNED OBJECTS]").transform;
 
             DontDestroyOnLoad(_serviceContainer);
+
+            foreach (var service in _objectsToSpawn)
+            {
+                Container.QueueForInject(Instantiate(service, _serviceContainer));
+            }
         }
     }
 }

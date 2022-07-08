@@ -12,26 +12,35 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         internal override void Enter()
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Idle);
-            
-            Character.Input.actions[CharacterConst.InputActions.Attack].started += OnAttack;
-            Character.Input.actions[CharacterConst.InputActions.Interact].started += OnInteract;
-            Character.Input.actions[CharacterConst.InputActions.Dash].started += OnDash;
+
+            if (Character.IsOwner)
+            {
+                Character.Input.actions[CharacterConst.InputActions.Attack].started += OnAttack;
+                Character.Input.actions[CharacterConst.InputActions.Interact].started += OnInteract;
+                Character.Input.actions[CharacterConst.InputActions.Dash].started += OnDash;
+            }
         }
 
         internal override void Exit()
         {
             Character.Animator.StopAnimation();
-            
-            Character.Input.actions[CharacterConst.InputActions.Attack].started -= OnAttack;
-            Character.Input.actions[CharacterConst.InputActions.Interact].started -= OnInteract;
-            Character.Input.actions[CharacterConst.InputActions.Dash].started -= OnDash;
+
+            if (Character.IsOwner)
+            {
+                Character.Input.actions[CharacterConst.InputActions.Attack].started -= OnAttack;
+                Character.Input.actions[CharacterConst.InputActions.Interact].started -= OnInteract;
+                Character.Input.actions[CharacterConst.InputActions.Dash].started -= OnDash;
+            }
         }
 
         internal override void Update()
         {
-            if (Character.Input.actions[CharacterConst.InputActions.Walk].IsPressed())
+            if (Character.IsOwner)
             {
-                StateMachine.ChangeState(Character.WalkingState);
+                if (Character.Input.actions[CharacterConst.InputActions.Walk].IsPressed())
+                {
+                    Character.ChangeState(CharacterBehaviour.State.Walking);
+                }
             }
         }
 
@@ -49,7 +58,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         {
             if (!Character.CanDash) return;
             
-            StateMachine.ChangeState(Character.DashingState);
+            Character.ChangeState(CharacterBehaviour.State.Dashing);
         }
     }
 }

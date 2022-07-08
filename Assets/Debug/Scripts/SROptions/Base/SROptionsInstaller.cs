@@ -1,6 +1,9 @@
-﻿using Plugins.RuntimeInspector.Scripts;
+﻿using Game.Scripts.Runtime.Core.Infrastructure.Game;
+using Game.Scripts.Runtime.Core.Network;
+using Plugins.RuntimeInspector.Scripts;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Zenject;
 
 namespace Debug.Scripts.SROptions.Base
 {
@@ -20,9 +23,19 @@ namespace Debug.Scripts.SROptions.Base
         [SerializeField]
         private HierarchyAndInspectorViewer _hierarchyAndInspectorViewer;
 
+        private GameRunner _gameRunner;
+        private ConnectionProvider _connectionProvider;
+        
         private SROptionConfig _optionConfig;
         private SROptionDebugDrawers _optionDebugDrawers;
         private SROptionDebugWindows _optionDebugWindows;
+
+        [Inject]
+        public void Construct(GameRunner gameRunner, ConnectionProvider connectionProvider)
+        {
+            _gameRunner = gameRunner;
+            _connectionProvider = connectionProvider;
+        }
 
         public void Start()
         {
@@ -32,7 +45,7 @@ namespace Debug.Scripts.SROptions.Base
 
         private void InitializeOptions()
         {
-            _optionConfig = new SROptionConfig(_hierarchyAndInspectorViewer);
+            _optionConfig = new SROptionConfig(_gameRunner, _connectionProvider, _hierarchyAndInspectorViewer);
             _optionDebugDrawers = new SROptionDebugDrawers(_drawerViewer);
             _optionDebugWindows = new SROptionDebugWindows(_windowViewer);
         }

@@ -20,7 +20,7 @@ namespace Kato.UI.TabSystem
         {
             _tabButton.TabEvents.selectionEvents.OnTabSelected.AddListener(() => RunAnimation("Selected"));
             _tabButton.TabEvents.selectionEvents.OnTabDeselected.AddListener(() => RollbackAnimation("Selected"));
-            
+
             _tabButton.TabEvents.highlightEvents.OnHighlighted.AddListener(() => RunAnimation("Highlighted"));
             _tabButton.TabEvents.highlightEvents.OnHighlightCanceled.AddListener(() => RollbackAnimation("Highlighted"));
         }

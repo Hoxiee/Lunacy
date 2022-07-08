@@ -3639,6 +3639,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 6478444430421408888, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: orthographic size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6478444430421408888, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
       propertyPath: m_BackGroundColor.b
       value: 0.8396226
       objectReference: {fileID: 0}
@@ -3649,6 +3653,10 @@ PrefabInstance:
     - target: {fileID: 6478444430421408888, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
       propertyPath: m_BackGroundColor.r
       value: 0.2014749
+      objectReference: {fileID: 0}
+    - target: {fileID: 6478444430421408889, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 6478444431986544058, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
       propertyPath: m_Name

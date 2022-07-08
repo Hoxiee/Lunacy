@@ -53,7 +53,7 @@ namespace Game.Scripts.Runtime.UI.Menus.Character
         {
             if (string.IsNullOrEmpty(_selectedCharacter)) return;
             // if (_selectedCharacters.Contains(_selectedCharacter)) return;
-            
+
             if (_player.CurrentCharacter)
             {
                 _selectedCharacters.Remove(_player.CurrentCharacter.Id);
@@ -61,7 +61,7 @@ namespace Game.Scripts.Runtime.UI.Menus.Character
 
             _player.CharacterChanged += OnPlayerOnCharacterChanged;
 
-            _player.RpcChangeCharacter(_selectedCharacter);
+            _player.RequestCharacterChange(_selectedCharacter);
 
             void OnPlayerOnCharacterChanged(CharacterBehaviour character)
             {

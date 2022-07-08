@@ -1,6 +1,6 @@
-﻿using FishNet;
-using Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine;
+﻿using Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine;
 using Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine.States;
+using Game.Scripts.Runtime.Core.Network;
 using Zenject;
 
 namespace Game.Scripts.Runtime.Core.Infrastructure.Game
@@ -14,11 +14,13 @@ namespace Game.Scripts.Runtime.Core.Infrastructure.Game
 
         private readonly GameStateMachine _stateMachine = new();
 
-        public GameRunner(SceneLoader sceneLoader)
+        public GameState CurrentState => _stateMachine.CurrentState;
+
+        public GameRunner(SceneLoader sceneLoader, ConnectionProvider connectionProvider)
         {
             BootstrapState = new BootstrapState(this, _stateMachine);
             MainMenuState = new MainMenuState(this, _stateMachine, sceneLoader);
-            LobbyState = new LobbyState(this, _stateMachine, sceneLoader, InstanceFinder.NetworkManager);
+            LobbyState = new LobbyState(this, _stateMachine, connectionProvider);
             GameplayState = new GameplayState(this, _stateMachine, sceneLoader);
         }
 

@@ -1,6 +1,5 @@
 ﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Modules;
-using Lunacy.Gameplay.Units.Player.Characters;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,39 +24,54 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.Walk);
 
-            Reset();
-
-            if (Character.BaseStats.Visual.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
-                CharacterBaseStats.TrailCondition.OnWalk)
+            if (Character.IsClient)
             {
-                _characterTrail.EnableTrail();
+                if (Character.BaseStats.Visual.EmitTrailIf is 
+                    CharacterBaseStats.TrailCondition.Always or CharacterBaseStats.TrailCondition.OnWalk)
+                {
+                    _characterTrail.DisableTrail();
+                }
             }
 
-            Character.Input.actions[CharacterConst.InputActions.Dash].started += OnDash;
-            Character.Input.actions[CharacterConst.InputActions.Attack].started += OnAttack;
+            if (Character.IsOwner)
+            {
+                Reset();
+
+                Character.Input.actions[CharacterConst.InputActions.Dash].started += OnDash;
+                Character.Input.actions[CharacterConst.InputActions.Attack].started += OnAttack;
+            }
         }
 
         internal override void Exit()
         {
             Character.Animator.StopAnimation();
 
-            if (Character.BaseStats.Visual.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
-                CharacterBaseStats.TrailCondition.OnWalk)
+            if (Character.IsClient)
             {
-                _characterTrail.DisableTrail();
+                if (Character.BaseStats.Visual.EmitTrailIf is 
+                    CharacterBaseStats.TrailCondition.Always or CharacterBaseStats.TrailCondition.OnWalk)
+                {
+                    _characterTrail.DisableTrail();
+                }
             }
 
-            Character.Input.actions[CharacterConst.InputActions.Dash].started -= OnDash;
-            Character.Input.actions[CharacterConst.InputActions.Attack].started -= OnAttack;
+            if (Character.IsOwner)
+            {
+                Character.Input.actions[CharacterConst.InputActions.Dash].started -= OnDash;
+                Character.Input.actions[CharacterConst.InputActions.Attack].started -= OnAttack;
+            }
         }
 
         internal override void FixedUpdate()
         {
-            var input = VelocityInput;
-            
-            Flip(input);
-            Move(input);
-            SwitchStateIfStanding(input);
+            if (Character.IsOwner)
+            {
+                var input = VelocityInput;
+
+                Flip(input);
+                Move(input);
+                SwitchStateIfStanding(input);
+            }
         }
 
         private void OnDash(InputAction.CallbackContext context)
@@ -66,7 +80,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             
             if (VelocityInput.magnitude > 0 && Character.Rigidbody.velocity.magnitude > 0)
             {
-                StateMachine.ChangeState(Character.DashingState);
+                Character.ChangeState(CharacterBehaviour.State.Dashing);
             }
         }
 
@@ -107,7 +121,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
             if (_waitInputCounter >= 5)
             {
-                StateMachine.ChangeState(Character.StandingState);
+                Character.ChangeState(CharacterBehaviour.State.Standing);
             }
         }
 

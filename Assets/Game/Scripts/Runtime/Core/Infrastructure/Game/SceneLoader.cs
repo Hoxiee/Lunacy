@@ -20,7 +20,7 @@ namespace Game.Scripts.Runtime.Core.Infrastructure.Game
         {
             await LoadSceneTask(name, validateSceneName, delay, onLoaded);
         }
-
+        
         private async UniTask LoadSceneTask(string name, bool validateSceneName, float delay = 1f, Action<Scene> onLoaded = null)
         {
             if (validateSceneName && SceneManager.GetActiveScene().name == name)
