@@ -25,7 +25,7 @@ namespace Debug.Scripts.SROptions
             
             InstallQuit();
             InstallHierarchyAndInspectorViewer(hierarchyAndInspectorViewer);
-            InstallNetwork();
+            // InstallNetwork();
         }
 
         private void InstallQuit()
@@ -72,9 +72,8 @@ namespace Debug.Scripts.SROptions
                 {
                     if (_gameRunner.CurrentState != _gameRunner.MainMenuState) return;
                     
-                    InstanceFinder.ClientManager.OnClientConnectionState -= RemoveOptionClient;
+                    InstanceFinder.ClientManager.OnClientConnectionState += RemoveOptionClient;
                     
-                    _gameRunner.LobbyState.ChangeNetworkType(ConnectionProvider.ConnectionType.Host);
                     _gameRunner.RequestState(_gameRunner.LobbyState);
                     
                     SRDebug.Instance.AddOption(stopConnectionOption);
@@ -89,7 +88,6 @@ namespace Debug.Scripts.SROptions
 
                     InstanceFinder.ServerManager.OnServerConnectionState += RemoveOptionServer;
                     
-                    _gameRunner.LobbyState.ChangeNetworkType(ConnectionProvider.ConnectionType.Server);
                     _gameRunner.RequestState(_gameRunner.LobbyState);
                     
                     SRDebug.Instance.AddOption(stopConnectionOption);
@@ -104,7 +102,6 @@ namespace Debug.Scripts.SROptions
 
                     InstanceFinder.ClientManager.OnClientConnectionState += RemoveOptionClient;
                     
-                    _gameRunner.LobbyState.ChangeNetworkType(ConnectionProvider.ConnectionType.Client);
                     _gameRunner.RequestState(_gameRunner.LobbyState);
                     
                     SRDebug.Instance.AddOption(stopConnectionOption);

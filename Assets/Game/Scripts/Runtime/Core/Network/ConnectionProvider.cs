@@ -10,8 +10,6 @@ namespace Game.Scripts.Runtime.Core.Network
 {
     public sealed class ConnectionProvider : Service
     {
-        public ConnectionType CurrentConnection { get; private set; } = ConnectionType.None;
-        
         private const string OnlineSceneName = "LobbyScene";
         private const string OfflineSceneName = "MainMenuScene";
         
@@ -21,20 +19,22 @@ namespace Game.Scripts.Runtime.Core.Network
         {
             _networkManager = networkManager;
         }
-
-        public bool StartHost(string address = null, ushort port = 0)
+        
+        public bool StartHost()
         {
-            return StartHost<Tugboat>(address, port);
+            return StartHost<Tugboat>();
         }
         
-        public bool StartHost<T>(string address = null, ushort port = 0) where T: Transport
+        public bool StartHost<T>() where T: Transport
         {
             var multipass = GetMultipass();
             
             if (multipass == null) return false;
             
+            // multipass.StartConnection(true, multipass.GetTransport<T>().Index);
+            
             if (!StartServer()) return false;
-            if (!StartClient<T>(address, port)) return false;
+            if (!StartClient<T>()) return false;
             
             _networkManager.ServerManager.OnServerConnectionState += ServerCallback;
             _networkManager.ClientManager.OnClientConnectionState += ClientCallback;
@@ -64,7 +64,7 @@ namespace Game.Scripts.Runtime.Core.Network
         
         public bool StartClient(string address = null, ushort port = 0)
         {
-            return StartClient<Tugboat>();
+            return StartClient<Tugboat>(address, port);
         }
         
         public bool StartClient<T>(string address = null, ushort port = 0) where T : Transport
@@ -77,7 +77,7 @@ namespace Game.Scripts.Runtime.Core.Network
             {
                 multipass.SetClientAddress(address);
                 
-                if (port != 0) multipass.SetPort(port);
+                if (port != 0) multipass.SetPort(port, multipass.GetTransport<T>().Index);
             }
             
             multipass.SetClientTransport<T>();
@@ -106,7 +106,7 @@ namespace Game.Scripts.Runtime.Core.Network
         {
             _networkManager.ClientManager.StopConnection();
         }
-
+        
         private Multipass GetMultipass()
         {
             return _networkManager.TransportManager.GetTransport<Multipass>() as Multipass;
@@ -117,10 +117,8 @@ namespace Game.Scripts.Runtime.Core.Network
             switch (state.ConnectionState)
             {
                 case LocalConnectionState.Started:
-                    CurrentConnection = ConnectionType.Client;
                     break;
                 case LocalConnectionState.Stopped:
-                    CurrentConnection = ConnectionType.None;
                     SceneManager.LoadScene(OfflineSceneName);
                     _networkManager.ClientManager.OnClientConnectionState -= ClientCallback;
                     break;
@@ -132,16 +130,20 @@ namespace Game.Scripts.Runtime.Core.Network
             switch (state.ConnectionState)
             {
                 case LocalConnectionState.Started:
-                    CurrentConnection = ConnectionType.Server;
+                {
                     _networkManager.SceneManager.LoadGlobalScenes(new SceneLoadData(OnlineSceneName)
                     {
                         ReplaceScenes = ReplaceOption.All
                     });
+                    
                     break;
+                }
                 case LocalConnectionState.Stopped:
-                    CurrentConnection = ConnectionType.None;
+                {
                     _networkManager.ServerManager.OnServerConnectionState -= ServerCallback;
+                    
                     break;
+                }
             }
         }
         

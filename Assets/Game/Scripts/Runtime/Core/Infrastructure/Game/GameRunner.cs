@@ -16,11 +16,11 @@ namespace Game.Scripts.Runtime.Core.Infrastructure.Game
 
         public GameState CurrentState => _stateMachine.CurrentState;
 
-        public GameRunner(SceneLoader sceneLoader, ConnectionProvider connectionProvider)
+        public GameRunner(SceneLoader sceneLoader)
         {
             BootstrapState = new BootstrapState(this, _stateMachine);
             MainMenuState = new MainMenuState(this, _stateMachine, sceneLoader);
-            LobbyState = new LobbyState(this, _stateMachine, connectionProvider);
+            LobbyState = new LobbyState(this, _stateMachine);
             GameplayState = new GameplayState(this, _stateMachine, sceneLoader);
         }
 
