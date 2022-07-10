@@ -22,34 +22,32 @@ namespace Debug.Scripts.SROptions.Base
         [FoldoutGroup("Viewers")]
         [SerializeField]
         private HierarchyAndInspectorViewer _hierarchyAndInspectorViewer;
-
+        
         private GameRunner _gameRunner;
-        private ConnectionProvider _connectionProvider;
         
         private SROptionConfig _optionConfig;
         private SROptionDebugDrawers _optionDebugDrawers;
         private SROptionDebugWindows _optionDebugWindows;
-
+        
         [Inject]
-        public void Construct(GameRunner gameRunner, ConnectionProvider connectionProvider)
+        public void Construct(GameRunner gameRunner)
         {
             _gameRunner = gameRunner;
-            _connectionProvider = connectionProvider;
         }
-
+        
         public void Start()
         {
             InitializeOptions();
             InstallOptions();
         }
-
+        
         private void InitializeOptions()
         {
-            _optionConfig = new SROptionConfig(_gameRunner, _connectionProvider, _hierarchyAndInspectorViewer);
+            _optionConfig = new SROptionConfig(_gameRunner, _hierarchyAndInspectorViewer);
             _optionDebugDrawers = new SROptionDebugDrawers(_drawerViewer);
             _optionDebugWindows = new SROptionDebugWindows(_windowViewer);
         }
-
+        
         private void InstallOptions()
         {
             _optionConfig.Install();
