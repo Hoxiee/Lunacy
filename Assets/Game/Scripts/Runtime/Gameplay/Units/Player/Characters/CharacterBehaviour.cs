@@ -139,7 +139,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             
             if (base.IsServerOnly)
             {
-                name = $"{Name} [id={Id}]";
+                name = $"Character \"{Name}\" [id={Id}]";
             }
         }
         
@@ -157,7 +157,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
                 SetupWithoutOwner();
             }
             
-            name = $"{Name} [id={Id}]";
+            name = $"Character \"{Name}\" [id={Id}]";
         }
         
         #endregion

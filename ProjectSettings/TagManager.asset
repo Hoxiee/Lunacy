@@ -59,11 +59,11 @@ TagManager:
   - name: Wall
     uniqueID: 3411422171
     locked: 0
-  - name: UI
-    uniqueID: 511146427
-    locked: 0
   - name: HUD
     uniqueID: 2648490607
+    locked: 0
+  - name: UI
+    uniqueID: 511146427
     locked: 0
   - name: Dialog
     uniqueID: 2490880411

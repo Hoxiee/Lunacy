@@ -3638,6 +3638,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5726057550374241776, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6410101106708216901, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6410101106708216901, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6478444430421408888, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
       propertyPath: orthographic size
       value: 7
@@ -3705,6 +3717,10 @@ PrefabInstance:
     - target: {fileID: 6478444431986544059, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6791611875029682506, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 5.1499996
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
