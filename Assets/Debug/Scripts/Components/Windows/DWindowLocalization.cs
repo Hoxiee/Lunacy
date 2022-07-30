@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace Debug.Scripts.Components.Windows
+namespace LunacyDebug.Debug.Scripts.Components.Windows
 {
     [DisallowMultipleComponent]
     public sealed class DWindowLocalization : DebugWindow

@@ -4,7 +4,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Debug.Scripts
+namespace LunacyDebug.Debug.Scripts
 {
     [RequireComponent(typeof(RectTransform))]
     public abstract class DebugDrawer : MonoBehaviour

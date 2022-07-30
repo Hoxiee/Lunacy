@@ -2,7 +2,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Debug.Scripts
+namespace LunacyDebug.Debug.Scripts
 {
     public sealed class DebugDrawerViewer : MonoBehaviour
     {

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using SRDebugger;
 
-namespace Debug.Scripts.SROptions.Base
+namespace LunacyDebug.Debug.Scripts.SROptions.Base
 {
     // ReSharper disable once InconsistentNaming
     public abstract class SROption

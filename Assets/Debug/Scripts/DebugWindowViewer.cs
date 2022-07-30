@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Debug.Scripts
+namespace LunacyDebug.Debug.Scripts
 {
     public sealed class DebugWindowViewer : MonoBehaviour
     {

@@ -4,7 +4,7 @@ using Game.Scripts.Runtime.Core.Infrastructure.Game;
 using UnityEngine;
 using Zenject;
 
-namespace Debug.PROTO.Scripts
+namespace LunacyDebug.Debug.PROTO.Scripts
 {
     public class AltarRune : MonoBehaviour
     {

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace Debug.Scripts
+namespace LunacyDebug.Debug.Scripts
 {
     [RequireComponent(typeof(RectTransform))]
     public abstract class DebugWindow : MonoBehaviour, IPointerDownHandler

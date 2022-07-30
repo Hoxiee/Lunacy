@@ -1,8 +1,8 @@
-﻿using Debug.Scripts.SROptions.Base;
-using Game.Scripts.Runtime.Core.Infrastructure.Game;
+﻿using Game.Scripts.Runtime.Core.Infrastructure.Game;
+using LunacyDebug.Debug.Scripts.SROptions.Base;
 using Plugins.RuntimeInspector.Scripts;
 
-namespace Debug.Scripts.SROptions
+namespace LunacyDebug.Debug.Scripts.SROptions
 {
     // ReSharper disable once InconsistentNaming
     public sealed class SROptionConfig : SROption

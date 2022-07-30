@@ -1,11 +1,10 @@
 ﻿using Game.Scripts.Runtime.Core.Infrastructure.Game;
-using Game.Scripts.Runtime.Core.Network;
 using Plugins.RuntimeInspector.Scripts;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Zenject;
 
-namespace Debug.Scripts.SROptions.Base
+namespace LunacyDebug.Debug.Scripts.SROptions.Base
 {
     // ReSharper disable once InconsistentNaming
     [DefaultExecutionOrder(999)]

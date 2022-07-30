@@ -8,7 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Debug.Scripts.Components.Drawers
+namespace LunacyDebug.Debug.Scripts.Components.Drawers
 {
     public sealed class DDrawerCharacterSelection : DebugDrawer
     {

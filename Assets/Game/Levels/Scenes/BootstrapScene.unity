@@ -130,6 +130,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6478444430143186492, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 31
+      objectReference: {fileID: 0}
+    - target: {fileID: 6478444431724737844, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_isRightToLeft
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6478444431986544058, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
       propertyPath: m_Name
       value: '[RENDERING]'

@@ -1994,7 +1994,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2768626755171365224}
   - component: {fileID: 2396956681756506775}
-  - component: {fileID: 2230293813957796202}
+  - component: {fileID: 7702708441966207021}
+  - component: {fileID: 3384628563516759582}
   m_Layer: 30
   m_Name: Tab_Template
   m_TagString: Untagged
@@ -2042,10 +2043,34 @@ MonoBehaviour:
     selectionEvents:
       OnTabSelected:
         m_PersistentCalls:
-          m_Calls: []
+          m_Calls:
+          - m_Target: {fileID: 7702708441966207021}
+            m_TargetAssemblyTypeName: UniTween.Core.UniTweenSequence, Assembly-CSharp-firstpass
+            m_MethodName: Play
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
       OnTabDeselected:
         m_PersistentCalls:
-          m_Calls: []
+          m_Calls:
+          - m_Target: {fileID: 3384628563516759582}
+            m_TargetAssemblyTypeName: UniTween.Core.UniTweenSequence, Assembly-CSharp-firstpass
+            m_MethodName: Play
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
     highlightEvents:
       OnHighlighted:
         m_PersistentCalls:
@@ -2053,7 +2078,7 @@ MonoBehaviour:
       OnHighlightCanceled:
         m_PersistentCalls:
           m_Calls: []
---- !u!114 &2230293813957796202
+--- !u!114 &7702708441966207021
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2062,72 +2087,311 @@ MonoBehaviour:
   m_GameObject: {fileID: 1762750729870045509}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a010d9d3c6366454b8e896c8d87b2ec2, type: 3}
+  m_Script: {fileID: 11500000, guid: af278026332ad184897c8bf49f4857ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skipAnimation: 0
-  clips:
-  - clipName: Selected
-    graphic:
-    - graphic: {fileID: 1944159345946469378}
-      delay: 0
-      duration: 0.25
-      targetColor: {r: 0.99607843, g: 0.90588236, b: 0.7372549, a: 1}
-    - graphic: {fileID: 5790973960711600333}
-      delay: 0
-      duration: 0.25
-      targetColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-    rectTransform:
-    - rect: {fileID: 4633336190355998874}
-      anchored:
-        enabled: 0
-        curve:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        delay: 0
-        duration: 0
-        targetPos: {x: 0, y: 0}
-        defaultPos: {x: 0, y: 0}
-      size:
-        enabled: 1
-        curve:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        delay: 0
-        duration: 0.25
-        targetSize: {x: 4, y: 4}
-        defaultSize: {x: 0, y: 0}
-  - clipName: Highlighted
-    graphic:
-    - graphic: {fileID: 1944159345946469378}
-      delay: 0
-      duration: 0.25
-      targetColor: {r: 0.16078432, g: 0.16078432, b: 0.16078432, a: 1}
-    rectTransform: []
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 11400000, guid: a574dad914b634a40940c185d3a27b74, type: 2}
+    - {fileID: 1944159345946469378}
+    - {fileID: 11400000, guid: 86808c2c333868644983ae297866364f, type: 2}
+    - {fileID: 5790973960711600333}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: uniTweens
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[UniTween.Core.UniTweenObject, Assembly-CSharp-firstpass]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 1|UniTween.Core.UniTweenObject, Assembly-CSharp-firstpass
+    - Name: operation
+      Entry: 3
+      Data: 3
+    - Name: tweenData
+      Entry: 10
+      Data: 0
+    - Name: interval
+      Entry: 4
+      Data: 0
+    - Name: randomVariance
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: unityEvent
+      Entry: 6
+      Data: 
+    - Name: target
+      Entry: 7
+      Data: 2|UniTween.Core.UniTweenObject+UniTweenTarget`1[[UnityEngine.UI.Graphic,
+        UnityEngine.UI]], Assembly-CSharp-firstpass
+    - Name: components
+      Entry: 7
+      Data: 3|System.Collections.Generic.List`1[[UnityEngine.UI.Graphic, UnityEngine.UI]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 4|UniTween.Core.UniTweenObject, Assembly-CSharp-firstpass
+    - Name: operation
+      Entry: 3
+      Data: 0
+    - Name: tweenData
+      Entry: 10
+      Data: 2
+    - Name: interval
+      Entry: 4
+      Data: 0
+    - Name: randomVariance
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: unityEvent
+      Entry: 6
+      Data: 
+    - Name: target
+      Entry: 7
+      Data: 5|UniTween.Core.UniTweenObject+UniTweenTarget`1[[UnityEngine.UI.Graphic,
+        UnityEngine.UI]], Assembly-CSharp-firstpass
+    - Name: components
+      Entry: 7
+      Data: 6|System.Collections.Generic.List`1[[UnityEngine.UI.Graphic, UnityEngine.UI]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 10
+      Data: 3
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  id: 
+  loops: 0
+  loopType: 0
+  timeScale: 1
+  ignoreUnityTimeScale: 0
+  updateTime: 0
+  playOnStart: 0
+  playOnEnable: 0
+  playBackwardsOnStart: 0
+  playBackwardsOnEnable: 0
+  resumeOnEnable: 0
+  rewindOnDisable: 1
+  killOnDisable: 1
+--- !u!114 &3384628563516759582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762750729870045509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af278026332ad184897c8bf49f4857ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 11400000, guid: a574dad914b634a40940c185d3a27b74, type: 2}
+    - {fileID: 5790973960711600333}
+    - {fileID: 11400000, guid: 86808c2c333868644983ae297866364f, type: 2}
+    - {fileID: 1944159345946469378}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: uniTweens
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[UniTween.Core.UniTweenObject, Assembly-CSharp-firstpass]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 1|UniTween.Core.UniTweenObject, Assembly-CSharp-firstpass
+    - Name: operation
+      Entry: 3
+      Data: 3
+    - Name: tweenData
+      Entry: 10
+      Data: 0
+    - Name: interval
+      Entry: 4
+      Data: 0
+    - Name: randomVariance
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: unityEvent
+      Entry: 6
+      Data: 
+    - Name: target
+      Entry: 7
+      Data: 2|UniTween.Core.UniTweenObject+UniTweenTarget`1[[UnityEngine.UI.Graphic,
+        UnityEngine.UI]], Assembly-CSharp-firstpass
+    - Name: components
+      Entry: 7
+      Data: 3|System.Collections.Generic.List`1[[UnityEngine.UI.Graphic, UnityEngine.UI]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 10
+      Data: 1
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 4|UniTween.Core.UniTweenObject, Assembly-CSharp-firstpass
+    - Name: operation
+      Entry: 3
+      Data: 0
+    - Name: tweenData
+      Entry: 10
+      Data: 2
+    - Name: interval
+      Entry: 4
+      Data: 0
+    - Name: randomVariance
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: unityEvent
+      Entry: 6
+      Data: 
+    - Name: target
+      Entry: 7
+      Data: 5|UniTween.Core.UniTweenObject+UniTweenTarget`1[[UnityEngine.UI.Graphic,
+        UnityEngine.UI]], Assembly-CSharp-firstpass
+    - Name: components
+      Entry: 7
+      Data: 6|System.Collections.Generic.List`1[[UnityEngine.UI.Graphic, UnityEngine.UI]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 10
+      Data: 3
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  id: 
+  loops: 0
+  loopType: 0
+  timeScale: 1
+  ignoreUnityTimeScale: 0
+  updateTime: 0
+  playOnStart: 0
+  playOnEnable: 0
+  playBackwardsOnStart: 0
+  playBackwardsOnEnable: 0
+  resumeOnEnable: 0
+  rewindOnDisable: 1
+  killOnDisable: 1
 --- !u!1 &1787112057479691797
 GameObject:
   m_ObjectHideFlags: 0

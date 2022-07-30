@@ -3722,6 +3722,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 5.1499996
       objectReference: {fileID: 0}
+    - target: {fileID: 8233174286837042502, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 31
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
 --- !u!114 &1630848818 stripped
