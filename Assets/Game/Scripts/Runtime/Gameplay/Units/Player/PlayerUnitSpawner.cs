@@ -8,9 +8,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
     {
         [SerializeField] private PlayerUnit _playerUnit;
         [SerializeField] private Transform[] _spawnPoints = new Transform[0];
-
+        
         private int _nextPoint;
-
+        
         [Client]
         public override void OnStartClient()
         {
@@ -18,7 +18,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
 
             RpcSpawnPlayerUnit(LocalConnection);
         }
-
+        
         [Server]
         [ServerRpc(RequireOwnership = false)]
         private void RpcSpawnPlayerUnit(NetworkConnection connection = null)

@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Game.Scripts.Runtime.Gameplay.Environment;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
@@ -11,14 +10,12 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 {
     public sealed class DashingState : CharacterState
     {
-        private float _currentDashingTime = DefaultDashingTime;
         private Vector2 _direction;
         
         private readonly TrailCharacterModule _characterTrail;
         private readonly List<Collider2D> _deactivatedBarriers = new();
         
-        private const float DefaultDashingTime = .2f;
-        private const string BarrierLayerName = "FantomBarrier";
+        private readonly LayerMask _barrierLayer = LayerMask.GetMask("FantomBarrier");
         
         public DashingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
@@ -31,19 +28,19 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
             if (Character.IsOwner)
             {
-                CalculateDirection();
+                Enter_CalculateDirection();
             
-                RunPostProcessingEffectsIfEnabled();
-                DeactivateBarriersIfEnabled();
-                StartTrailIfEnabled();
+                Enter_RunPostProcessingEffectsIfEnabled();
+                Enter_DeactivateBarriersIfEnabled();
+                Enter_StartTrailIfEnabled();
             }
             else
             {
-                DeactivateBarriersIfEnabled();
-                StartTrailIfEnabled();
+                Enter_DeactivateBarriersIfEnabled();
+                Enter_StartTrailIfEnabled();
             }
             
-            UniTask.Void(ProcessDash);
+            ProcessDash();
         }
         
         internal override void Exit()
@@ -52,68 +49,66 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             
             if (Character.IsOwner)
             {
-                ActivateBarriersIfEnabled();
-                StopTrailIfEnabled();
+                Exit_ActivateBarriersIfEnabled();
+                Exit_StopTrailIfEnabled();
             }
             else
             {
-                ActivateBarriersIfEnabled();
-                StopTrailIfEnabled();
+                Exit_ActivateBarriersIfEnabled();
+                Exit_StopTrailIfEnabled();
             }
         }
         
-        private async UniTaskVoid ProcessDash()
+        private void ProcessDash()
         {
-            while (_currentDashingTime > 0)
-            {
-                _currentDashingTime -= Time.fixedDeltaTime;
-                
-                Character.Rigidbody.MovePosition(Character.Rigidbody.position + _direction * _currentDashingTime);
-                
-                await UniTask.Yield(PlayerLoopTiming.FixedUpdate);
-            }
+            var dashTween = DOTween
+                .To(() => Character.Rigidbody.position, v => Character.Rigidbody.MovePosition(v),
+                    Character.Rigidbody.position + _direction * Character.BaseStats.DashLength,
+                    Character.BaseStats.DashDuration)
+                .SetUpdate(UpdateType.Fixed)
+                .SetEase(Character.BaseStats.DashEase);
             
-            if (Character.IsOwner)
+            dashTween.onComplete += () => 
             {
-                _currentDashingTime = DefaultDashingTime;
-                Character.Rigidbody.velocity = Vector2.zero;
+                if (!Character.IsOwner) return;
                 
+                Character.Rigidbody.velocity = Vector2.zero;
+
                 Character.ChangeState(
                     Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0
                         ? CharacterBehaviour.State.Walking
                         : CharacterBehaviour.State.Standing);
-            }
+            };
         }
         
-        #region Enter/Exit Methods
-        
-        private void CalculateDirection()
+        private void Enter_CalculateDirection()
         {
             _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
                 ? Character.Rigidbody.velocity.normalized
                 : new Vector2((int)Character.Direction, 0);
-            _direction *= Character.BaseStats.DashLength;
         }
         
-        private void RunPostProcessingEffectsIfEnabled()
+        private void Enter_RunPostProcessingEffectsIfEnabled()
         {
             if (!Character.BaseStats.Visual.UsePostProcessingInDash) return;
             
             Character.PostProcessing.DoProcess<ChromaticAberration>(fx =>
             {
-                var tween = DOTween.To(setter => fx.intensity.value = setter,
-                        fx.intensity.value, 1f, DefaultDashingTime)
+                var tween = DOTween
+                    .To(setter => fx.intensity.value = setter,
+                        fx.intensity.value, 1f, Character.BaseStats.DashDuration)
                     .SetEase(Character.BaseStats.Visual.DashPostProcessingCurve)
                     .Play();
 
-                tween.onComplete += () => DOTween.To(
+                tween.onComplete += () => DOTween
+                    .To(
                         setter => fx.intensity.value = setter, 
                         fx.intensity.value, 0.05f, 0.1f)
                     .Play();
             });
         }
 
-        private void DeactivateBarriersIfEnabled()
+        private void Enter_DeactivateBarriersIfEnabled()
         {
             if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
             {
@@ -121,7 +116,17 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             }
         }
 
-        private void ActivateBarriersIfEnabled()
+        private void Enter_StartTrailIfEnabled()
+        {
+            if (Character.BaseStats.Visual.EmitTrailIf is 
+                CharacterBaseStats.TrailCondition.Always or
+                CharacterBaseStats.TrailCondition.OnDash)
+            {
+                _characterTrail.EnableTrail();
+            }
+        }
+
+        private void Exit_ActivateBarriersIfEnabled()
         {
             if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
             {
@@ -129,37 +134,25 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             }
         }
 
-        private void StartTrailIfEnabled()
+        private void Exit_StopTrailIfEnabled()
         {
-            if (Character.BaseStats.Visual.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
-                CharacterBaseStats.TrailCondition.OnDash)
-            {
-                _characterTrail.EnableTrail();
-            }
-        }
-
-        private void StopTrailIfEnabled()
-        {
-            if (Character.BaseStats.Visual.EmitTrailIf is CharacterBaseStats.TrailCondition.Always or
+            if (Character.BaseStats.Visual.EmitTrailIf is 
+                CharacterBaseStats.TrailCondition.Always or
                 CharacterBaseStats.TrailCondition.OnDash)
             {
                 _characterTrail.DisableTrail();
             }
         }
-        
-        #endregion
-
-        #region Other
 
         private void DeactivateBarrierColliders()
         {
-            var barrierHits = Physics2D.RaycastAll(
+            var hits = Physics2D.RaycastAll(
                 Character.Collider.transform.position, _direction.normalized,
-                Character.BaseStats.DashLength, LayerMask.GetMask(BarrierLayerName));
-
-            if (barrierHits.Length == 0) return;
-
-            foreach (var hit in barrierHits)
+                Character.BaseStats.DashLength, _barrierLayer);
+            
+            if (hits.Length == 0) return;
+            
+            foreach (var hit in hits)
             {
                 if (hit.transform.TryGetComponent<FantomBarrier>(out var barrier))
                 {
@@ -182,7 +175,5 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             
             _deactivatedBarriers.Clear();
         }
-        
-        #endregion
     }
 }

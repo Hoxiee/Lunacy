@@ -69,7 +69,13 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
             else if (InstanceFinder.NetworkManager.IsClientOnly)   _connectionProvider.StopClient();
             else if (InstanceFinder.NetworkManager.IsHost)         _connectionProvider.StopHost();
         }
-
+        
+        private void OnApplicationQuit()
+        {
+            InstanceFinder.ServerManager.OnServerConnectionState -= OnConnection;
+            InstanceFinder.ClientManager.OnClientConnectionState -= OnConnection;
+        }
+        
         private void OnConnection(ClientConnectionStateArgs state) => OnConnection(state.ConnectionState);
         private void OnConnection(ServerConnectionStateArgs state) => OnConnection(state.ConnectionState);
     

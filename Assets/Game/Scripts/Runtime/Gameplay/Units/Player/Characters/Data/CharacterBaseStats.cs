@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
 {
-    [System.Serializable]
+    [Serializable]
     public class CharacterBaseStats
     {
         #region Foldout Group -> DATA
@@ -42,15 +44,23 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
         [field: FoldoutGroup("Movement"), PropertySpace]
         [field: SerializeField]
         public DashType Dash { get; private set; }
+
+        [field: FoldoutGroup("Movement"), ShowIf("@Dash != DashType.None")]
+        [field: SerializeField, Range(0.1f, 10), LabelText("Duration")]
+        public float DashDuration { get; private set; } = 0.2f;
         
         [field: FoldoutGroup("Movement"), ShowIf("@Dash != DashType.None")]
         [field: SerializeField, Range(1, 30), LabelText("Length")]
         public float DashLength { get; private set; }
-
+        
+        [field: FoldoutGroup("Movement"), ShowIf("@Dash != DashType.None")]
+        [field: SerializeField, LabelText("Ease")]
+        public Ease DashEase { get; private set; }
+        
         [field: FoldoutGroup("Movement"), ShowIf("@Dash != DashType.None")]
         [field: SerializeField, Range(0.1f, 100), LabelText("Cooldown")]
         public float DashCooldown { get; private set; }
-
+        
         #endregion
 
         #region Foldout Group -> OBTAINING
@@ -83,14 +93,14 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
         
         #endregion
 
-        [System.Serializable]
+        [Serializable]
         public struct ObtainingMaterial
         {
             [field: SerializeField] public string Id { get; private set; }
             [field: SerializeField, Range(1, 100)] public int Count { get; private set; }
         }
         
-        [System.Serializable]
+        [Serializable]
         public struct CharacterVisual
         {
             [field: SerializeField]

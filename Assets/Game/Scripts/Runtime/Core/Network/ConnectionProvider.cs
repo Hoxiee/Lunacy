@@ -31,8 +31,6 @@ namespace Game.Scripts.Runtime.Core.Network
             
             if (multipass == null) return false;
             
-            // multipass.StartConnection(true, multipass.GetTransport<T>().Index);
-            
             if (!StartServer()) return false;
             if (!StartClient<T>()) return false;
             
@@ -119,8 +117,8 @@ namespace Game.Scripts.Runtime.Core.Network
                 case LocalConnectionState.Started:
                     break;
                 case LocalConnectionState.Stopped:
-                    SceneManager.LoadScene(OfflineSceneName);
                     _networkManager.ClientManager.OnClientConnectionState -= ClientCallback;
+                    SceneManager.LoadScene(OfflineSceneName);
                     break;
             }
         }

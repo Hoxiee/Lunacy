@@ -286,7 +286,9 @@ MonoBehaviour:
     <StaminaRegen>k__BackingField: 5
     <Speed>k__BackingField: 0.8
     <Dash>k__BackingField: 2
+    <DashDuration>k__BackingField: 0.2
     <DashLength>k__BackingField: 4
+    <DashEase>k__BackingField: 0
     <DashCooldown>k__BackingField: 0.5
     <Obtaining>k__BackingField: 1
     <Cost>k__BackingField: 10
@@ -308,8 +310,8 @@ MonoBehaviour:
           inWeight: 0
           outWeight: 0
         - serializedVersion: 3
-          time: 0.18696314
-          value: 0.2128084
+          time: 0.21424586
+          value: 0.17595842
           inSlope: 0.38521835
           outSlope: 0.38521835
           tangentMode: 0
@@ -317,8 +319,8 @@ MonoBehaviour:
           inWeight: 0.33333334
           outWeight: 0.08500269
         - serializedVersion: 3
-          time: 0.6671077
-          value: 0.294856
+          time: 0.69915116
+          value: 0.22914404
           inSlope: 0.830383
           outSlope: 0.830383
           tangentMode: 0
@@ -361,6 +363,7 @@ MonoBehaviour:
     Rotation: {x: 0, y: 0, z: 0, w: 1}
     LocalScale: {x: 1, y: 1, z: 1}
   _isNetworked: 1
+  _isGlobal: 0
   _hasParentNetworkObjectAtEdit: 0
   NetworkObserver: {fileID: 0}
   _prefabId: -1
