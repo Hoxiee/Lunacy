@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Kato.AdvancedProceduralUI.Editor
 {
-    public sealed class APUiEditorUtils : UnityEditor.Editor
+    public sealed class APEditorUtils : UnityEditor.Editor
     {
         [MenuItem("GameObject/UI/APImage")]
         public static void AddProceduralImage()
