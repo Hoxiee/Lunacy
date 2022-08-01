@@ -5,7 +5,7 @@ namespace Kato.AdvancedProceduralUI
 {
     [ExecuteInEditMode]
     [DisallowMultipleComponent]
-    [AddComponentMenu("UI/Advanced Procedural Image")]
+    [AddComponentMenu("UI/APImage")]
     public sealed partial class APImage : Image
     {
         [SerializeField]
@@ -60,12 +60,12 @@ namespace Kato.AdvancedProceduralUI
         
         private APImageModifier _modifier;
         private static Material _materialInstance;
-        
+
         protected override void OnEnable()
         {
             base.OnEnable();
             
-            this.ResetTexCoords();
+            this.SetNecessaryTexCoords();
             
             preserveAspect = false;
             material = null;
@@ -82,7 +82,7 @@ namespace Kato.AdvancedProceduralUI
         {
             base.OnTransformParentChanged();
             
-            this.ResetTexCoords();
+            this.SetNecessaryTexCoords();
         }
         
         public void SelectModifier<TModifier>() where TModifier : APImageModifier
@@ -127,7 +127,9 @@ namespace Kato.AdvancedProceduralUI
             var vertex = new UIVertex();
 
             var uv1 = new Vector2(data.Width, data.Height);
-            var uv2 = new Vector2(this.EncodeFloat(data.Radius.x, data.Radius.y), this.EncodeFloat(data.Radius.z, data.Radius.w));
+            var uv2 = new Vector2(
+                APImageUtility.EncodeFloat(data.Radius.x, data.Radius.y), 
+                APImageUtility.EncodeFloat(data.Radius.z, data.Radius.w));
             var uv3 = new Vector2(data.BorderWidth == 0 ? 1 : Mathf.Clamp01(data.BorderWidth), data.PixelSize);
             
             for (var i = 0; i < vertexHelper.currentVertCount; i++)

@@ -2,12 +2,12 @@
 
 namespace Kato.AdvancedProceduralUI
 {
-    public sealed partial class APImage
+    public static class APImageExtensions
     {
-        private Vector4 CorrectRadius(Vector4 vector)
+        public static Vector4 CorrectRadius(this APImage apImage, Vector4 vector)
         {
-            var rect = this.rectTransform.rect;
-
+            var rect = apImage.rectTransform.rect;
+            
             vector = new Vector4(
                 Mathf.Max(vector.x, 0f),
                 Mathf.Max(vector.y, 0f),
@@ -28,10 +28,10 @@ namespace Kato.AdvancedProceduralUI
             return vector * scaleFactor;
         }
         
-        private void ResetTexCoords()
+        public static void SetNecessaryTexCoords(this APImage apImage)
         {
-            var cv = GetComponentInParent<Canvas>();
-
+            var cv = apImage.GetComponentInParent<Canvas>();
+            
             if (cv != null)
             {
                 cv.additionalShaderChannels |=
@@ -39,15 +39,6 @@ namespace Kato.AdvancedProceduralUI
                     AdditionalCanvasShaderChannels.TexCoord2 |
                     AdditionalCanvasShaderChannels.TexCoord3;
             }
-        }
-        
-        private float EncodeFloat(float a, float b)
-        {
-            const float max = ushort.MaxValue;
-            
-            return Vector2.Dot(
-                new Vector2(Mathf.Floor(a * (max - 1)) / max, Mathf.Floor(b * (max - 1)) / max),
-                new Vector2(1f, 1f / max));
         }
     }
 }

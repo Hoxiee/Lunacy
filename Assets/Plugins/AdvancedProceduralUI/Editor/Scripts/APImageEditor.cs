@@ -145,10 +145,11 @@ namespace Kato.AdvancedProceduralUI.Editor
             {
                 EditorGUI.indentLevel++;
                 {
-                    EditorGUILayout.PropertyField(_sprite, new GUIContent("Sprite"));
-                    EditorGUILayout.PropertyField(m_Color);
+                    // EditorGUILayout.PropertyField(_sprite, new GUIContent("Sprite"));
+                    // EditorGUILayout.PropertyField(m_Color);
+                    APSpriteGUI();
                     EditorGUILayout.Space();
-                    ImageTypeGUI();
+                    APImageTypeGUI();
                 }
                 EditorGUI.indentLevel--;
             }
@@ -225,8 +226,27 @@ namespace Kato.AdvancedProceduralUI.Editor
                 EditorGUI.indentLevel--;
             }
         }
-
-        private void ImageTypeGUI()
+        
+        private void APSpriteGUI()
+        {
+            if (_sprite.hasMultipleDifferentValues)
+            {
+                EditorGUILayout.PropertyField(_sprite);
+            }
+            else
+            {
+                var sprite = (Sprite) EditorGUILayout.ObjectField(
+                    "Sprite",
+                    APImageUtility.IsEmptySprite((Sprite) _sprite.objectReferenceValue) ? null : _sprite.objectReferenceValue, 
+                    typeof(Sprite), false, GUILayout.Height(18));
+                
+                _sprite.objectReferenceValue = sprite ? sprite : APImageUtility.EmptySprite;
+            }
+        
+            EditorGUILayout.PropertyField(m_Color);
+        }
+        
+        private void APImageTypeGUI()
         {
             RenderImageType();
 
