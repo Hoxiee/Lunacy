@@ -145,8 +145,6 @@ namespace Kato.AdvancedProceduralUI.Editor
             {
                 EditorGUI.indentLevel++;
                 {
-                    // EditorGUILayout.PropertyField(_sprite, new GUIContent("Sprite"));
-                    // EditorGUILayout.PropertyField(m_Color);
                     APSpriteGUI();
                     EditorGUILayout.Space();
                     APImageTypeGUI();
