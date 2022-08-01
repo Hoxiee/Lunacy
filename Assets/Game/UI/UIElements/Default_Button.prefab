@@ -79,7 +79,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 4338555193748776757}
+  m_TargetGraphic: {fileID: 7469382420638999650}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
@@ -228,7 +228,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4338555193748776756}
   - component: {fileID: 4338555193748776746}
-  - component: {fileID: 4338555193748776757}
+  - component: {fileID: 7469382420638999650}
+  - component: {fileID: 7268767129626499765}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -264,7 +265,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4338555193748776759}
   m_CullTransparentMesh: 1
---- !u!114 &4338555193748776757
+--- !u!114 &7469382420638999650
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -273,19 +274,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 4338555193748776759}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 293c84aab0cd4910a6196066b92cee7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.8784314}
+  m_Color: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ad5bcc5bfa10a61449899d0a97e6a103, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 0bf4f1f6b3d6e5748a2f2ced4c176b90, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -294,3 +295,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  _falloffDistance: 1
+  _borderWidth: 0
+--- !u!114 &7268767129626499765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4338555193748776759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74ffe48145044b98552bf6cbe22ff08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _radius: 8
