@@ -76,8 +76,8 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
                 Character.ChangeState(
                     Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0
-                        ? CharacterBehaviour.State.Walking
-                        : CharacterBehaviour.State.Standing);
+                        ? State.Walking
+                        : State.Standing);
             };
         }
         
@@ -110,7 +110,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
         private void Enter_DeactivateBarriersIfEnabled()
         {
-            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
+            if (Character.BaseStats.Dash == DashType.Fantom)
             {
                 DeactivateBarrierColliders();
             }
@@ -118,9 +118,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
         private void Enter_StartTrailIfEnabled()
         {
-            if (Character.BaseStats.Visual.EmitTrailIf is 
-                CharacterBaseStats.TrailCondition.Always or
-                CharacterBaseStats.TrailCondition.OnDash)
+            if (Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Dashing))
             {
                 _characterTrail.EnableTrail();
             }
@@ -128,7 +126,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
         private void Exit_ActivateBarriersIfEnabled()
         {
-            if (Character.BaseStats.Dash == CharacterBaseStats.DashType.FantomDash)
+            if (Character.BaseStats.Dash == DashType.Fantom)
             {
                 ActivateBarrierColliders();
             }
@@ -136,9 +134,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
         private void Exit_StopTrailIfEnabled()
         {
-            if (Character.BaseStats.Visual.EmitTrailIf is 
-                CharacterBaseStats.TrailCondition.Always or
-                CharacterBaseStats.TrailCondition.OnDash)
+            if (Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Dashing))
             {
                 _characterTrail.DisableTrail();
             }

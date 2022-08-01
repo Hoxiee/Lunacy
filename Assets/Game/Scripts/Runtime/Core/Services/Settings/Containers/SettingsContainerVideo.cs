@@ -1,5 +1,5 @@
 ﻿using System;
-using Game.Scripts.Runtime.Core.Extensions;
+using Game.Scripts.Runtime.Core.Utility;
 using UnityEngine;
 
 namespace Game.Scripts.Runtime.Core.Services.Settings.Containers

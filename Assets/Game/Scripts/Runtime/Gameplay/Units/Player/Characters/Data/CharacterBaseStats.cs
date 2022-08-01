@@ -11,7 +11,10 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
     {
         #region Foldout Group -> DATA
 
-        [field: Title("General")]
+        [field: FoldoutGroup("Data"), PropertySpace(SpaceBefore = 0, SpaceAfter = 16)]
+        [field: SerializeField]
+        public State AvailableStates { get; private set; }
+        
         [field: FoldoutGroup("Data")]
         [field: SerializeField, Range(1, 100)]
         public int Hp { get; private set; }
@@ -21,10 +24,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
         public int Def { get; private set; }
 
         [field: FoldoutGroup("Data")]
-        [field: SerializeField, Range(0, 100)]
+        [field: SerializeField, Range(0, 100), PropertySpace(SpaceBefore = 0, SpaceAfter = 16)]
         public int Stamina { get; private set; }
-
-        [field: Title("Timers")]
+        
         [field: FoldoutGroup("Data"), ShowIf("@Def > 0")]
         [field: SerializeField, Range(0, 100)]
         public float DefRegen { get; private set; }
@@ -111,30 +113,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
 
             [field: SerializeField, ShowIf("UsePostProcessingInDash")]
             public AnimationCurve DashPostProcessingCurve { get; private set; }
-        }
-
-        public enum DashType
-        {
-            None,
-            Dash,
-            FantomDash
-        }
-
-        public enum ObtainingType
-        {
-            None,
-            FreeForStart,
-            Recruitment,
-            Salvation,
-            Summon
-        }
-
-        public enum TrailCondition
-        {
-            None,
-            Always,
-            OnWalk,
-            OnDash
         }
     }
 }

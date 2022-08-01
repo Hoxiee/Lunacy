@@ -26,8 +26,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
             if (Character.IsClient)
             {
-                if (Character.BaseStats.Visual.EmitTrailIf is 
-                    CharacterBaseStats.TrailCondition.Always or CharacterBaseStats.TrailCondition.OnWalk)
+                if (Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Walking))
                 {
                     _characterTrail.DisableTrail();
                 }
@@ -48,8 +47,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
             if (Character.IsClient)
             {
-                if (Character.BaseStats.Visual.EmitTrailIf is 
-                    CharacterBaseStats.TrailCondition.Always or CharacterBaseStats.TrailCondition.OnWalk)
+                if (Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Walking))
                 {
                     _characterTrail.DisableTrail();
                 }
@@ -80,7 +78,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             
             if (VelocityInput.magnitude > 0 && Character.Rigidbody.velocity.magnitude > 0)
             {
-                Character.ChangeState(CharacterBehaviour.State.Dashing);
+                Character.ChangeState(State.Dashing);
             }
         }
 
@@ -121,7 +119,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
             if (_waitInputCounter >= 5)
             {
-                Character.ChangeState(CharacterBehaviour.State.Standing);
+                Character.ChangeState(State.Standing);
             }
         }
 

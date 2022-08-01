@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Game.Scripts.Runtime.Core.Extensions
+namespace Game.Scripts.Runtime.Core.Utility
 {
     public struct Observed<T>
     {

@@ -1,7 +1,6 @@
-﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 
-namespace Lunacy.Gameplay.Units.Player.Characters
+namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
 {
     [System.Serializable]
     public class CharacterStats

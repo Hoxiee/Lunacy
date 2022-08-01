@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
@@ -10,7 +12,6 @@ using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States;
 using Kato.PxAnimator;
-using Lunacy.Gameplay.Units.Player.Characters;
 using Redcode.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -67,7 +68,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         internal Dictionary<State, CharacterState> States { get; private set; }
         
         internal bool HasDef => BaseStats.Def > 0;
-        internal bool HasDash => BaseStats.Dash != CharacterBaseStats.DashType.None;
+        internal bool HasDash => BaseStats.Dash != DashType.None;
         internal bool IsAlive => Stats.Hp > 0;
         internal bool IsDead => Stats.Hp <= 0;
         internal bool CanDash => HasDash && Stats.Stamina > 0 && _cooldownBetweenDash <= 0;
@@ -185,8 +186,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         public void ChangeState(State state)
         {
+            if (!States.ContainsKey(state)) return;
             if (_currentState == state) return;
-
+            
             _currentState = state;
             
             ChangeState();
@@ -275,33 +277,55 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         [Client]
         private void SetupStateMachine()
         {
+            // States = new Dictionary<State, CharacterState>
+            // {
+            //     [State.Standing]    = new StandingState(this, _stateMachine),
+            //     [State.Walking]     = new WalkingState(this, _stateMachine),
+            //     [State.Dashing]     = new DashingState(this, _stateMachine),
+            //     [State.Death]       = new DeathState(this, _stateMachine),
+            //     [State.Interaction] = new InteractionState(this, _stateMachine),
+            // };
+
             States = new Dictionary<State, CharacterState>
             {
-                [State.Standing]    = new StandingState(this, _stateMachine),
-                [State.Walking]     = new WalkingState(this, _stateMachine),
-                [State.Dashing]     = new DashingState(this, _stateMachine),
-                [State.Death]       = new DeathState(this, _stateMachine),
-                [State.Interaction] = new InteractionState(this, _stateMachine),
+                [State.Standing] = new StandingState(this, _stateMachine)
             };
             
+            if (BaseStats.AvailableStates.HasFlag(State.Walking)) 
+                States.Add(State.Walking, new WalkingState(this, _stateMachine));
+            
+            if (BaseStats.AvailableStates.HasFlag(State.Dashing)) 
+                States.Add(State.Dashing, new DashingState(this, _stateMachine));
+            
+            if (BaseStats.AvailableStates.HasFlag(State.Death)) 
+                States.Add(State.Death, new DeathState(this, _stateMachine));
+            
+            if (BaseStats.AvailableStates.HasFlag(State.Interaction)) 
+                States.Add(State.Interaction, new DashingState(this, _stateMachine));
+            
+            // var currentState = typeof(StandingState);
+            //
+            // var states = Assembly
+            //     .GetAssembly(typeof(CharacterBehaviour))
+            //     .GetTypes()
+            //     .Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(CharacterState)))
+            //     .ToArray();
+            //
+            // var statesAll = states
+            //     .Where(state => currentState == state)
+            //     .ToDictionary(
+            //         state => currentState, 
+            //         state => (CharacterState) Activator.CreateInstance(state, this, _stateMachine));
+
             _stateMachine.Init(States[State.Standing]);
         }
         
         #endregion
         
-        public enum CharacterDirection
+        public enum CharacterDirection : sbyte
         {
             Left = -1,
             Right = 1,
-        }
-        
-        public enum State : byte
-        {
-            Standing,
-            Walking,
-            Dashing,
-            Death,
-            Interaction,
         }
     }
 }
