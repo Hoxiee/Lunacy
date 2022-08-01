@@ -10,7 +10,7 @@ using UnityEngine.UI;
 
 namespace Kato.AdvancedProceduralUI.Editor
 {
-    // [CanEditMultipleObjects]
+    [CanEditMultipleObjects]
     [CustomEditor(typeof(APImage), true)]
     public class APImageEditor : ImageEditor
     {
@@ -58,11 +58,11 @@ namespace Kato.AdvancedProceduralUI.Editor
             _fillClockwise = serializedObject.FindProperty("m_FillClockwise");
             _fillAmount = serializedObject.FindProperty("m_FillAmount");
             _sprite = serializedObject.FindProperty("m_Sprite");
-
+            
             _showFilled = new AnimBool((Image.Type) _imageType.enumValueIndex == Image.Type.Filled, Repaint);
             _showImage = new AnimBool(EditorPrefs.GetBool(EditorPrefsShowImage, true), Repaint);
             _showConfiguration = new AnimBool(EditorPrefs.GetBool(EditorPrefsShowConfiguration, true), Repaint);
-            _showRaycastAndMask = new AnimBool(EditorPrefs.GetBool(EditorPrefsShowRaycastAndMask, true), Repaint);
+            _showRaycastAndMask = new AnimBool(EditorPrefs.GetBool(EditorPrefsShowRaycastAndMask, false), Repaint);
 
             _modifierTypes = Assembly
                 .GetAssembly(typeof(APImageModifier))
@@ -91,35 +91,20 @@ namespace Kato.AdvancedProceduralUI.Editor
             InitializeGUIStyles();
 
             serializedObject.Update();
-
+            
             TitleGUI();
-            ImageGUI();
-            ConfigurationGUI();
-            RaycastAndMaskGUI();
-
+            ImageGroupGUI();
+            ConfigurationGroupGUI();
+            RaycastAndMaskGroupGUI();
+            
             serializedObject.ApplyModifiedProperties();
         }
         
         #endregion
         
-        #region GUIs
+        #region Foldout Groups
         
-        private void TitleGUI()
-        {
-            EditorGUILayout.BeginVertical(_boxGUIStyle);
-            {
-                EditorGUILayout.LabelField("Advanced Procedural Image", new GUIStyle
-                {
-                    normal = { textColor = new Color32(220, 220, 220, 255) },
-                    alignment = TextAnchor.MiddleCenter,
-                    fontStyle = FontStyle.Bold,
-                    fontSize = 18
-                });
-            }
-            EditorGUILayout.EndVertical();
-        }
-        
-        private void ImageGUI()
+        private void ImageGroupGUI()
         {
             EditorGUILayout.BeginVertical(_boxGUIStyle);
             {
@@ -135,13 +120,13 @@ namespace Kato.AdvancedProceduralUI.Editor
                 
                 if (EditorGUILayout.BeginFadeGroup(_showImage.faded))
                 {
-                    RenderFaded();
+                    RenderCollapsingContent();
                 }
                 EditorGUILayout.EndFadeGroup();
             }
             EditorGUILayout.EndVertical();
             
-            void RenderFaded()
+            void RenderCollapsingContent()
             {
                 EditorGUI.indentLevel++;
                 {
@@ -153,7 +138,7 @@ namespace Kato.AdvancedProceduralUI.Editor
             }
         }
 
-        private void ConfigurationGUI()
+        private void ConfigurationGroupGUI()
         {
             EditorGUILayout.BeginVertical(_boxGUIStyle);
             {
@@ -169,13 +154,13 @@ namespace Kato.AdvancedProceduralUI.Editor
                 
                 if (EditorGUILayout.BeginFadeGroup(_showConfiguration.faded))
                 {
-                    RenderFaded();
+                    RenderCollapsingContent();
                 }
                 EditorGUILayout.EndFadeGroup();
             }
             EditorGUILayout.EndVertical();
 
-            void RenderFaded()
+            void RenderCollapsingContent()
             {
                 EditorGUI.indentLevel++;
                 {
@@ -190,7 +175,7 @@ namespace Kato.AdvancedProceduralUI.Editor
             }
         }
 
-        private void RaycastAndMaskGUI()
+        private void RaycastAndMaskGroupGUI()
         {
             EditorGUILayout.BeginVertical(_boxGUIStyle);
             {
@@ -206,13 +191,13 @@ namespace Kato.AdvancedProceduralUI.Editor
                 
                 if (EditorGUILayout.BeginFadeGroup(_showRaycastAndMask.faded))
                 {
-                    RenderFaded();
+                    RenderCollapsingContent();
                 }
                 EditorGUILayout.EndFadeGroup();
             }
             EditorGUILayout.EndVertical();
             
-            void RenderFaded()
+            void RenderCollapsingContent()
             {
                 EditorGUI.indentLevel++;
                 {
@@ -223,6 +208,25 @@ namespace Kato.AdvancedProceduralUI.Editor
                 }
                 EditorGUI.indentLevel--;
             }
+        }
+        
+        #endregion
+        
+        #region GUI
+        
+        private void TitleGUI()
+        {
+            EditorGUILayout.BeginVertical(_boxGUIStyle);
+            {
+                EditorGUILayout.LabelField("Advanced Procedural Image", new GUIStyle
+                {
+                    normal = { textColor = new Color32(220, 220, 220, 255) },
+                    alignment = TextAnchor.MiddleCenter,
+                    fontStyle = FontStyle.Bold,
+                    fontSize = 18
+                });
+            }
+            EditorGUILayout.EndVertical();
         }
         
         private void APSpriteGUI()
@@ -246,7 +250,7 @@ namespace Kato.AdvancedProceduralUI.Editor
         
         private void APImageTypeGUI()
         {
-            RenderImageType();
+            RenderImageTypeSelection();
 
             var typeEnum = (Image.Type) _imageType.enumValueIndex;
             
@@ -254,30 +258,26 @@ namespace Kato.AdvancedProceduralUI.Editor
             
             if (EditorGUILayout.BeginFadeGroup(_showFilled.faded))
             {
-                RenderFaded();
+                RenderCollapsingContent();
             }
             EditorGUILayout.EndFadeGroup();
-
-            void RenderImageType()
+            
+            void RenderImageTypeSelection()
             {
                 if (_imageType.hasMultipleDifferentValues)
                 {
-                    var idx = Convert.ToInt32(
-                        EditorGUILayout.EnumPopup(_spriteTypeContent, (ImageType) (-1)));
+                    var idx = Convert.ToInt32(EditorGUILayout.EnumPopup(_spriteTypeContent, (ImageType) (-1)));
 
-                    if (idx != -1)
-                    {
-                        _imageType.enumValueIndex = idx;
-                    }
+                    if (idx != -1) _imageType.enumValueIndex = idx;
                 }
                 else
                 {
-                    _imageType.enumValueIndex = Convert.ToInt32(
-                        EditorGUILayout.EnumPopup(_spriteTypeContent, (ImageType) _imageType.enumValueIndex));
+                    _imageType.enumValueIndex = 
+                        Convert.ToInt32(EditorGUILayout.EnumPopup(_spriteTypeContent, (ImageType) _imageType.enumValueIndex));
                 }
             }
 
-            void RenderFaded()
+            void RenderCollapsingContent()
             {
                 EditorGUI.indentLevel++;
                 {
@@ -326,19 +326,18 @@ namespace Kato.AdvancedProceduralUI.Editor
 
             var index = EditorGUILayout.Popup(new GUIContent("Modifier"), _selectedModifierId, contents);
 
-            if (_selectedModifierId != index)
+            if (_selectedModifierId == index) return;
+
+            _selectedModifierId = (byte) index;
+
+            foreach (var item in targets)
             {
-                _selectedModifierId = (byte) index;
-
-                foreach (var item in targets)
-                {
-                    ((APImage) item).SelectModifier(_modifierTypes[_selectedModifierId]);
-                }
-
-                GUIUtility.ExitGUI();
+                ((APImage) item).SelectModifier(_modifierTypes[_selectedModifierId]);
             }
+
+            GUIUtility.ExitGUI();
         }
-        
+
         #endregion
         
         private void InitializeGUIStyles()
@@ -365,7 +364,7 @@ namespace Kato.AdvancedProceduralUI.Editor
                 EditorApplication.update -= UpdateImage;
             }
         }
-
+        
         private enum ImageType
         {
             Simple = 0,

@@ -1,9 +1,10 @@
 ﻿using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Kato.AdvancedProceduralUI.Editor
 {
-    public sealed class APEditorUtils : UnityEditor.Editor
+    public sealed class APEditorUtility : UnityEditor.Editor
     {
         [MenuItem("GameObject/UI/APImage")]
         public static void AddProceduralImage()
@@ -37,6 +38,16 @@ namespace Kato.AdvancedProceduralUI.Editor
 
                 Selection.activeGameObject = gameObject;
             }
+        }
+
+        [MenuItem("CONTEXT/Image/Replace with APImage")]
+        public static void ReplaceImage(MenuCommand command)
+        {
+            var image = (Image) command.context;
+            var gameObject = image.gameObject;
+            
+            DestroyImmediate(image);
+            gameObject.AddComponent<APImage>();
         }
     }
 }
