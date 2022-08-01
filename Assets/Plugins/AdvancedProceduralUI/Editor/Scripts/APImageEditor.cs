@@ -344,7 +344,7 @@ namespace Kato.AdvancedProceduralUI.Editor
         {
             _boxGUIStyle = new GUIStyle(GUI.skin.box)
             {
-                padding = {left = 5}
+                padding = { left = 5 }
             };
             
             _foldoutGUIStyle = new GUIStyle(EditorStyles.boldLabel)
