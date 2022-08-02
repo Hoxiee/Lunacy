@@ -49,14 +49,6 @@ namespace Game.Scripts.Runtime.Installers
             
         }
 
-        private void BindServerService()
-        {
-            Container
-                .Bind<ConnectionProvider>()
-                .AsSingle()
-                .WithArguments(InstanceFinder.NetworkManager);
-        }
-
         private void BindMonoServices()
         {
             if (_serviceContainer == true) return;
@@ -75,6 +67,14 @@ namespace Game.Scripts.Runtime.Installers
                     .AsSingle()
                     .NonLazy();
             }
+        }
+
+        private void BindServerService()
+        {
+            Container
+                .Bind<ConnectionProvider>()
+                .AsSingle()
+                .WithArguments(InstanceFinder.NetworkManager);
         }
 
         private void SpawnGameObjectServices()

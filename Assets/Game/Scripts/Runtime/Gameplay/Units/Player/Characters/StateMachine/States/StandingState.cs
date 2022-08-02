@@ -39,7 +39,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             {
                 if (Character.Input.actions[CharacterConst.InputActions.Walk].IsPressed())
                 {
-                    Character.ChangeState(State.Walking);
+                    Character.ChangeState<WalkingState>();
                 }
             }
         }
@@ -58,7 +58,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         {
             if (!Character.CanDash) return;
             
-            Character.ChangeState(State.Dashing);
+            Character.ChangeState<DashingState>();
         }
     }
 }

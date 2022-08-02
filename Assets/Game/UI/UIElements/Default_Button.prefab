@@ -79,7 +79,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 7469382420638999650}
+  m_TargetGraphic: {fileID: 1648646311947638155}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
@@ -228,8 +228,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4338555193748776756}
   - component: {fileID: 4338555193748776746}
-  - component: {fileID: 7469382420638999650}
-  - component: {fileID: 7268767129626499765}
+  - component: {fileID: 1648646311947638155}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -265,7 +264,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4338555193748776759}
   m_CullTransparentMesh: 1
---- !u!114 &7469382420638999650
+--- !u!114 &1648646311947638155
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -274,7 +273,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4338555193748776759}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 293c84aab0cd4910a6196066b92cee7c, type: 3}
+  m_Script: {fileID: 11500000, guid: fceb93b9d8bf04943b1dd4939eaf6284, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -285,7 +284,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 0bf4f1f6b3d6e5748a2f2ced4c176b90, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6b96d6950a9c30743a2e826ee8684ac4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -295,18 +294,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
-  _falloffDistance: 1
-  _borderWidth: 0
---- !u!114 &7268767129626499765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4338555193748776759}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e74ffe48145044b98552bf6cbe22ff08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _radius: 8
+  m_DrawShape: 3
+  m_ImageType: 0
+  m_StrokeWidth: 0
+  m_FalloffDistance: 0.5
+  m_OutlineWidth: 0
+  m_OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+  m_ShapeRotation: 0
+  m_ConstrainRotation: 1
+  m_FlipHorizontal: 0
+  m_FlipVertical: 0
+  m_CornerStyle: 0
+  m_RectangleCornerRadius: {x: 8, y: 8, z: 8, w: 8}
+  m_TriangleCornerRadius: {x: 0, y: 0, z: 0}
+  m_TriangleUniformCornerRadius: 1
+  m_RectangleUniformCornerRadius: 1
+  m_CircleRadius: 0
+  m_CircleFitToRect: 1
+  m_NStarPolygonSideCount: 3
+  m_NStarPolygonInset: 2
+  m_NStarPolygonCornerRadius: 0

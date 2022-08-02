@@ -17,7 +17,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
         Salvation,
         Summon,
     }
-
+    
     [Flags]
     public enum TrailCondition : uint
     {
@@ -28,7 +28,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
     }
     
     [Flags]
-    public enum State : uint
+    public enum StateMask : uint
     {
         StandingOnly = 0,
         Standing = 1,

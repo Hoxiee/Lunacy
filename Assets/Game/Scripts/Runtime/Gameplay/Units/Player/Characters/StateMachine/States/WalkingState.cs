@@ -78,7 +78,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             
             if (VelocityInput.magnitude > 0 && Character.Rigidbody.velocity.magnitude > 0)
             {
-                Character.ChangeState(State.Dashing);
+                Character.ChangeState<DashingState>();
             }
         }
 
@@ -119,7 +119,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
             if (_waitInputCounter >= 5)
             {
-                Character.ChangeState(State.Standing);
+                Character.ChangeState<StandingState>();
             }
         }
 

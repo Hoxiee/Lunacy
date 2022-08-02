@@ -74,10 +74,14 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
                 
                 Character.Rigidbody.velocity = Vector2.zero;
 
-                Character.ChangeState(
-                    Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0
-                        ? State.Walking
-                        : State.Standing);
+                if (Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0)
+                {
+                    Character.ChangeState<WalkingState>();
+                }
+                else
+                {
+                    Character.ChangeState<StandingState>();
+                }
             };
         }
         

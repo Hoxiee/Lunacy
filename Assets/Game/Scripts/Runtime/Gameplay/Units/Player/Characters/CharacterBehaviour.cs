@@ -65,7 +65,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         internal PostProcessingWorker PostProcessing { get; private set; }
         internal PlayerInput Input { get; private set; }
         
-        internal Dictionary<State, CharacterState> States { get; private set; }
+        internal Dictionary<Type, CharacterState> States { get; private set; }
         
         internal bool HasDef => BaseStats.Def > 0;
         internal bool HasDash => BaseStats.Dash != DashType.None;
@@ -77,7 +77,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         private float _cooldownBetweenDash;
         
         [SyncVar(Channel = Channel.Reliable, OnChange = nameof(OnStateChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
-        private State _currentState = State.Standing;
+        private Type _currentState = typeof(StandingState);
         
         #endregion
         
@@ -182,41 +182,49 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         #endregion
         
-        #region Shared
+        #region Public API
         
-        public void ChangeState(State state)
+        public void ChangeState<TState>() where TState : CharacterState
+        {
+            ChangeState(typeof(TState));
+        }
+
+        public void Flip(CharacterDirection direction)
+        {
+            if (Direction == direction) return;
+
+            Direction = direction;
+
+            ApplyFlip();
+            Server_ChangeDirection(Direction);
+        }
+
+        #endregion
+        
+        #region Private API
+
+        private void ChangeState(Type state)
         {
             if (!States.ContainsKey(state)) return;
             if (_currentState == state) return;
             
             _currentState = state;
             
-            ChangeState();
+            ApplyState();
             
-            ServerRpcChangeState(_currentState);
+            Server_ChangeState(_currentState);
         }
-        
-        public void Flip(CharacterDirection direction)
-        {
-            if (Direction == direction) return;
-            
-            Direction = direction;
-            
-            Flip();
-            
-            ServerRpcChangeDirection(Direction);
-        }
-        
-        private void ChangeState()
-        {
-            _stateMachine.ChangeState(States[_currentState]);
-        }
-        
-        private void Flip()
+
+        private void ApplyFlip()
         {
             Container.SetLocalScaleX(Mathf.Abs(transform.localScale.x) * (float)Direction);
         }
         
+        private void ApplyState()
+        {
+            _stateMachine.ChangeState(States[_currentState]);
+        }
+
         #endregion
         
         #region SyncVar OnChange
@@ -226,15 +234,17 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             if (asServer) return;
             if (prev == next) return;
             
-            Flip();
+            ApplyFlip();
         }
         
-        private void OnStateChanged(State prev, State next, bool asServer)
+        private void OnStateChanged(Type prev, Type next, bool asServer)
         {
             if (asServer) return;
             if (prev == next) return;
+
+            Debug.LogWarning($"prev: {prev}, next: {next}");
             
-            ChangeState();
+            ApplyState();
         }
         
         #endregion
@@ -243,15 +253,18 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         [Server]
         [ServerRpc]
-        private void ServerRpcChangeDirection(CharacterDirection direction)
+        private void Server_ChangeDirection(CharacterDirection direction)
         {
             Direction = direction;
         }
         
         [Server]
         [ServerRpc]
-        private void ServerRpcChangeState(State state)
+        private void Server_ChangeState(Type state)
         {
+            Debug.Log(state);
+            if (state?.BaseType != typeof(CharacterState)) return;
+            
             _currentState = state;
         }
         
@@ -277,47 +290,31 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         [Client]
         private void SetupStateMachine()
         {
-            // States = new Dictionary<State, CharacterState>
-            // {
-            //     [State.Standing]    = new StandingState(this, _stateMachine),
-            //     [State.Walking]     = new WalkingState(this, _stateMachine),
-            //     [State.Dashing]     = new DashingState(this, _stateMachine),
-            //     [State.Death]       = new DeathState(this, _stateMachine),
-            //     [State.Interaction] = new InteractionState(this, _stateMachine),
-            // };
-
-            States = new Dictionary<State, CharacterState>
+            var states = Assembly
+                .GetExecutingAssembly()
+                .GetTypes()
+                .Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(CharacterState)))
+                .ToArray();
+            
+            States = new Dictionary<Type, CharacterState>
             {
-                [State.Standing] = new StandingState(this, _stateMachine)
+                [typeof(StandingState)] = new StandingState(this, _stateMachine)
             };
             
-            if (BaseStats.AvailableStates.HasFlag(State.Walking)) 
-                States.Add(State.Walking, new WalkingState(this, _stateMachine));
+            if (BaseStats.AvailableStates != StateMask.StandingOnly)
+            {
+                foreach (var state in states)
+                {
+                    if (state == typeof(StandingState)) continue;
+                    
+                    if (BaseStats.AvailableStates.HasFlag(Enum.Parse<StateMask>(state.Name.Replace("State", ""))))
+                    {
+                        States.Add(state, (CharacterState) Activator.CreateInstance(state, this, _stateMachine));
+                    }
+                }
+            }
             
-            if (BaseStats.AvailableStates.HasFlag(State.Dashing)) 
-                States.Add(State.Dashing, new DashingState(this, _stateMachine));
-            
-            if (BaseStats.AvailableStates.HasFlag(State.Death)) 
-                States.Add(State.Death, new DeathState(this, _stateMachine));
-            
-            if (BaseStats.AvailableStates.HasFlag(State.Interaction)) 
-                States.Add(State.Interaction, new DashingState(this, _stateMachine));
-            
-            // var currentState = typeof(StandingState);
-            //
-            // var states = Assembly
-            //     .GetAssembly(typeof(CharacterBehaviour))
-            //     .GetTypes()
-            //     .Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(CharacterState)))
-            //     .ToArray();
-            //
-            // var statesAll = states
-            //     .Where(state => currentState == state)
-            //     .ToDictionary(
-            //         state => currentState, 
-            //         state => (CharacterState) Activator.CreateInstance(state, this, _stateMachine));
-
-            _stateMachine.Init(States[State.Standing]);
+            _stateMachine.Init(States[typeof(StandingState)]);
         }
         
         #endregion

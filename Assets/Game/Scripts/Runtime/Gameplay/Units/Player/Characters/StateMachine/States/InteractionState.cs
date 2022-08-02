@@ -30,7 +30,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
         public void Cancel()
         {
-            Character.ChangeState(State.Standing);
+            Character.ChangeState<StandingState>();
         }
     }
 }

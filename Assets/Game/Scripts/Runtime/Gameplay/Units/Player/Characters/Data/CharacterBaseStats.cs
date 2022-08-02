@@ -13,7 +13,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
 
         [field: FoldoutGroup("Data"), PropertySpace(SpaceBefore = 0, SpaceAfter = 16)]
         [field: SerializeField]
-        public State AvailableStates { get; private set; }
+        public StateMask AvailableStates { get; private set; }
         
         [field: FoldoutGroup("Data")]
         [field: SerializeField, Range(1, 100)]

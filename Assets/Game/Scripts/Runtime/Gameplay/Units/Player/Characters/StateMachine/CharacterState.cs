@@ -4,13 +4,13 @@
     {
         protected readonly CharacterBehaviour Character;
         protected readonly CharacterStateMachine StateMachine;
-
+        
         protected CharacterState(CharacterBehaviour character, CharacterStateMachine stateMachine)
         {
             Character = character;
             StateMachine = stateMachine;
         }
-
+        
         internal abstract void Enter();
         internal abstract void Exit();
 

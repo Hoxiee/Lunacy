@@ -48,7 +48,7 @@ namespace Lunacy.Core
         
         [FoldoutGroup("GRAPHICS")]
         [SerializeField]
-        private int _fps = 60;
+        private short _fps = 60;
 
         #endregion
 
@@ -69,7 +69,7 @@ namespace Lunacy.Core
         #if UNITY_STANDALONE
         public bool VSync => _vsync;
         #endif
-        public int FPS => _fps;
+        public short FPS => _fps;
         #endregion
 
         #endregion
@@ -141,7 +141,7 @@ namespace Lunacy.Core
             #if UNITY_STANDALONE
             SetVSync(PlayerPrefs.GetInt("Settings.VSync", VSync ? 1 : 0) == 1);
             #endif
-            SetFPS(PlayerPrefs.GetInt("Settings.FPS", FPS));
+            SetFPS((short) PlayerPrefs.GetInt("Settings.FPS", FPS));
         }
 
         private void SaveSettings()
@@ -201,6 +201,11 @@ namespace Lunacy.Core
             
             DisplayModeUpdated?.Invoke(screenMode);
         }
+
+        public void SetResolution(uint width, uint height)
+        {
+            SetResolution(new Vector2(width, height));
+        }
         
         /// <summary>
         /// Setting the resolution of the game window from the available resolutions for the current screen
@@ -237,7 +242,7 @@ namespace Lunacy.Core
         /// Setting the application's target framerate. Framerate must be a multiple of 2
         /// </summary>
         /// <param name="target"></param>
-        public void SetFPS(int target)
+        public void SetFPS(short target)
         {
             if (target != -1)
             {
@@ -267,6 +272,5 @@ namespace Lunacy.Core
 #endif
         
         #endregion
-        
     }
 }
