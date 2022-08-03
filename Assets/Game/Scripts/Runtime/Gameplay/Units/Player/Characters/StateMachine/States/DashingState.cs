@@ -111,7 +111,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
                     .Play();
             });
         }
-
+        
         private void Enter_DeactivateBarriersIfEnabled()
         {
             if (Character.BaseStats.Dash == DashType.Fantom)
@@ -119,7 +119,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
                 DeactivateBarrierColliders();
             }
         }
-
+        
         private void Enter_StartTrailIfEnabled()
         {
             if (Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Dashing))
