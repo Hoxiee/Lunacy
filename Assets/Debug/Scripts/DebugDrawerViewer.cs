@@ -11,7 +11,7 @@ namespace LunacyDebug.Debug.Scripts
 
         [ReadOnly, HideInEditorMode] public DebugDrawer ActiveDrawer;
         
-        [field: ShowInInspector, ReadOnly] public List<DebugDrawer> Drawers { get; private set; }
+        [field: SerializeField] public List<DebugDrawer> Drawers { get; private set; }
 
         private void Start()
         {

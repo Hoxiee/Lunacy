@@ -9,7 +9,7 @@ namespace LunacyDebug.Debug.Scripts
     {
         [SerializeField] private bool _fetchOnStart;
         
-        [field: ShowInInspector, ReadOnly] public List<DebugWindow> Windows { get; private set; }
+        [field: SerializeField] public List<DebugWindow> Windows { get; private set; }
         
         private void Start()
         {

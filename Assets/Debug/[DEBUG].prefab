@@ -8074,10 +8074,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be752d1aa24942669cc7f59f26058ed5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _fetchOnStart: 0
   ActiveDrawer: {fileID: 0}
-  <Drawers>k__BackingField:
-  - {fileID: 8691932785305943885}
-  - {fileID: 2025824157916640593}
 --- !u!1 &6245680281735580152
 GameObject:
   m_ObjectHideFlags: 0
