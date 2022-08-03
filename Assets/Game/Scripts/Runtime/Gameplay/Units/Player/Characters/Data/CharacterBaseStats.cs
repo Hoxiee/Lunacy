@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
 
         [field: FoldoutGroup("Data"), PropertySpace(SpaceBefore = 0, SpaceAfter = 16)]
         [field: SerializeField]
-        public StateMask AvailableStates { get; private set; }
+        public CharacterStateMachine.StateMask AvailableStates { get; private set; }
         
         [field: FoldoutGroup("Data")]
         [field: SerializeField, Range(1, 100)]

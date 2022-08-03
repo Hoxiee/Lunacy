@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
@@ -64,8 +61,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         internal ModuleResolver<CharacterModule> ModuleResolver { get; private set; }
         internal PostProcessingWorker PostProcessing { get; private set; }
         internal PlayerInput Input { get; private set; }
-        
-        internal Dictionary<Type, CharacterState> States { get; private set; }
         
         internal bool HasDef => BaseStats.Def > 0;
         internal bool HasDash => BaseStats.Dash != DashType.None;
@@ -205,7 +200,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
 
         private void ChangeState(Type state)
         {
-            if (!States.ContainsKey(state)) return;
+            if (!_stateMachine.States.ContainsKey(state)) return;
             if (_currentState == state) return;
             
             _currentState = state;
@@ -222,7 +217,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         private void ApplyState()
         {
-            _stateMachine.ChangeState(States[_currentState]);
+            _stateMachine.ChangeState(_stateMachine.States[_currentState]);
         }
 
         #endregion
@@ -289,31 +284,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         [Client]
         private void SetupStateMachine()
         {
-            var states = Assembly
-                .GetExecutingAssembly()
-                .GetTypes()
-                .Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(CharacterState)))
-                .ToArray();
-            
-            States = new Dictionary<Type, CharacterState>
-            {
-                [typeof(StandingState)] = new StandingState(this, _stateMachine)
-            };
-            
-            if (BaseStats.AvailableStates != StateMask.StandingOnly)
-            {
-                foreach (var state in states)
-                {
-                    if (state == typeof(StandingState)) continue;
-                    
-                    if (BaseStats.AvailableStates.HasFlag(Enum.Parse<StateMask>(state.Name.Replace("State", ""))))
-                    {
-                        States.Add(state, (CharacterState) Activator.CreateInstance(state, this, _stateMachine));
-                    }
-                }
-            }
-            
-            _stateMachine.Init(States[typeof(StandingState)]);
+            _stateMachine.Init(this, BaseStats.AvailableStates);
         }
         
         #endregion
