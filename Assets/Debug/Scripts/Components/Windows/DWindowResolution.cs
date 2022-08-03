@@ -36,8 +36,8 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
         private void UpdateResolutionInfo()
         {
             _infoText.SetText(
-                "Current: " + 
-                $"<color=orange><b>{Screen.currentResolution.width}x{Screen.currentResolution.height}</b></color>");
+                "RESOLUTION " + 
+                $"<color=orange>{Screen.currentResolution.width}x{Screen.currentResolution.height}</color>");
         }
         
         private void InstantiateButtons()

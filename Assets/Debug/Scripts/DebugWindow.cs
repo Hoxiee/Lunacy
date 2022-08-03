@@ -1,32 +1,23 @@
-﻿using Sirenix.OdinInspector;
+﻿using LunacyDebug.Debug.Scripts.Components.Windows.Base;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 namespace LunacyDebug.Debug.Scripts
 {
     [RequireComponent(typeof(RectTransform))]
-    public abstract class DebugWindow : MonoBehaviour, IPointerDownHandler
+    public abstract class DebugWindow : MonoBehaviour
     {
         [field: SerializeField] public string Name { get; private set; }
         
-        [FoldoutGroup("General")]
-        [SerializeField] private Graphic _focusGraphic;
-
-        [FoldoutGroup("General")]
-        [SerializeField] protected RectTransform Container;
+        protected RectTransform Container;
+        
+        private void Awake()
+        {
+            Container = GetComponentInChildren<DWinMarkerContainer>(true).GetComponent<RectTransform>();
+        }
 
         private void Start()
         {
             Init();
-        }
-
-        public void OnPointerDown(PointerEventData eventData)
-        {
-            if (eventData.pointerCurrentRaycast.gameObject == _focusGraphic.gameObject)
-            {
-                Focus();
-            }
         }
 
         public void Open()
@@ -42,11 +33,6 @@ namespace LunacyDebug.Debug.Scripts
         public void Toggle()
         {
             Container.gameObject.SetActive(!Container.gameObject.activeSelf);
-        }
-
-        protected virtual void Focus()
-        {
-            transform.SetAsLastSibling();
         }
 
         protected abstract void Init();

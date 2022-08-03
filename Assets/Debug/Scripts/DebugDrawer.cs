@@ -1,6 +1,6 @@
 ﻿using DG.Tweening;
+using LunacyDebug.Debug.Scripts.Components.Drawers.Base;
 using Redcode.Extensions;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,32 +11,27 @@ namespace LunacyDebug.Debug.Scripts
     {
         [field: SerializeField] public string Name { get; private set; }
         
-        [FoldoutGroup("General"), PropertySpace(SpaceAfter = 8)]
-        [SerializeField] protected InputAction ToggleInput = new();
-        
-        [FoldoutGroup("General")]
-        [SerializeField] protected RectTransform Container;
-        
+        protected RectTransform Container;
         protected DebugDrawerViewer DebugDrawerViewer;
 
         private readonly InputAction _closeInput = new();
-
         private float _disabledPosition;
         
         private void Awake()
         {
             DebugDrawerViewer = GetComponentInParent<DebugDrawerViewer>();
             
+            Container = GetComponentInChildren<DDrwMarkerContainer>(true).GetComponent<RectTransform>();
+            
             ResetContainer();
         }
-
+        
         private void Start()
         {
-            BindToggleInput();
             BindEscapeInput();
             Init();
         }
-
+        
         public void Toggle()
         {
             if (!Container.gameObject.activeSelf) Open();
@@ -71,15 +66,9 @@ namespace LunacyDebug.Debug.Scripts
         private void ResetContainer()
         {
             _disabledPosition = GetComponent<RectTransform>().rect.width;
-            
+
             Container.gameObject.SetActive(false);
             Container.anchoredPosition = Container.anchoredPosition.WithX(_disabledPosition);
-        }
-
-        private void BindToggleInput()
-        {
-            ToggleInput.Enable();
-            ToggleInput.performed += delegate { Toggle(); };
         }
 
         private void BindEscapeInput()
