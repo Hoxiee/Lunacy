@@ -1970,7 +1970,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -512}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1152236856811593503
 CanvasRenderer:
@@ -5149,7 +5149,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <color=white>Current:</color> <b>1920x1080</b>
+  m_text: 'Current: <color=orange><b>1920x1080</b></color>'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9fdbeb9c7f1d66c408923f659dd6674e, type: 2}
   m_sharedMaterial: {fileID: -2752785220601305763, guid: 9fdbeb9c7f1d66c408923f659dd6674e, type: 2}
@@ -5160,13 +5160,13 @@ MonoBehaviour:
     serializedVersion: 2
     rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
-  m_enableVertexGradient: 1
-  m_colorMode: 2
+  m_enableVertexGradient: 0
+  m_colorMode: 0
   m_fontColorGradient:
     topLeft: {r: 0.990566, g: 0.45262924, b: 0.45262924, a: 1}
     topRight: {r: 0.990566, g: 0.45262924, b: 0.45262924, a: 1}
-    bottomLeft: {r: 0.8390889, g: 1, b: 0, a: 1}
-    bottomRight: {r: 0.8390889, g: 1, b: 0, a: 1}
+    bottomLeft: {r: 0.990566, g: 0.45262924, b: 0.45262924, a: 1}
+    bottomRight: {r: 0.990566, g: 0.45262924, b: 0.45262924, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
@@ -11489,7 +11489,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1919856258044813539
 RectTransform:
   m_ObjectHideFlags: 0

@@ -36,9 +36,8 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
         private void UpdateResolutionInfo()
         {
             _infoText.SetText(
-                "<color=white>Current:</color> " + 
-                $"<b>{Screen.currentResolution.width.ToString()}x{Screen.currentResolution.height.ToString()}</b> " +
-                $"[{Screen.currentResolution.refreshRate.ToString()}hz]");
+                "Current: " + 
+                $"<color=orange><b>{Screen.currentResolution.width}x{Screen.currentResolution.height}</b></color>");
         }
         
         private void InstantiateButtons()
@@ -50,9 +49,7 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
                 
                 var tmp = resolutionButton.GetComponentInChildren<TextMeshProUGUI>();
                 tmp.color = Color.white;
-                tmp.SetText(
-                    $"{resolution.width.ToString()}x{resolution.height.ToString()} " + 
-                    $"[{resolution.refreshRate.ToString()}hz]");
+                tmp.SetText($"{resolution.width.ToString()}x{resolution.height.ToString()}");
 
                 resolutionButton.onClick.AddListener(() =>
                 {
@@ -63,7 +60,7 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
                 });
             }
         }
-
+        
         private void DestroyButtons()
         {
             var buttons = _content.GetComponentsInChildren<Button>();

@@ -16,7 +16,7 @@ namespace LunacyDebug.Debug.Scripts.SROptions
             {
                 if (string.IsNullOrEmpty(window.name)) return;
 
-                AddMethodOption(window.Name, window.Toggle, "Debug Windows");
+                AddMethodOption(window.Name, window.Toggle, "Windows");
             }
         }
     }

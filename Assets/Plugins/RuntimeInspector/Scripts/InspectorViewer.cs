@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Plugins.RuntimeInspector.Scripts
 {
-    public sealed class HierarchyAndInspectorViewer : MonoBehaviour
+    public sealed class InspectorViewer : MonoBehaviour
     {
         [SerializeField] private RectTransform _hierarchy;
         [SerializeField] private RectTransform _inspector;

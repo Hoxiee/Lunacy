@@ -1,8 +1,6 @@
-﻿using Game.Scripts.Runtime.Core.Infrastructure.Game;
-using Plugins.RuntimeInspector.Scripts;
+﻿using Plugins.RuntimeInspector.Scripts;
 using Sirenix.OdinInspector;
 using UnityEngine;
-using Zenject;
 
 namespace LunacyDebug.Debug.Scripts.SROptions.Base
 {
@@ -20,19 +18,11 @@ namespace LunacyDebug.Debug.Scripts.SROptions.Base
 
         [FoldoutGroup("Viewers")]
         [SerializeField]
-        private HierarchyAndInspectorViewer _hierarchyAndInspectorViewer;
-        
-        private GameRunner _gameRunner;
+        private InspectorViewer _inspectorViewer;
         
         private SROptionConfig _optionConfig;
         private SROptionDebugDrawers _optionDebugDrawers;
         private SROptionDebugWindows _optionDebugWindows;
-        
-        [Inject]
-        public void Construct(GameRunner gameRunner)
-        {
-            _gameRunner = gameRunner;
-        }
         
         public void Start()
         {
@@ -42,7 +32,7 @@ namespace LunacyDebug.Debug.Scripts.SROptions.Base
         
         private void InitializeOptions()
         {
-            _optionConfig = new SROptionConfig(_gameRunner, _hierarchyAndInspectorViewer);
+            _optionConfig = new SROptionConfig(_inspectorViewer);
             _optionDebugDrawers = new SROptionDebugDrawers(_drawerViewer);
             _optionDebugWindows = new SROptionDebugWindows(_windowViewer);
         }

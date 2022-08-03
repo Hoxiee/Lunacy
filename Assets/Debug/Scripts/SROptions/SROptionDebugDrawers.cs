@@ -13,7 +13,7 @@ namespace LunacyDebug.Debug.Scripts.SROptions
 
         private void InstallCloseDrawers(DebugDrawerViewer drawerViewer)
         {
-            AddMethodOption("Close Drawer", drawerViewer.CloseAll, "Debug Drawers", -1);
+            AddMethodOption("Close Drawer", drawerViewer.CloseAll, "Drawers", -1);
         }
 
         private void InstallDebugDrawers(DebugDrawerViewer drawerViewer)
@@ -22,7 +22,7 @@ namespace LunacyDebug.Debug.Scripts.SROptions
             {
                 if (string.IsNullOrEmpty(drawer.name)) return;
 
-                AddMethodOption(drawer.Name, drawer.Toggle, "Debug Drawers");
+                AddMethodOption(drawer.Name, drawer.Toggle, "Drawers");
             }
         }
     }
