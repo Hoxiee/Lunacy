@@ -42,7 +42,7 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
         
         private void InstantiateButtons()
         {
-            foreach (var resolution in Screen.resolutions.Reverse())
+            foreach (var resolution in Screen.resolutions.Where(res => res.refreshRate == 60).Reverse())
             {
                 var resolutionButton = Instantiate(_buttonPrefab, _content);
                 resolutionButton.gameObject.SetActive(true);
@@ -50,7 +50,7 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
                 var tmp = resolutionButton.GetComponentInChildren<TextMeshProUGUI>();
                 tmp.color = Color.white;
                 tmp.SetText($"{resolution.width.ToString()}x{resolution.height.ToString()}");
-
+                
                 resolutionButton.onClick.AddListener(() =>
                 {
                     if (Screen.currentResolution.width == resolution.width && Screen.currentResolution.height == resolution.height) return;
