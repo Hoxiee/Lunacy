@@ -37,19 +37,22 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
         {
             _infoText.SetText(
                 "<color=white>Current:</color> " + 
-                $"<b>{Screen.currentResolution.width.ToString()}x{Screen.currentResolution.height.ToString()}</b>");
+                $"<b>{Screen.currentResolution.width.ToString()}x{Screen.currentResolution.height.ToString()}</b> " +
+                $"[{Screen.currentResolution.refreshRate.ToString()}hz]");
         }
         
         private void InstantiateButtons()
         {
-            foreach (var resolution in Screen.resolutions.Distinct().Reverse())
+            foreach (var resolution in Screen.resolutions.Reverse())
             {
                 var resolutionButton = Instantiate(_buttonPrefab, _content);
                 resolutionButton.gameObject.SetActive(true);
                 
                 var tmp = resolutionButton.GetComponentInChildren<TextMeshProUGUI>();
                 tmp.color = Color.white;
-                tmp.SetText($"{resolution.width.ToString()}x{resolution.height.ToString()}");
+                tmp.SetText(
+                    $"{resolution.width.ToString()}x{resolution.height.ToString()} " + 
+                    $"[{resolution.refreshRate.ToString()}hz]");
 
                 resolutionButton.onClick.AddListener(() =>
                 {
