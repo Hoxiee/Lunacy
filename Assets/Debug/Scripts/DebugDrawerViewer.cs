@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -6,10 +7,17 @@ namespace LunacyDebug.Debug.Scripts
 {
     public sealed class DebugDrawerViewer : MonoBehaviour
     {
-        [ReadOnly, HideInEditorMode] public DebugDrawer ActiveDrawer;
+        [SerializeField] private bool _fetchOnStart;
 
-        [field: SerializeField] public List<DebugDrawer> Drawers { get; private set; }
+        [ReadOnly, HideInEditorMode] public DebugDrawer ActiveDrawer;
         
+        [field: ShowInInspector, ReadOnly] public List<DebugDrawer> Drawers { get; private set; }
+
+        private void Start()
+        {
+            if (_fetchOnStart) Drawers = GetComponentsInChildren<DebugDrawer>().ToList();
+        }
+
         public void AddDrawer(DebugDrawer drawer)
         {
             Drawers.Add(drawer);
@@ -30,7 +38,7 @@ namespace LunacyDebug.Debug.Scripts
                 drawer.Close();
             }
         }
-
+        
         public void CloseAll()
         {
             foreach (var drawer in Drawers)
@@ -40,5 +48,13 @@ namespace LunacyDebug.Debug.Scripts
                 drawer.Close();
             }
         }
+        
+#if UNITY_EDITOR
+        [Button(ButtonSizes.Large, Name = "Fetch Drawers")]
+        private void Button_FetchDrawers()
+        {
+            Drawers = GetComponentsInChildren<DebugDrawer>().ToList();
+        }
+#endif
     }
 }
