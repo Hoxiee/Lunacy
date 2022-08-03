@@ -236,8 +236,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         {
             if (asServer) return;
             if (prev == next) return;
-
-            Debug.LogWarning($"prev: {prev}, next: {next}");
             
             ApplyState();
         }
