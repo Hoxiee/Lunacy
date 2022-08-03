@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bc8c861e0e6063649b4d6a510b3f5c71, type: 3}
-  m_Name: TW_UI_202022_192
+  m_Name: TW_UI_202020_255
   m_EditorClassIdentifier: 
   duration: 0.25
   delay: 0
@@ -41,5 +41,5 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   command: 0
-  color: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+  color: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 1}
   to: 0
