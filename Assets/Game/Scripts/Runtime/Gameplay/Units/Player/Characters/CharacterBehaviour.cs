@@ -217,7 +217,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         private void ApplyState()
         {
-            _stateMachine.ChangeState(_stateMachine.States[_currentState]);
+            _stateMachine.ChangeState(_currentState);
         }
 
         #endregion

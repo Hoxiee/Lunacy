@@ -49,11 +49,17 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine
 
         internal void ChangeState<TState>() where TState : CharacterState
         {
+            ChangeState(typeof(TState));
+        }
+
+        internal void ChangeState(Type newState)
+        {
             if (!_initialized) return;
+            if (!States.ContainsKey(newState)) return;
             
             CurrentState?.Exit();
             PreviousState = CurrentState;
-            CurrentState = States[typeof(TState)];
+            CurrentState = States[newState];
             CurrentState.Enter();
         }
         
