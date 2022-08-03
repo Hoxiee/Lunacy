@@ -262,7 +262,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         [ServerRpc]
         private void Server_ChangeState(Type state)
         {
-            Debug.Log(state);
             if (state?.BaseType != typeof(CharacterState)) return;
             
             _currentState = state;
