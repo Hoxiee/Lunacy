@@ -70,14 +70,14 @@ namespace FishNet.Managing.Observing
                 {
                     obs.ObserverConditionsInternal.Clear();
                     obs.OverrideType = NetworkObserver.ConditionOverrideType.IgnoreManager;
-                }                
+                }
             }
-          
+
             //If ignoring manager then use whatever is already configured.
             if (obs.OverrideType == NetworkObserver.ConditionOverrideType.IgnoreManager)
-            { 
+            {
                 //Do nothing.
-            }            
+            }
             //If using manager then replace all with conditions.
             else if (obs.OverrideType == NetworkObserver.ConditionOverrideType.UseManager)
             {
