@@ -85,7 +85,7 @@ namespace LunacyDebug.Debug.Scripts.Components.Drawers
 
         private IEnumerator FindPlayerWithDelayRoutine()
         {
-            var option = OptionDefinition.FromMethod("Character Selection", Toggle, "Debug Drawers");
+            var option = OptionDefinition.FromMethod("Character Selection", Toggle, "Drawers");
 
             while (Application.isPlaying)
             {
