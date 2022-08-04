@@ -1944,7 +1944,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _windowViewer: {fileID: 5178337522466795710}
   _drawerViewer: {fileID: 3560843835602938762}
-  _inspectorViewer: {fileID: 0}
+  _inspectorViewer: {fileID: 8114729712098524810}
 --- !u!1 &1343323771354458257
 GameObject:
   m_ObjectHideFlags: 0
