@@ -11,25 +11,22 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         private int _nextPoint;
         
-        [Client]
-        public override void OnStartClient()
+        public void RequestSpawnPlayerUnit(NetworkConnection connection)
         {
-            base.OnStartClient();
-
-            RpcSpawnPlayerUnit(LocalConnection);
+            Server_SpawnPlayerUnit(connection);
         }
         
         [Server]
         [ServerRpc(RequireOwnership = false)]
-        private void RpcSpawnPlayerUnit(NetworkConnection connection = null)
+        private void Server_SpawnPlayerUnit(NetworkConnection connection)
         {
             if (connection == null) return;
-
+            
             var player = 
                 Instantiate(_playerUnit.gameObject, _spawnPoints[_nextPoint].position, Quaternion.identity);
-
+            
             base.Spawn(player.gameObject, connection);
-
+            
             _nextPoint = _nextPoint < _spawnPoints.Length 
                 ? _nextPoint + 1 
                 : 0;

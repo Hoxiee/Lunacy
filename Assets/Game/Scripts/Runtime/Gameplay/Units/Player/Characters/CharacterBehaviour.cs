@@ -2,7 +2,6 @@
 using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
-using FishNet.Transporting;
 using Game.Scripts.Runtime.Core.Systems.ModuleResolver;
 using Game.Scripts.Runtime.Core.Systems.PostProcessor;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
@@ -55,7 +54,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         #region Properties & Fields
         
-        [field: SyncVar(Channel = Channel.Reliable, OnChange = nameof(OnDirectionChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
+        [field: SyncVar(OnChange = nameof(OnDirectionChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
         internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
         
         internal ModuleResolver<CharacterModule> ModuleResolver { get; private set; }
@@ -70,7 +69,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         private readonly CharacterStateMachine _stateMachine = new();
 
-        [SyncVar(Channel = Channel.Reliable, OnChange = nameof(OnStateChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
+        [SyncVar(OnChange = nameof(OnStateChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
         private Type _currentState = typeof(StandingState);
         
         #endregion
@@ -182,9 +181,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         private void FetchPlayerInputOnce()
         {
             if (Input) return;
-
+            
             var player = GetComponentInParent<PlayerUnit>();
-            if (!player)
+            if (player)
             {
                 Input = player.GetComponent<PlayerInput>();
             }
@@ -214,26 +213,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         #endregion
         
-        #region SyncVar OnChange
-        
-        private void OnDirectionChanged(CharacterDirection prev, CharacterDirection next, bool asServer)
-        {
-            if (asServer) return;
-            if (prev == next) return;
-            
-            ApplyFlip();
-        }
-        
-        private void OnStateChanged(Type prev, Type next, bool asServer)
-        {
-            if (asServer) return;
-            if (prev == next) return;
-            
-            ApplyState();
-        }
-        
-        #endregion
-        
         #region RPC
         
         [Server]
@@ -254,9 +233,29 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         #endregion
         
+        #region SyncVar OnChange
+        
+        private void OnDirectionChanged(CharacterDirection prev, CharacterDirection next, bool asServer)
+        {
+            if (asServer) return;
+            if (prev == next) return;
+            
+            ApplyFlip();
+        }
+        
+        private void OnStateChanged(Type prev, Type next, bool asServer)
+        {
+            if (asServer) return;
+            if (prev == next) return;
+            
+            ApplyState();
+        }
+        
+        #endregion
+        
         #region Setup
         
-        [Client]
+        [Client(RequireOwnership = true)]
         private void SetupWithOwner()
         {
             Stats = new CharacterStats(BaseStats);
@@ -271,7 +270,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             SetupStateMachine();
         }
         
-        [Client]
         private void SetupStateMachine()
         {
             _stateMachine.Init(this, BaseStats.AvailableStates);

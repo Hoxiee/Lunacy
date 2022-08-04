@@ -1,15 +1,20 @@
-﻿using FishNet.Managing;
+﻿using FishNet.Connection;
+using FishNet.Managing;
 using FishNet.Managing.Scened;
 using FishNet.Transporting;
 using FishNet.Transporting.Multipass;
 using FishNet.Transporting.Tugboat;
 using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
+using Game.Scripts.Runtime.Gameplay.Units.Player;
+using UnityEngine;
 using SceneManager = UnityEngine.SceneManagement.SceneManager;
 
 namespace Game.Scripts.Runtime.Core.Network
 {
     public sealed class ConnectionProvider : Service
     {
+        public ConnectionType CurrentConnection { get; private set; } = ConnectionType.None;
+        
         private const string OnlineSceneName = "LobbyScene";
         private const string OfflineSceneName = "MainMenuScene";
         
@@ -37,6 +42,8 @@ namespace Game.Scripts.Runtime.Core.Network
             _networkManager.ServerManager.OnServerConnectionState += ServerCallback;
             _networkManager.ClientManager.OnClientConnectionState += ClientCallback;
             
+            CurrentConnection = ConnectionType.Host;
+            
             return true;
         }
         
@@ -52,11 +59,16 @@ namespace Game.Scripts.Runtime.Core.Network
             }
             
             _networkManager.ServerManager.OnServerConnectionState += ServerCallback;
-            
-            if (multipass.StartConnection(true)) return true;
+
+            if (multipass.StartConnection(true))
+            {
+                CurrentConnection = ConnectionType.Server;
+                
+                return true;
+            }
             
             _networkManager.ServerManager.OnServerConnectionState -= ServerCallback;
-            
+
             return false;
         }
         
@@ -80,12 +92,19 @@ namespace Game.Scripts.Runtime.Core.Network
             
             multipass.SetClientTransport<T>();
             
+            _networkManager.SceneManager.OnClientLoadedStartScenes += SpawnPlayerUnit;
             _networkManager.ClientManager.OnClientConnectionState += ClientCallback;
             
-            if (multipass.StartConnection(false)) return true;
+            if (multipass.StartConnection(false))
+            {
+                CurrentConnection = ConnectionType.Client;
+                
+                return true;
+            }
             
+            _networkManager.SceneManager.OnClientLoadedStartScenes -= SpawnPlayerUnit;
             _networkManager.ClientManager.OnClientConnectionState -= ClientCallback;
-            
+
             return false;
         }
         
@@ -110,16 +129,35 @@ namespace Game.Scripts.Runtime.Core.Network
             return _networkManager.TransportManager.GetTransport<Multipass>() as Multipass;
         }
         
+        private void SpawnPlayerUnit(NetworkConnection connection, bool asServer)
+        {
+            Object.FindObjectOfType<PlayerUnitSpawner>().RequestSpawnPlayerUnit(connection);
+        }
+        
         private void ClientCallback(ClientConnectionStateArgs state)
         {
             switch (state.ConnectionState)
             {
-                case LocalConnectionState.Started:
+                case LocalConnectionState.Starting:
+                {
                     break;
+                }
+                case LocalConnectionState.Started:
+                {
+                    break;
+                }
+                case LocalConnectionState.Stopping:
+                {
+                    break;
+                }
                 case LocalConnectionState.Stopped:
+                {
                     _networkManager.ClientManager.OnClientConnectionState -= ClientCallback;
                     SceneManager.LoadScene(OfflineSceneName);
+                    
+                    CurrentConnection = ConnectionType.None;
                     break;
+                }
             }
         }
         
@@ -127,6 +165,10 @@ namespace Game.Scripts.Runtime.Core.Network
         {
             switch (state.ConnectionState)
             {
+                case LocalConnectionState.Starting:
+                {
+                    break;
+                }
                 case LocalConnectionState.Started:
                 {
                     _networkManager.SceneManager.LoadGlobalScenes(new SceneLoadData(OnlineSceneName)
@@ -136,10 +178,15 @@ namespace Game.Scripts.Runtime.Core.Network
                     
                     break;
                 }
+                case LocalConnectionState.Stopping:
+                {
+                    break;
+                }
                 case LocalConnectionState.Stopped:
                 {
                     _networkManager.ServerManager.OnServerConnectionState -= ServerCallback;
                     
+                    CurrentConnection = ConnectionType.None;
                     break;
                 }
             }

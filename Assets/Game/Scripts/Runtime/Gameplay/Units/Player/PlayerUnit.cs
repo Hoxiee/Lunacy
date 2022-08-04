@@ -18,18 +18,21 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
 {
     public sealed class PlayerUnit : Unit
     {
-        #region Properties & Fields
-        
-        [field: SerializeField] [field: SyncVar]
+        #region Serialized
+
+        [field: SyncVar]
+        [field: SerializeField]
         public string Name { get; private set; }
         
         [field: SerializeField]
         public List<string> AvailableCharacters { get; private set; } = new();
         
+        #endregion
+        
+        #region Properties & Fields
+        
         [ShowInInspector, ReadOnly]
         public CharacterBehaviour CurrentCharacter { get; private set; }
-        
-        // public CharacterBehaviour[] CharactersPool { get; private set; } = new CharacterBehaviour[2];
         
         public PlayerInput Input { get; private set; } = null;
         
@@ -83,10 +86,10 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             
             if (base.IsServerOnly)
             {
-                name = $"Player [client_id={connection.ClientId}]";
+                name = $"Player [client_id={connection.ClientId.ToString()}]";
             }
             
-            Name = $"Player {connection.ClientId}";
+            Name = $"Player {connection.ClientId.ToString()}";
         }
         
         [Client]
@@ -104,13 +107,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             }
             
             name = string.Format("Player [id={0}, conn={1}]",
-                base.OwnerId,
-                base.IsHost ? "host" : base.IsOwner ? "owner" : "remote");
+                base.OwnerId.ToString(),
+                base.IsOwner ? "owner" : "remote");
         }
         
         #endregion
         
-        #region Client
+        #region Public API
         
         [Client(RequireOwnership = true)]
         public void RequestCharacterChange(string id, bool onlyAvailable = true)
@@ -147,6 +150,23 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             StartCoroutine(Routine_ChangeCharacterTemporarily(id, time));
         }
         
+        #endregion
+        
+        #region Private API
+        
+        // TODO: Write normal data loading system
+        private void LoadPlayerData()
+        {
+            if (base.IsOwner)
+            {
+                AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
+            }
+            else
+            {
+                AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
+            }
+        }
+        
         [Client(RequireOwnership = true)]
         private void SetPlayerInputOnce(InputActionAsset inputAsset)
         {
@@ -163,13 +183,12 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         [Client(RequireOwnership = true)]
         private void OpenCharacterSelectionMenu()
         {
-            var menu = _menuViewer.ShowWithoutCaching(_menuViewer.GetMenu<CharacterSelectionMenu>()) 
-                as CharacterSelectionMenu;
+            var menu = (CharacterSelectionMenu) _menuViewer.ShowWithoutCaching(_menuViewer.GetMenu<CharacterSelectionMenu>());
 
             if (menu) menu.SelectPlayer(this);
         }
         
-        [Client]
+        [Client(RequireOwnership = true)]
         private IEnumerator Routine_ChangeCharacterTemporarily(string id, float time, bool onlyAvailable = true)
         {
             var previousCharacter = CurrentCharacter.Id;
@@ -179,23 +198,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             yield return new WaitForSeconds(time);
             
             RequestCharacterChange(previousCharacter, onlyAvailable);
-        }
-
-        #endregion
-        
-        #region Private API
-        
-        // TODO: Write normal data loading system
-        private void LoadPlayerData()
-        {
-            if (base.IsOwner)
-            {
-                AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
-            }
-            else
-            {
-                AvailableCharacters.AddRange(_characters.AllCharacters.Select(x => x.Id));
-            }
         }
 
         #endregion
@@ -243,8 +245,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         [TargetRpc]
         private void Target_SetupCharacter(NetworkConnection connection)
         {
-            Debug.Log($"[TARGET RPC][RPC SETUP CHARACTER]");
-            
             if (_camera) _camera.ChangeTarget(CurrentCharacter.Container);
             
             CharacterChanged?.Invoke(CurrentCharacter);
@@ -254,7 +254,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         #region Setup
         
-        [Client]
+        [Client(RequireOwnership = true)]
         private void SetupWithOwner()
         {
             LoadPlayerData();
