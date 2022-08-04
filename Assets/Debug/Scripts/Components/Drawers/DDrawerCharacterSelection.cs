@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using Game.Scripts.Runtime.Gameplay.Units.Player;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
 using Kato.UI.TabSystem;
@@ -22,7 +23,7 @@ namespace LunacyDebug.Debug.Scripts.Components.Drawers
 
         public override void Init()
         {
-            StartCoroutine(FindPlayerWithDelayRoutine());
+            StartCoroutine(Routine_FindPlayerWithDelay());
         }
 
         public void ManualTabsUpdate()
@@ -82,8 +83,8 @@ namespace LunacyDebug.Debug.Scripts.Components.Drawers
                 Destroy(button.gameObject);
             }
         }
-
-        private IEnumerator FindPlayerWithDelayRoutine()
+        
+        private IEnumerator Routine_FindPlayerWithDelay()
         {
             var option = OptionDefinition.FromMethod("Character Selection", Toggle, "Drawers");
 
