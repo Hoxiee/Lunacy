@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using Game.Scripts.Runtime.Gameplay.Units.Player;
 using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
 using Kato.UI.TabSystem;
