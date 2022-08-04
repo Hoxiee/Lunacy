@@ -86,7 +86,8 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine
             Walking = 1 << 1,
             Dashing = 1 << 2,
             Death = 1 << 3,
-            Interaction = 1 << 4,
+            Attack = 1 << 4,
+            Interaction = 1 << 5,
         }
     }
 }

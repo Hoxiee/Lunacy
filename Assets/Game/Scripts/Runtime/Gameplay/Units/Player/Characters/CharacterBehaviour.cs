@@ -66,11 +66,10 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         internal bool HasDash => BaseStats.Dash != DashType.None;
         internal bool IsAlive => Stats.Hp > 0;
         internal bool IsDead => Stats.Hp <= 0;
-        internal bool CanDash => HasDash && Stats.Stamina > 0 && _cooldownBetweenDash <= 0;
+        internal bool CanDash => HasDash && Stats.Stamina > 0 && Stats.CooldownBetweenDash <= 0;
         
         private readonly CharacterStateMachine _stateMachine = new();
-        private float _cooldownBetweenDash;
-        
+
         [SyncVar(Channel = Channel.Reliable, OnChange = nameof(OnStateChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
         private Type _currentState = typeof(StandingState);
         
@@ -158,32 +157,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         #endregion
         
-        #region Client
-        
-        [Client]
-        private void FetchPlayerInputOnce()
-        {
-            if (!base.IsOwner) return;
-            
-            if (Input) return;
-            
-            Input = GetComponentInParent<PlayerUnit>().GetComponent<PlayerInput>();
-            
-            if (!Input)
-            {
-                throw new Exception("Could not fetch PlayerInput from parent");
-            }
-        }
-        
-        #endregion
-        
         #region Public API
         
         public void ChangeState<TState>() where TState : CharacterState
         {
             ChangeState(typeof(TState));
         }
-
+        
         public void Flip(CharacterDirection direction)
         {
             if (Direction == direction) return;
@@ -193,11 +173,23 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             ApplyFlip();
             Server_ChangeDirection(Direction);
         }
-
+        
         #endregion
         
         #region Private API
+        
+        [Client(RequireOwnership = true)]
+        private void FetchPlayerInputOnce()
+        {
+            if (Input) return;
 
+            var player = GetComponentInParent<PlayerUnit>();
+            if (!player)
+            {
+                Input = player.GetComponent<PlayerInput>();
+            }
+        }
+        
         private void ChangeState(Type state)
         {
             if (!_stateMachine.States.ContainsKey(state)) return;
@@ -209,7 +201,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             
             Server_ChangeState(_currentState);
         }
-
+        
         private void ApplyFlip()
         {
             Container.SetLocalScaleX(Mathf.Abs(transform.localScale.x) * (float)Direction);
@@ -219,7 +211,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         {
             _stateMachine.ChangeState(_currentState);
         }
-
+        
         #endregion
         
         #region SyncVar OnChange

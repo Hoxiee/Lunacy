@@ -19,22 +19,22 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
     public sealed class PlayerUnit : Unit
     {
         #region Properties & Fields
-
+        
         [field: SerializeField] [field: SyncVar]
         public string Name { get; private set; }
         
         [field: SerializeField]
         public List<string> AvailableCharacters { get; private set; } = new();
-
+        
         [ShowInInspector, ReadOnly]
         public CharacterBehaviour CurrentCharacter { get; private set; }
-
+        
         // public CharacterBehaviour[] CharactersPool { get; private set; } = new CharacterBehaviour[2];
-
+        
         public PlayerInput Input { get; private set; } = null;
         
         public event Action<CharacterBehaviour> CharacterChanged;
-
+        
         private CharactersHolder _characters;
         private CameraFollowing _camera;
         private InputActionAsset _inputAsset;
@@ -69,7 +69,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         private void OnDestroy()
         {
-            StopCoroutine(nameof(ChangeCharacterTemporarilyRoutine));
+            StopCoroutine(nameof(Routine_ChangeCharacterTemporarily));
         }
         
         #endregion
@@ -112,11 +112,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         #region Client
         
-        [Client]
+        [Client(RequireOwnership = true)]
         public void RequestCharacterChange(string id, bool onlyAvailable = true)
         {
-            if (!base.IsOwner) return;
-
             id = id.ToLower();
 
             if (string.IsNullOrEmpty(id)) return;
@@ -130,32 +128,28 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
                 
                 CurrentCharacter.gameObject.SetActive(false);
                 
-                ServerRpcDespawnCharacter(base.Owner);
-                ServerRpcSpawnCharacter(id, position, direction, base.Owner);
+                Server_DespawnCharacter(base.Owner);
+                Server_SpawnCharacter(id, position, direction, base.Owner);
             }
             else
             {
-                ServerRpcSpawnCharacter(id, connection: base.Owner);
+                Server_SpawnCharacter(id, connection: base.Owner);
             }
         }
         
-        [Client]
+        [Client(RequireOwnership = true)]
         public void RequestTemporarilyCharacterChange(string id, float time, bool onlyAvailable = true)
         {
-            if (!base.IsOwner) return;
-
             if (string.IsNullOrEmpty(id)) return;
             if (!CurrentCharacter || CurrentCharacter.Id == id) return;
             if (onlyAvailable && !AvailableCharacters.Contains(id)) return;
 
-            StartCoroutine(ChangeCharacterTemporarilyRoutine(id, time));
+            StartCoroutine(Routine_ChangeCharacterTemporarily(id, time));
         }
         
-        [Client]
+        [Client(RequireOwnership = true)]
         private void SetPlayerInputOnce(InputActionAsset inputAsset)
         {
-            if (!base.IsOwner) return;
-            
             if (Input) return;
 
             Input = gameObject.AddComponent<PlayerInput>();
@@ -166,11 +160,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             Input.ActivateInput();
         }
         
-        [Client]
+        [Client(RequireOwnership = true)]
         private void OpenCharacterSelectionMenu()
         {
-            if (!base.IsOwner) return;
-            
             var menu = _menuViewer.ShowWithoutCaching(_menuViewer.GetMenu<CharacterSelectionMenu>()) 
                 as CharacterSelectionMenu;
 
@@ -178,7 +170,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         }
         
         [Client]
-        private IEnumerator ChangeCharacterTemporarilyRoutine(string id, float time, bool onlyAvailable = true)
+        private IEnumerator Routine_ChangeCharacterTemporarily(string id, float time, bool onlyAvailable = true)
         {
             var previousCharacter = CurrentCharacter.Id;
             
@@ -191,7 +183,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
 
         #endregion
         
-        #region Shared
+        #region Private API
         
         // TODO: Write normal data loading system
         private void LoadPlayerData()
@@ -212,8 +204,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         [Server]
         [ServerRpc]
-        private void ServerRpcSpawnCharacter(string newCharacterId, 
-            Vector2 position = new Vector2(), 
+        private void Server_SpawnCharacter(string newCharacterId, Vector2 position = new Vector2(), 
             CharacterBehaviour.CharacterDirection direction = CharacterBehaviour.CharacterDirection.Right, 
             NetworkConnection connection = null)
         {
@@ -227,13 +218,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             
             ServerManager.Spawn(CurrentCharacter.gameObject, connection);
             
-            RpcFetchCharacter();
-            RpcSetupCharacter(connection);
+            Observers_FetchCharacter();
+            Target_SetupCharacter(connection);
         }
         
         [Server]
         [ServerRpc]
-        private void ServerRpcDespawnCharacter(NetworkConnection connection = null)
+        private void Server_DespawnCharacter(NetworkConnection connection = null)
         {
             if (connection == null) return;
             
@@ -243,14 +234,14 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         [Client]
         [ObserversRpc(BufferLast = true)]
-        private void RpcFetchCharacter()
+        private void Observers_FetchCharacter()
         {
             CurrentCharacter = GetComponentInChildren<CharacterBehaviour>(false);
         }
         
         [Client]
         [TargetRpc]
-        private void RpcSetupCharacter(NetworkConnection connection)
+        private void Target_SetupCharacter(NetworkConnection connection)
         {
             Debug.Log($"[TARGET RPC][RPC SETUP CHARACTER]");
             
