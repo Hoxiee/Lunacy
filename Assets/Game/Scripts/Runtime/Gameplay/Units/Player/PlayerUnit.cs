@@ -20,7 +20,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
     {
         #region Serialized
 
-        [field: SyncVar]
+        [field: SyncVar(OnChange = nameof(OnNameChanged))]
         [field: SerializeField]
         public string Name { get; private set; }
         
@@ -250,6 +250,17 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             CharacterChanged?.Invoke(CurrentCharacter);
         }
         
+        #endregion
+
+        #region SyncVar OnChange
+
+        private void OnNameChanged(string prev, string next, bool asServer)
+        {
+            if (asServer) return;
+            
+            
+        }
+
         #endregion
         
         #region Setup

@@ -103,7 +103,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
         private void Move(Vector2 velocity)
         {
-            Character.Rigidbody.velocity = velocity * (Character.BaseStats.Speed * SpeedModifier);
+            Character.Rigidbody.velocity = velocity * (Character.BaseStats.Movement.Speed * SpeedModifier);
         }
 
         private void SwitchStateIfStanding(Vector2 velocity)

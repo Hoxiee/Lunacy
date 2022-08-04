@@ -63,10 +63,10 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         {
             var dashTween = DOTween
                 .To(() => Character.Rigidbody.position, v => Character.Rigidbody.MovePosition(v),
-                    Character.Rigidbody.position + _direction * Character.BaseStats.DashLength,
-                    Character.BaseStats.DashDuration)
+                    Character.Rigidbody.position + _direction * Character.BaseStats.Movement.Dash.Length,
+                    Character.BaseStats.Movement.Dash.Duration)
                 .SetUpdate(UpdateType.Fixed)
-                .SetEase(Character.BaseStats.DashEase);
+                .SetEase(Character.BaseStats.Movement.Dash.Ease);
             
             dashTween.onComplete += () => 
             {
@@ -100,7 +100,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
             {
                 var tween = DOTween
                     .To(setter => fx.intensity.value = setter,
-                        fx.intensity.value, 1f, Character.BaseStats.DashDuration)
+                        fx.intensity.value, 1f, Character.BaseStats.Movement.Dash.Duration)
                     .SetEase(Character.BaseStats.Visual.DashPostProcessingCurve)
                     .Play();
 
@@ -114,7 +114,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         
         private void Enter_DeactivateBarriersIfEnabled()
         {
-            if (Character.BaseStats.Dash == DashType.Fantom)
+            if (Character.BaseStats.Movement.Dash.Type == DashType.Fantom)
             {
                 DeactivateBarrierColliders();
             }
@@ -130,7 +130,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
         private void Exit_ActivateBarriersIfEnabled()
         {
-            if (Character.BaseStats.Dash == DashType.Fantom)
+            if (Character.BaseStats.Movement.Dash.Type == DashType.Fantom)
             {
                 ActivateBarrierColliders();
             }
@@ -148,7 +148,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         {
             var hits = Physics2D.RaycastAll(
                 Character.Collider.transform.position, _direction.normalized,
-                Character.BaseStats.DashLength, _barrierLayer);
+                Character.BaseStats.Movement.Dash.Length, _barrierLayer);
             
             if (hits.Length == 0) return;
             

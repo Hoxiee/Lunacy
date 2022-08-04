@@ -20,9 +20,11 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
     {
         #region Serialized
 
+        [field: BoxGroup("General")]
         [field: SerializeField]
         public string Id { get; private set; } = string.Empty;
 
+        [field: BoxGroup("General")]
         [field: SerializeField]
         public string Name { get; private set; } = string.Empty;
 
@@ -31,6 +33,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         public CharacterBaseStats BaseStats { get; private set; } = new();
 
         [field: BoxGroup("Info", false), LabelText("Info")]
+        [field: SyncVar(OnChange = nameof(OnStatsChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
         [field: SerializeField]
         public CharacterStats Stats { get; private set; }
 
@@ -61,8 +64,8 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         internal PostProcessingWorker PostProcessing { get; private set; }
         internal PlayerInput Input { get; private set; }
         
-        internal bool HasDef => BaseStats.Def > 0;
-        internal bool HasDash => BaseStats.Dash != DashType.None;
+        internal bool HasDef => BaseStats.Data.Def > 0;
+        internal bool HasDash => BaseStats.Movement.Dash.Type != DashType.None;
         internal bool IsAlive => Stats.Hp > 0;
         internal bool IsDead => Stats.Hp <= 0;
         internal bool CanDash => HasDash && Stats.Stamina > 0 && Stats.CooldownBetweenDash <= 0;
@@ -214,6 +217,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         #endregion
         
         #region RPC
+
+        [Server]
+        [ServerRpc]
+        private void Server_UpdateStats(CharacterStats stats)
+        {
+            Stats = stats;
+        }
         
         [Server]
         [ServerRpc]
@@ -234,7 +244,14 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         #endregion
         
         #region SyncVar OnChange
-        
+
+        private void OnStatsChanged(CharacterStats prev, CharacterStats next, bool asServer)
+        {
+            if (asServer) return;
+            
+            
+        }
+
         private void OnDirectionChanged(CharacterDirection prev, CharacterDirection next, bool asServer)
         {
             if (asServer) return;
@@ -242,7 +259,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             
             ApplyFlip();
         }
-        
+
         private void OnStateChanged(Type prev, Type next, bool asServer)
         {
             if (asServer) return;
@@ -250,7 +267,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             
             ApplyState();
         }
-        
+
         #endregion
         
         #region Setup
@@ -272,7 +289,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         
         private void SetupStateMachine()
         {
-            _stateMachine.Init(this, BaseStats.AvailableStates);
+            _stateMachine.Init(this, BaseStats.Data.AvailableStates);
         }
         
         #endregion
