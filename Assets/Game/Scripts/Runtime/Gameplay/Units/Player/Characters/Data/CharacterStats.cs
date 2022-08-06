@@ -40,6 +40,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
         public CharacterStats()
         {
         }
+        
         public CharacterStats(ushort hp, ushort def, ushort stamina, float hpRegen, float defRegen, float staminaRegen, float cooldownBetweenDash)
         {
             Hp = hp;
