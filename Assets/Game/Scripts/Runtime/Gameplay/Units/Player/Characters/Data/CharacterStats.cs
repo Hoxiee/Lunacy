@@ -49,6 +49,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
             HpRegen = hpRegen;
             DefRegen = defRegen;
             StaminaRegen = staminaRegen;
+            CooldownBetweenDash = cooldownBetweenDash;
         }
         
         public CharacterStats(CharacterBaseStats baseStats)
@@ -59,6 +60,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
             HpRegen = baseStats.Data.HpRegen;
             DefRegen = baseStats.Data.DefRegen;
             StaminaRegen = baseStats.Data.StaminaRegen;
+            CooldownBetweenDash = 0;
         }
         
         internal void ApplyDamage(ushort count)
