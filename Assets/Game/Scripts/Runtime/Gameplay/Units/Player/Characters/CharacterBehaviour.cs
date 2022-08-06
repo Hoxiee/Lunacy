@@ -34,7 +34,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
 
         [field: BoxGroup("Info", false), LabelText("Info")]
         [field: SyncVar(OnChange = nameof(OnStatsChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
-        [field: SerializeField]
+        [field: ShowInInspector, ReadOnly]
         public CharacterStats Stats { get; private set; }
 
         [field: FoldoutGroup("References"), Required]
