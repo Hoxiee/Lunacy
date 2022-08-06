@@ -8,7 +8,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
         Default,
         Fantom,
     }
-
+    
     public enum ObtainingType : byte
     {
         None,
