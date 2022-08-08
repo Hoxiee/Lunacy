@@ -200,7 +200,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             _currentState = state;
             
             ApplyState();
-            
             Server_ChangeState(_currentState);
         }
         
