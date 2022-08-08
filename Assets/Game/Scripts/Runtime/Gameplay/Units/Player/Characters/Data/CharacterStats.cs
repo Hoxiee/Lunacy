@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Sirenix.OdinInspector;
 
 namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
@@ -37,6 +38,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
 
         [Title("Other", Bold = true, HorizontalLine = true, TitleAlignment = TitleAlignments.Centered)]
         
+        [ShowInInspector, ReadOnly]
+        internal List<string> StatusEffects { get; private set; }
+        
         public CharacterStats()
         {
         }
@@ -69,6 +73,16 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
         }
         
         internal void UseStamina(ushort count)
+        {
+            
+        }
+
+        internal void AddStatusEffect()
+        {
+            
+        }
+
+        internal void RemoveStatusEffect()
         {
             
         }
