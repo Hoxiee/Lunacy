@@ -192,6 +192,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
             }
         }
         
+        [Client(RequireOwnership = true)]
         private void ChangeState(Type state)
         {
             if (!_stateMachine.States.ContainsKey(state)) return;
