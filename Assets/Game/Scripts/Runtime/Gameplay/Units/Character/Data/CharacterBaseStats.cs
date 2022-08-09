@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using DG.Tweening;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine;
+using Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
+namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
 {
     [Serializable]
     public class CharacterBaseStats

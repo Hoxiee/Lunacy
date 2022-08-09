@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
+namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
 {
     [Serializable]
     public class CharacterStats

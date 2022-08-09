@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data
+namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
 {
     public enum DashType : byte
     {

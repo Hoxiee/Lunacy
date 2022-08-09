@@ -6,7 +6,7 @@ using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using Game.Scripts.Runtime.Gameplay.Camera;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
+using Game.Scripts.Runtime.Gameplay.Units.Character;
 using Game.Scripts.Runtime.UI.Menus.Character;
 using Kato.MenuManagement;
 using Sirenix.OdinInspector;
@@ -32,11 +32,11 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         #region Properties & Fields
         
         [ShowInInspector, ReadOnly]
-        public CharacterBehaviour CurrentCharacter { get; private set; }
+        public CharacterUnit CurrentCharacter { get; private set; }
         
         public PlayerInput Input { get; private set; } = null;
         
-        public event Action<CharacterBehaviour> CharacterChanged;
+        public event Action<CharacterUnit> CharacterChanged;
         
         private CharactersHolder _characters;
         private CameraFollowing _camera;
@@ -114,7 +114,15 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         #endregion
         
         #region Public API
-        
+
+        [Client(RequireOwnership = true)]
+        public void RequestNameChange(string newName)
+        {
+            if (string.IsNullOrEmpty(newName) || newName.Length < 3) return;
+            
+            Server_ChangeName(newName);
+        }
+
         [Client(RequireOwnership = true)]
         public void RequestCharacterChange(string id, bool onlyAvailable = true)
         {
@@ -203,11 +211,18 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         #endregion
         
         #region RPC
-        
+
+        [Server]
+        [ServerRpc]
+        private void Server_ChangeName(string newName)
+        {
+            Name = newName;
+        }
+
         [Server]
         [ServerRpc]
         private void Server_SpawnCharacter(string newCharacterId, Vector2 position = new Vector2(), 
-            CharacterBehaviour.CharacterDirection direction = CharacterBehaviour.CharacterDirection.Right, 
+            CharacterUnit.CharacterDirection direction = CharacterUnit.CharacterDirection.Right, 
             NetworkConnection connection = null)
         {
             if (connection == null) return;
@@ -238,7 +253,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         [ObserversRpc(BufferLast = true)]
         private void Observers_FetchCharacter()
         {
-            CurrentCharacter = GetComponentInChildren<CharacterBehaviour>(false);
+            CurrentCharacter = GetComponentInChildren<CharacterUnit>(false);
         }
         
         [Client]
@@ -251,20 +266,20 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         }
         
         #endregion
-
+        
         #region SyncVar OnChange
-
+        
         private void OnNameChanged(string prev, string next, bool asServer)
         {
             if (asServer) return;
             
             
         }
-
+        
         #endregion
         
-        #region Setup
-        
+        #region Setupэ
+
         [Client(RequireOwnership = true)]
         private void SetupWithOwner()
         {

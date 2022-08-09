@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
 using DG.Tweening;
 using Game.Scripts.Runtime.Gameplay.Environment;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Modules;
+using Game.Scripts.Runtime.Gameplay.Units.Character.Data;
+using Game.Scripts.Runtime.Gameplay.Units.Character.Modules;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
+namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
 {
     public sealed class DashingState : CharacterState
     {
@@ -17,7 +17,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         
         private readonly LayerMask _barrierLayer = LayerMask.GetMask("FantomBarrier");
         
-        public DashingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
+        public DashingState(CharacterUnit character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
             _characterTrail = Character.ModuleResolver.Resolve<TrailCharacterModule>();
         }

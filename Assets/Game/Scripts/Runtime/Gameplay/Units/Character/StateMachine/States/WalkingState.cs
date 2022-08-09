@@ -1,13 +1,13 @@
-﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Modules;
+﻿using Game.Scripts.Runtime.Gameplay.Units.Character.Data;
+using Game.Scripts.Runtime.Gameplay.Units.Character.Modules;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
+namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
 {
     public sealed class WalkingState : CharacterState
     {
-        private uint _waitInputCounter;
+        private byte _waitInputCounter;
         
         private readonly TrailCharacterModule _characterTrail;
         
@@ -15,7 +15,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
 
         private const float SpeedModifier = 10f;
 
-        public WalkingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
+        public WalkingState(CharacterUnit character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
             _characterTrail = Character.ModuleResolver.Resolve<TrailCharacterModule>();
         }
@@ -91,13 +91,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.Sta
         {
             if (velocity.x == 0) return;
 
-            if (Character.Direction == CharacterBehaviour.CharacterDirection.Left)
+            if (Character.Direction == CharacterUnit.CharacterDirection.Left)
             {
-                if (velocity.x > 0) Character.Flip(CharacterBehaviour.CharacterDirection.Right);
+                if (velocity.x > 0) Character.Flip(CharacterUnit.CharacterDirection.Right);
             }
             else
             {
-                if (velocity.x < 0) Character.Flip(CharacterBehaviour.CharacterDirection.Left);
+                if (velocity.x < 0) Character.Flip(CharacterUnit.CharacterDirection.Left);
             }
         }
 

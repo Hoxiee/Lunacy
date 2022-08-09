@@ -1,5 +1,5 @@
 ﻿using FishNet.Serializing;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
+using Game.Scripts.Runtime.Gameplay.Units.Character.Data;
 
 namespace Game.Scripts.Runtime.Core.Network.Serializers
 {

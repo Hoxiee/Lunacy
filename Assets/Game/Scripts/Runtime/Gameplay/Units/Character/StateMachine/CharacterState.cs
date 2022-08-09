@@ -1,11 +1,11 @@
-﻿namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine
+﻿namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine
 {
     public abstract class CharacterState
     {
-        protected readonly CharacterBehaviour Character;
+        protected readonly CharacterUnit Character;
         protected readonly CharacterStateMachine StateMachine;
         
-        protected CharacterState(CharacterBehaviour character, CharacterStateMachine stateMachine)
+        protected CharacterState(CharacterUnit character, CharacterStateMachine stateMachine)
         {
             Character = character;
             StateMachine = stateMachine;

@@ -4,9 +4,10 @@ using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using Game.Scripts.Runtime.Core.Systems.ModuleResolver;
 using Game.Scripts.Runtime.Core.Systems.PostProcessor;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States;
+using Game.Scripts.Runtime.Gameplay.Units.Character.Data;
+using Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine;
+using Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States;
+using Game.Scripts.Runtime.Gameplay.Units.Player;
 using Kato.PxAnimator;
 using Redcode.Extensions;
 using Sirenix.OdinInspector;
@@ -14,9 +15,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
+namespace Game.Scripts.Runtime.Gameplay.Units.Character
 {
-    public sealed class CharacterBehaviour : NetworkBehaviour
+    public sealed class CharacterUnit : Unit
     {
         #region Serialized
 
@@ -32,7 +33,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
         [field: SerializeField]
         public CharacterBaseStats BaseStats { get; private set; } = new();
 
-        [field: BoxGroup("Info", false), LabelText("Info")]
+        [field: BoxGroup("Info", false), LabelText("Info"), ShowIf("Stats")]
         [field: SyncVar(OnChange = nameof(OnStatsChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
         [field: ShowInInspector, ReadOnly]
         public CharacterStats Stats { get; private set; }

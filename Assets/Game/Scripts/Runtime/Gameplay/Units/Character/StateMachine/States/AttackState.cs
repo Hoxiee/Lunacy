@@ -1,10 +1,10 @@
-﻿namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
+﻿namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
 {
     public sealed class AttackState : CharacterState
     {
         private byte _attackSequence;
         
-        public AttackState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
+        public AttackState(CharacterUnit character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
         }
 

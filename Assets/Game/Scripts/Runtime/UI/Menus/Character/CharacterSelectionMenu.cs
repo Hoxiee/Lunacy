@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
+using Game.Scripts.Runtime.Gameplay.Units.Character;
 using Game.Scripts.Runtime.Gameplay.Units.Player;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
 using Kato.MenuManagement;
 using UnityEngine;
 using UnityEngine.UI;
@@ -63,7 +63,7 @@ namespace Game.Scripts.Runtime.UI.Menus.Character
 
             _player.RequestCharacterChange(_selectedCharacter);
 
-            void OnPlayerOnCharacterChanged(CharacterBehaviour character)
+            void OnPlayerOnCharacterChanged(CharacterUnit character)
             {
                 _menuViewer.HideCurrent(true);
                 _selectedCharacters.Add(_selectedCharacter);

@@ -1,10 +1,10 @@
-﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
+﻿using Game.Scripts.Runtime.Gameplay.Units.Character.Data;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
+namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
 {
     public sealed class InteractionState : CharacterState
     {
-        public InteractionState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
+        public InteractionState(CharacterUnit character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
         }
 

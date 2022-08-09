@@ -1,7 +1,7 @@
 ﻿using Game.Scripts.Runtime.Core.Systems.ModuleResolver;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
+namespace Game.Scripts.Runtime.Gameplay.Units.Character
 {
     public abstract class CharacterModule : MonoBehaviour, IModule
     {

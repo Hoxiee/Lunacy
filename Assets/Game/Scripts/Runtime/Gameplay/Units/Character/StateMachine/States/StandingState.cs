@@ -1,11 +1,11 @@
-﻿using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.Data;
+﻿using Game.Scripts.Runtime.Gameplay.Units.Character.Data;
 using UnityEngine.InputSystem;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States
+namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
 {
     public sealed class StandingState : CharacterState
     {
-        public StandingState(CharacterBehaviour character, CharacterStateMachine stateMachine) : base(character, stateMachine)
+        public StandingState(CharacterUnit character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
         }
 

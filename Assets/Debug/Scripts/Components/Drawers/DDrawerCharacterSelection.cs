@@ -1,6 +1,6 @@
 ﻿using System.Collections;
+using Game.Scripts.Runtime.Gameplay.Units.Character;
 using Game.Scripts.Runtime.Gameplay.Units.Player;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
 using Kato.UI.TabSystem;
 using Sirenix.OdinInspector;
 using SRDebugger;

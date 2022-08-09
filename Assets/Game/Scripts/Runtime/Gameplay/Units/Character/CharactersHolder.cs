@@ -1,14 +1,14 @@
 ﻿using System.Linq;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters
+namespace Game.Scripts.Runtime.Gameplay.Units.Character
 {
     [CreateAssetMenu(fileName = "Characters", menuName = "Lunacy/Characters", order = 51)]
     public sealed class CharactersHolder : ScriptableObject
     {
-        [field: SerializeField] public CharacterBehaviour[] AllCharacters { get; private set; } = new CharacterBehaviour[0];
+        [field: SerializeField] public CharacterUnit[] AllCharacters { get; private set; } = new CharacterUnit[0];
 
-        public CharacterBehaviour GetCharacterById(string id)
+        public CharacterUnit GetCharacterById(string id)
         {
             return AllCharacters.First(ch => ch.Id == id);
         }

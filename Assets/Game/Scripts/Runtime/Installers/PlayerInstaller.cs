@@ -1,6 +1,5 @@
 ﻿using Game.Scripts.Runtime.Gameplay.Camera;
-using Game.Scripts.Runtime.Gameplay.Units.Player;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters;
+using Game.Scripts.Runtime.Gameplay.Units.Character;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
@@ -9,7 +8,6 @@ namespace Game.Scripts.Runtime.Installers
 {
     public sealed class PlayerInstaller : MonoInstaller
     {
-        [SerializeField] private PlayerUnit _playerPrefab;
         [SerializeField] private InputActionAsset _playerInputActionAsset;
         [SerializeField] private CameraFollowing _cameraFollowing;
         [Space]

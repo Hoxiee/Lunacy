@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine.States;
+using Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States;
 
-namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine
+namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine
 {
     public sealed class CharacterStateMachine : IDisposable
     {
@@ -15,7 +15,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player.Characters.StateMachine
         
         private bool _initialized;
         
-        internal void Init(CharacterBehaviour character, StateMask states)
+        internal void Init(CharacterUnit character, StateMask states)
         {
             var stateTypes = Assembly
                 .GetExecutingAssembly()
