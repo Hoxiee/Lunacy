@@ -86,10 +86,8 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
             
             if (base.IsServerOnly)
             {
-                name = $"Player [client_id={connection.ClientId.ToString()}]";
+                name = $"Player [id={connection.ClientId.ToString()}]";
             }
-            
-            Name = $"Player {connection.ClientId.ToString()}";
         }
         
         [Client]
@@ -106,9 +104,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
                 SetupWithoutOwner();
             }
             
-            name = string.Format("Player [id={0}, conn={1}]",
-                base.OwnerId.ToString(),
-                base.IsOwner ? "owner" : "remote");
+            name = $"Player [id={base.OwnerId.ToString()}, conn={(base.IsOwner ? "owner" : "remote")}]";
         }
         
         #endregion

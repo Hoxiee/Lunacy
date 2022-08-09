@@ -137,7 +137,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character
             
             if (base.IsServerOnly)
             {
-                name = $"Character \"{Name}\" [id={Id}]";
+                name = $"Character [owner={connection.ClientId.ToString()}, {Id}:{Name}]";
             }
         }
         
@@ -155,7 +155,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character
                 SetupWithoutOwner();
             }
             
-            name = $"Character \"{Name}\" [id={Id}]";
+            name = $"Character [{Id}:{Name}]";
         }
         
         #endregion
