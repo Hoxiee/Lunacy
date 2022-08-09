@@ -33,7 +33,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character
         [field: SerializeField]
         public CharacterBaseStats BaseStats { get; private set; } = new();
 
-        [field: BoxGroup("Info", false), LabelText("Info"), ShowIf("Stats")]
+        [field: BoxGroup("Info", false), LabelText("Info")]
         [field: SyncVar(OnChange = nameof(OnStatsChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
         [field: ShowInInspector, ReadOnly]
         public CharacterStats Stats { get; private set; }
