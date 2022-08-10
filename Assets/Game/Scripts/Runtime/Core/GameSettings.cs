@@ -43,7 +43,7 @@ namespace Lunacy.Core
         #else
         [FoldoutGroup("GRAPHICS")]
         [ShowInInpector, ReadOnly]
-        private Vector2 _resolution;
+        private Vector2Int _resolution;
         #endif
         
         [FoldoutGroup("GRAPHICS")]
@@ -86,7 +86,7 @@ namespace Lunacy.Core
         #region - GRAPHICS
         #if UNITY_STANDALONE
         public event Action<FullScreenMode> DisplayModeUpdated;
-        public event Action<Vector2> ResolutionUpdated;
+        public event Action<Vector2Int> ResolutionUpdated;
         public event Action<bool> VSyncUpdated;
         #endif
         public event Action<int> FPSUpdated;
@@ -192,19 +192,21 @@ namespace Lunacy.Core
         {
             _displayMode = screenMode;
             Screen.fullScreenMode = screenMode;
-
+            
             if (screenMode is FullScreenMode.FullScreenWindow or FullScreenMode.ExclusiveFullScreen)
             {
-                var maxResolution = Screen.resolutions.Last();
-                SetResolution(new Vector2(maxResolution.width, maxResolution.height));
+                var maxResolution = Screen.resolutions.Last(r => r.refreshRate == 60);
+
+                Screen.SetResolution(maxResolution.width, maxResolution.height, DisplayMode);
+                ResolutionUpdated?.Invoke(new Vector2Int(maxResolution.width, maxResolution.height));
             }
             
             DisplayModeUpdated?.Invoke(screenMode);
         }
 
-        public void SetResolution(uint width, uint height)
+        public void SetResolution(int width, int height)
         {
-            SetResolution(new Vector2(width, height));
+            SetResolution(new Vector2Int(width, height));
         }
         
         /// <summary>
@@ -212,16 +214,25 @@ namespace Lunacy.Core
         /// </summary>
         /// <remarks>Available only for UNITY_STANDALONE.</remarks>
         /// <param name="resolution">Resolution in Vector2(width, height)</param>
-        public void SetResolution(Vector2 resolution)
+        public void SetResolution(Vector2Int resolution)
         {
-            foreach (var res in Screen.resolutions)
-            {
-                if (res.width != (int) resolution.x || res.height != (int) resolution.y) continue;
-
-                Screen.SetResolution(res.width, res.height, DisplayMode);
-                ResolutionUpdated?.Invoke(resolution);
-                return;
-            }
+            var res = Screen.resolutions
+                .FirstOrDefault(r => r.width == resolution.x && r.height == resolution.y && r.refreshRate == 60);
+            
+            if (res.width <= 0 || res.height <= 0) return;
+            
+            Screen.SetResolution(res.width, res.height, DisplayMode);
+            ResolutionUpdated?.Invoke(resolution);
+            
+            // foreach (var res in Screen.resolutions)
+            // {
+            //     if (res.width == (int) resolution.x && res.height == (int) resolution.y)
+            //     {
+            //         Screen.SetResolution(res.width, res.height, DisplayMode);
+            //         ResolutionUpdated?.Invoke(resolution);
+            //         return;
+            //     }
+            // }
         }
         
         /// <summary>

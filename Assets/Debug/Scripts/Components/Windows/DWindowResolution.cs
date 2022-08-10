@@ -55,7 +55,7 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
                 {
                     if (Screen.currentResolution.width == resolution.width && Screen.currentResolution.height == resolution.height) return;
                     
-                    _gameSettings.SetResolution((uint) resolution.width, (uint) resolution.height);
+                    _gameSettings.SetResolution(resolution.width, resolution.height);
                     UpdateResolutionInfo();
                 });
             }
