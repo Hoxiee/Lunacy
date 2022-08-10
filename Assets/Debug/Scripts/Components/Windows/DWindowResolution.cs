@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Lunacy.Core;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -10,7 +11,8 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
 {
     public sealed class DWindowResolution : DebugWindow
     {
-        [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
+        [FoldoutGroup("Components")] [SerializeField] private RectTransform _resolutionsContent;
+        [FoldoutGroup("Components")] [SerializeField] private RectTransform _displayModesContent;
         [FoldoutGroup("Components")] [SerializeField] private TextMeshProUGUI _infoText;
         [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
 
@@ -24,27 +26,34 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
         
         protected override void Init()
         {
-            ManualButtonsUpdate();
+            ManualResolutionButtonsUpdate();
+            ManualDisplayModeButtonsUpdate();
         }
         
-        public void ManualButtonsUpdate()
+        public void ManualResolutionButtonsUpdate()
         {
-            DestroyButtons();
-            InstantiateButtons();
+            DestroyResolutionButtons();
+            InstantiateResolutionButtons();
+        }
+
+        public void ManualDisplayModeButtonsUpdate()
+        {
+            DestroyDisplayModeButtons();
+            InstantiateDisplayModeButtons();
         }
         
         private void UpdateResolutionInfo()
         {
             _infoText.SetText(
                 "RESOLUTION " + 
-                $"<color=orange>{Screen.currentResolution.width}x{Screen.currentResolution.height}</color>");
+                $"<color=orange>{Screen.currentResolution.width.ToString()}x{Screen.currentResolution.height.ToString()}</color>");
         }
         
-        private void InstantiateButtons()
+        private void InstantiateResolutionButtons()
         {
             foreach (var resolution in Screen.resolutions.Where(res => res.refreshRate == 60).Reverse())
             {
-                var resolutionButton = Instantiate(_buttonPrefab, _content);
+                var resolutionButton = Instantiate(_buttonPrefab, _resolutionsContent);
                 resolutionButton.gameObject.SetActive(true);
                 
                 var tmp = resolutionButton.GetComponentInChildren<TextMeshProUGUI>();
@@ -61,9 +70,41 @@ namespace LunacyDebug.Debug.Scripts.Components.Windows
             }
         }
         
-        private void DestroyButtons()
+        private void InstantiateDisplayModeButtons()
         {
-            var buttons = _content.GetComponentsInChildren<Button>();
+            foreach (var screenMode in Enum.GetValues(typeof(FullScreenMode)))
+            {
+                var screenModeButton = Instantiate(_buttonPrefab, _displayModesContent);
+                screenModeButton.gameObject.SetActive(true);
+                
+                var tmp = screenModeButton.GetComponentInChildren<TextMeshProUGUI>();
+                tmp.color = Color.white;
+                tmp.SetText($"{Enum.GetName(typeof(FullScreenMode), screenMode)}");
+                
+                screenModeButton.onClick.AddListener(() =>
+                {
+                    if (Enum.GetName(typeof(FullScreenMode), screenMode) == Screen.fullScreenMode.ToString()) return;
+                    
+                    _gameSettings.SetDisplayMode((FullScreenMode) screenMode);
+                });
+            }
+        }
+        
+        private void DestroyResolutionButtons()
+        {
+            var buttons = _resolutionsContent.GetComponentsInChildren<Button>();
+
+            if (buttons == null) return;
+
+            foreach (var button in buttons)
+            {
+                Destroy(button.gameObject);
+            }
+        }
+        
+        private void DestroyDisplayModeButtons()
+        {
+            var buttons = _displayModesContent.GetComponentsInChildren<Button>();
 
             if (buttons == null) return;
 
