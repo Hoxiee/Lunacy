@@ -5,6 +5,7 @@ using System.Linq;
 using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
+using Game.Scripts.Runtime.Core.Extensions;
 using Game.Scripts.Runtime.Gameplay.Camera;
 using Game.Scripts.Runtime.Gameplay.Units.Character;
 using Game.Scripts.Runtime.UI.Menus.Character;
@@ -67,7 +68,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         private void Awake()
         {
-            FindObjectOfType<SceneContext>().Container.InjectGameObject(gameObject);
+            this.SelfInject();
         }
         
         private void OnDestroy()
@@ -274,8 +275,8 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         #endregion
         
-        #region Setupэ
-
+        #region Setup
+        
         [Client(RequireOwnership = true)]
         private void SetupWithOwner()
         {

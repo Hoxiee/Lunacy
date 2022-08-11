@@ -195,22 +195,32 @@ MonoBehaviour:
   <Id>k__BackingField: new_test_id
   <Name>k__BackingField: Mia
   <BaseStats>k__BackingField:
-    <AvailableStates>k__BackingField: 0
-    <Hp>k__BackingField: 10
-    <Def>k__BackingField: 10
-    <Stamina>k__BackingField: 10
-    <DefRegen>k__BackingField: 2
-    <StaminaRegen>k__BackingField: 2
-    <Speed>k__BackingField: 1
-    <Dash>k__BackingField: 1
-    <DashDuration>k__BackingField: 0.2
-    <DashLength>k__BackingField: 4
-    <DashEase>k__BackingField: 0
-    <DashCooldown>k__BackingField: 0.5
-    <Obtaining>k__BackingField: 1
-    <Cost>k__BackingField: 0
-    <Chance>k__BackingField: 0
-    <Materials>k__BackingField: []
+    <Data>k__BackingField:
+      <AvailableStates>k__BackingField: 63
+      <Hp>k__BackingField: 1
+      <Def>k__BackingField: 0
+      <Stamina>k__BackingField: 0
+      <DefRegen>k__BackingField: 0
+      <StaminaRegen>k__BackingField: 0
+      <HpRegen>k__BackingField: 0
+    <Attack>k__BackingField:
+      <Damage>k__BackingField: 0
+      <Critical>k__BackingField:
+        <Modifier>k__BackingField: 0
+        <Chance>k__BackingField: 0
+    <Movement>k__BackingField:
+      <Speed>k__BackingField: 0
+      <Dash>k__BackingField:
+        <Type>k__BackingField: 0
+        <Duration>k__BackingField: 0.2
+        <Length>k__BackingField: 0
+        <Ease>k__BackingField: 0
+        <Cooldown>k__BackingField: 0
+    <Obtaining>k__BackingField:
+      <Type>k__BackingField: 0
+      <Cost>k__BackingField: 0
+      <Chance>k__BackingField: 0
+      <Materials>k__BackingField: []
     <Visual>k__BackingField:
       <EmitTrailIf>k__BackingField: 1
       <UsePostProcessingInDash>k__BackingField: 0

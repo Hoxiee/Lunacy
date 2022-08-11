@@ -2,6 +2,7 @@
 using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
+using Game.Scripts.Runtime.Core.Extensions;
 using Game.Scripts.Runtime.Core.Systems.ModuleResolver;
 using Game.Scripts.Runtime.Core.Systems.PostProcessor;
 using Game.Scripts.Runtime.Gameplay.Units.Character.Data;
@@ -92,8 +93,9 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character
         
         private void Awake()
         {
-            FindObjectOfType<SceneContext>().Container.InjectGameObject(gameObject);
-
+            // FindObjectOfType<SceneContext>().Container.InjectGameObject(gameObject);
+            this.SelfInject();
+            
             Id = Id.ToLower();
 
             if (!Animator)
@@ -105,7 +107,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character
             
             ModuleResolver.FetchFromChildren(gameObject);
         }
-        
+
         private void OnDestroy()
         {
             _stateMachine.Dispose();
