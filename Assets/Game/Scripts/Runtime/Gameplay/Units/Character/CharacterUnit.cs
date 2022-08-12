@@ -93,7 +93,6 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character
         
         private void Awake()
         {
-            // FindObjectOfType<SceneContext>().Container.InjectGameObject(gameObject);
             this.SelfInject();
             
             Id = Id.ToLower();
