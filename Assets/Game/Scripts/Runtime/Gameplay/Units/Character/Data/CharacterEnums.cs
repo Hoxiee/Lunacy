@@ -5,8 +5,8 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
     public enum DashType : byte
     {
         None,
-        Default,
-        Fantom,
+        Dash,
+        Blink,
     }
     
     public enum ObtainingType : byte

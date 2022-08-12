@@ -184,11 +184,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9efa29d24e9b7348bc7a2986765c827, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <AnimationSpeed>k__BackingField: 1
-  <AnimationFramerate>k__BackingField: 6
+  <Speed>k__BackingField: 1
+  <Framerate>k__BackingField: 10
   <Animations>k__BackingField:
   - {fileID: 11400000, guid: ab1072beb805bc24d9eab55a07e6126d, type: 2}
   - {fileID: 11400000, guid: 696ec1de5ae70b54f8ae8d2294e420db, type: 2}
+  - {fileID: 11400000, guid: 8b8d0c2764833ae4589d87fb9e893242, type: 2}
+  - {fileID: 11400000, guid: 2832900815ac1474f8b5ec76d103bc47, type: 2}
+  - {fileID: 11400000, guid: 80a4617a004fa3a429c09ecd8fa3ad8c, type: 2}
+  - {fileID: 11400000, guid: 1f2ec6ad9f2a7d944bdcf0cc6d683503, type: 2}
+  - {fileID: 11400000, guid: 46e1c885a8c491b4eb49c1cfb96e2fc1, type: 2}
 --- !u!114 &999078059675974237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -296,8 +301,9 @@ MonoBehaviour:
       <Speed>k__BackingField: 1
       <Dash>k__BackingField:
         <Type>k__BackingField: 2
-        <Duration>k__BackingField: 0.2
-        <Length>k__BackingField: 4
+        <Fantom>k__BackingField: 1
+        <Duration>k__BackingField: 1
+        <Length>k__BackingField: 6
         <Ease>k__BackingField: 0
         <Cooldown>k__BackingField: 0.2
     <Obtaining>k__BackingField:
@@ -307,7 +313,7 @@ MonoBehaviour:
       <Materials>k__BackingField: []
     <Visual>k__BackingField:
       <EmitTrailIf>k__BackingField: 2
-      <UsePostProcessingInDash>k__BackingField: 1
+      <UsePostProcessEffects>k__BackingField: 0
       <DashPostProcessingCurve>k__BackingField:
         serializedVersion: 2
         m_Curve:
@@ -377,7 +383,7 @@ MonoBehaviour:
   _isGlobal: 0
   _disableOnDespawn: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: -1
+  <PrefabId>k__BackingField: 7
   _scenePathHash: 0
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 17644842854874058729

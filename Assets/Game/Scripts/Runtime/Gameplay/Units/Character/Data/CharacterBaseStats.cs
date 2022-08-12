@@ -90,8 +90,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
             {
                 [field: SerializeField]
                 public DashType Type { get; private set; }
-                
+
                 [field: TitleGroup("Dash Config", BoldTitle = true, HorizontalLine = true, Alignment = TitleAlignments.Centered)]
+                [field: HideIf("@Type == DashType.None")]
+                [field: SerializeField]
+                public bool Fantom { get; private set; }
+                
+                [field: TitleGroup("Dash Config")]
                 [field: HideIf("@Type == DashType.None")]
                 [field: SerializeField, Range(0.1f, 10)]
                 public float Duration { get; private set; } = 0.2f;
@@ -102,7 +107,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
                 public float Length { get; private set; }
                 
                 [field: TitleGroup("Dash Config")]
-                [field: HideIf("@Type == DashType.None")]
+                [field: HideIf("@Type == DashType.None || Type == DashType.Blink")]
                 [field: SerializeField]
                 public Ease Ease { get; private set; }
                 
@@ -152,7 +157,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
             public TrailCondition EmitTrailIf { get; private set; }
         
             [field: SerializeField]
-            public bool UsePostProcessingInDash { get; private set; }
+            public bool UsePostProcessEffects { get; private set; }
 
             [field: SerializeField, ShowIf("UsePostProcessingInDash")]
             public AnimationCurve DashPostProcessingCurve { get; private set; }

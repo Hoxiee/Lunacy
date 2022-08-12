@@ -11,30 +11,21 @@ namespace Kato.PxAnimator
     [DisallowMultipleComponent]
     public abstract class PxAnimator : MonoBehaviour
     {
-        #region Inspector Odin
+        #region Serialized Odin
         
         #if ODIN_INSPECTOR
-        #region Foldout Group -> GENERAL
         
         [field: FoldoutGroup("GENERAL")]
         [field: SerializeField]
-        public float AnimationSpeed { get; private set; } = 1f;
-
+        public float Speed { get; private set; } = 1f;
+        
         [field: FoldoutGroup("GENERAL")]
         [field: SerializeField]
-        public int AnimationFramerate { get; private set; } = 10;
-
-        #endregion
-
-        #region Foldout Group -> ANIMATION
-
-        [field: FoldoutGroup("ANIMATION"), InlineEditor(InlineEditorObjectFieldModes.Foldout)]
+        public int Framerate { get; private set; } = 10;
+        
+        [field: FoldoutGroup("GENERAL"), InlineEditor(InlineEditorObjectFieldModes.Foldout)]
         [field: SerializeField]
         public List<PxAnimation> Animations { get; private set; } = new();
-
-        #endregion
-        
-        #region Foldout Group -> INFO
 
         [field: Title("Animation")]
         [field: FoldoutGroup("INFO")]
@@ -50,7 +41,7 @@ namespace Kato.PxAnimator
         [field: Title("Metadata")]
         [field: FoldoutGroup("INFO")]
         [field: ShowInInspector, ReadOnly]
-        public bool AnimationIsPlaying { get; private set; }
+        public bool IsPlaying { get; private set; }
         
         [field: FoldoutGroup("INFO")]
         [field: ShowInInspector, ReadOnly]
@@ -65,27 +56,20 @@ namespace Kato.PxAnimator
         [field: ShowInInspector, ReadOnly]
         public int NextFrame { get; private set; }
         
-        #endregion
         #endif
         
         #endregion
         
-        #region Inspector Unity
+        #region Serialized Unity
         
         #if !ODIN_INSPECTOR
-
-        #region Group -> GENERAL
         
         [field: Header("GENERAL")]
         [field: SerializeField]
-        public float AnimationSpeed { get; private set; } = 1f;
+        public float Speed { get; private set; } = 1f;
         
         [field: SerializeField]
-        public int AnimationFramerate { get; private set; } = 10;
-        
-        #endregion
-        
-        #region Group -> ANIMATION
+        public int Framerate { get; private set; } = 10;
         
         [field: Header("ANIMATION")]
         [field: SerializeField]
@@ -107,8 +91,6 @@ namespace Kato.PxAnimator
         
         [field: SerializeField]
         public int NextFrame { get; private set; }
-
-        #endregion
         
         private int _currentAnimationFrames;
         #endif
@@ -133,24 +115,30 @@ namespace Kato.PxAnimator
 
         protected virtual void OnEnable()
         {
-            if (CurrentAnimation == null) return;
+            if (!CurrentAnimation) return;
 
             ContinueAnimation();
         }
 
         protected virtual void OnDisable()
         {
-            if (CurrentAnimation == null) return;
+            if (!CurrentAnimation) return;
 
             StopAnimation();
         }
-
+        
         public PxAnimation GetAnimationByName(string animationName)
         {
             return Animations.Find(a =>
                 string.Equals(a.Name, animationName, StringComparison.CurrentCultureIgnoreCase));
         }
-
+        
+        public float GetAnimationDuration()
+        {
+            // ReSharper disable once PossibleLossOfFraction
+            return CurrentAnimation.Clips.Length / Framerate / Speed;
+        }
+        
         public void AddAnimation(PxAnimation anim)
         {
             if (GetAnimationByName(anim.Name))
@@ -167,7 +155,7 @@ namespace Kato.PxAnimator
 
         public void SetAnimationSpeed(float speed)
         {
-            AnimationSpeed = speed;
+            Speed = speed;
 
             CancelInvoke(nameof(UpdateFrame));
             ContinueAnimation();
@@ -175,7 +163,9 @@ namespace Kato.PxAnimator
 
         public void ResetAnimationSpeed()
         {
-            SetAnimationSpeed(1f);
+            Speed = 1f;
+
+            CancelInvoke(nameof(UpdateFrame));
         }
 
         protected void ResetAnimation()
@@ -191,7 +181,7 @@ namespace Kato.PxAnimator
         {
             var anim = GetAnimationByName(animationName);
 
-            if (anim != null && anim.Clips.Length > 0)
+            if (anim && anim.Clips.Length > 0)
             {
                 CurrentAnimation = anim;
                 CurrentFrame = -1;
@@ -209,7 +199,7 @@ namespace Kato.PxAnimator
                 return true;
             }
 
-            #if SCRIPT_DEBUG
+            #if UNITY_DEBUG
             Debug.LogWarning($"[PX ANIMATOR] Animation \"{animationName}\" not found");
             #endif
 
@@ -218,7 +208,7 @@ namespace Kato.PxAnimator
 
         public bool StartAnimation(string animationName, bool repeated = true, bool silent = false)
         {
-            if (SetAnimationByName(animationName, repeated) == false) return false;
+            if (!SetAnimationByName(animationName, repeated)) return false;
             ContinueAnimation(true);
 
             if (!silent) AnimationStarted?.Invoke(CurrentAnimation);
@@ -228,7 +218,7 @@ namespace Kato.PxAnimator
 
         public void ContinueAnimation(bool silent = false)
         {
-            if (CurrentAnimation == null)
+            if (!CurrentAnimation)
             {
                 #if SCRIPT_DEBUG
                 Debug.LogWarning($"[PX ANIMATOR] Current animation is null");
@@ -237,9 +227,9 @@ namespace Kato.PxAnimator
                 return;
             }
 
-            InvokeRepeating(nameof(UpdateFrame), 0, 1.0f / AnimationFramerate / AnimationSpeed);
+            InvokeRepeating(nameof(UpdateFrame), 0, 1.0f / Framerate / (Speed * CurrentAnimation.SpeedModifier));
 
-            AnimationIsPlaying = true;
+            IsPlaying = true;
 
             if (!silent) AnimationContinued?.Invoke(CurrentAnimation);
         }
@@ -256,7 +246,7 @@ namespace Kato.PxAnimator
                 ResetAnimationSpeed();
             }
 
-            AnimationIsPlaying = false;
+            IsPlaying = false;
 
             if (!silent) AnimationStopped?.Invoke(CurrentAnimation);
         }
@@ -265,26 +255,21 @@ namespace Kato.PxAnimator
         {
             CancelInvoke(nameof(UpdateFrame));
 
-            AnimationIsPlaying = false;
+            IsPlaying = false;
 
             if (!silent) AnimationPaused?.Invoke(CurrentAnimation);
         }
 
         protected void UpdateFrame()
         {
-            if (IncreaseFrame() == false) return;
+            if (!IncreaseFrame()) return;
 
-            // RenderFrame(
-            //     CurrentAnimation.Clips[CurrentFrame].Sprite,
-            //     CurrentAnimation.Clips[CurrentFrame].Offset,
-            //     CurrentAnimation.Clips[CurrentFrame].Size);
-            
             RenderFrame(CurrentAnimation.Clips[CurrentFrame]);
 
             if (CurrentFrame != NextFrame) return;
 
             CancelInvoke(nameof(UpdateFrame));
-            AnimationIsPlaying = false;
+            IsPlaying = false;
             CurrentFrame = -1;
             NextFrame = 0;
             AnimationFinished?.Invoke();

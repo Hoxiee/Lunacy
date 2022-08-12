@@ -15,7 +15,7 @@ namespace Game.Scripts.Runtime.Core.Network.Serializers
             writer.WriteSingle(value.DefRegen);
             writer.WriteSingle(value.StaminaRegen);
 
-            writer.WriteSingle(value.CooldownBetweenDash);
+            writer.WriteSingle(value.DashCooldown);
         }
 
         public static CharacterStats ReadCharacterStats(this Reader reader)

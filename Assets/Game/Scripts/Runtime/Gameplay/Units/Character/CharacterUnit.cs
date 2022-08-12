@@ -21,36 +21,36 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character
     public sealed class CharacterUnit : Unit
     {
         #region Serialized
-
+        
         [field: BoxGroup("General")]
         [field: SerializeField]
         public string Id { get; private set; } = string.Empty;
-
+        
         [field: BoxGroup("General")]
         [field: SerializeField]
         public string Name { get; private set; } = string.Empty;
-
+        
         [field: BoxGroup("Stats", false), LabelText("Stats")]
         [field: SerializeField]
         public CharacterBaseStats BaseStats { get; private set; } = new();
-
+        
         [field: BoxGroup("Info", false), LabelText("Info")]
         [field: SyncVar(OnChange = nameof(OnStatsChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
-        [field: ShowInInspector, ReadOnly]
+        [field: ShowInInspector, ReadOnly, HideInEditorMode]
         public CharacterStats Stats { get; private set; }
-
+        
         [field: FoldoutGroup("References"), Required]
         [field: SerializeField]
         internal Transform Container { get; private set; } = null;
-
+        
         [field: FoldoutGroup("References"), Required]
         [field: SerializeField]
         internal PxAnimator Animator { get; private set; } = null;
-
+        
         [field: FoldoutGroup("References"), Required]
         [field: SerializeField]
         internal Collider2D Collider { get; private set; } = null;
-
+        
         [field: FoldoutGroup("References"), Required]
         [field: SerializeField]
         internal Rigidbody2D Rigidbody { get; private set; } = null;
@@ -70,10 +70,10 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character
         internal bool HasDash => BaseStats.Movement.Dash.Type != DashType.None;
         internal bool IsAlive => Stats.Hp > 0;
         internal bool IsDead => Stats.Hp <= 0;
-        internal bool CanDash => HasDash && Stats.Stamina > 0 && Stats.CooldownBetweenDash <= 0;
+        internal bool CanDash => HasDash && Stats.Stamina > 0 && Stats.DashCooldown <= 0;
         
         private readonly CharacterStateMachine _stateMachine = new();
-
+        
         [SyncVar(OnChange = nameof(OnStateChanged), ReadPermissions = ReadPermission.ExcludeOwner)]
         private Type _currentState = typeof(StandingState);
         

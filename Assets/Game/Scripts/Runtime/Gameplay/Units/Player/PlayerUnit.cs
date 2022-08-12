@@ -20,7 +20,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
     public sealed class PlayerUnit : Unit
     {
         #region Serialized
-
+        
         [field: SyncVar(OnChange = nameof(OnNameChanged))]
         [field: SerializeField]
         public string Name { get; private set; }

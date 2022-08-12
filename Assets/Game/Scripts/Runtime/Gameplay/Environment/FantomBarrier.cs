@@ -51,9 +51,9 @@ namespace Game.Scripts.Runtime.Gameplay.Environment
             }
         }
 
-        public void ActivateBarrierForTarget(Collider2D target)
+        public void ActivateBarrierForTarget(Collider2D target, bool fade)
         {
-            if (_fadeAfterDeactivating)
+            if (fade && _fadeAfterDeactivating)
             {
                 _spriteRenderer.DOFade(_cachedSpriteColor.a, FadeDuration);
             }
@@ -61,9 +61,9 @@ namespace Game.Scripts.Runtime.Gameplay.Environment
             Physics2D.IgnoreCollision(target, _collider, false);
         }
 
-        public void DeactivateBarrierForTarget(Collider2D target)
+        public void DeactivateBarrierForTarget(Collider2D target, bool fade)
         {
-            if (_fadeAfterDeactivating)
+            if (fade && _fadeAfterDeactivating)
             {
                 _spriteRenderer.DOFade(_cachedSpriteColor.a / 2, FadeDuration);
             }

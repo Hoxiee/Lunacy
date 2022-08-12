@@ -13,14 +13,11 @@ namespace Kato.PxAnimator
         public string Name { get; private set; }
 
         [field: SerializeField]
+        public float SpeedModifier { get; private set; } = 1f;
+
+        [field: SerializeField]
         [field: InlineEditor(InlineEditorModes.LargePreview)]
         public Sprite[] Clips { get; private set; }
-
-        public PxAnimation(string name, Sprite[] clips)
-        {
-            Name = name;
-            Clips = clips;
-        }
 
         [Serializable]
         public struct Clip

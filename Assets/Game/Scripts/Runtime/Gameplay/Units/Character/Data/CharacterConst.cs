@@ -4,6 +4,8 @@
     {
         public readonly struct Animations
         {
+            public const string BlinkBegin = "blink_begin";
+            public const string BlinkEnd = "blink_end";
             public const string Dash = "dash";
             public const string Death = "death";
             public const string Idle = "idle";

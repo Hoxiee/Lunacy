@@ -34,7 +34,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
         [Title("Cooldowns", Bold = true, HorizontalLine = true, TitleAlignment = TitleAlignments.Centered)]
         
         [ShowInInspector, ReadOnly, LabelText("Between Dash")]
-        internal float CooldownBetweenDash { get; set; }
+        internal float DashCooldown { get; set; }
 
         [Title("Other", Bold = true, HorizontalLine = true, TitleAlignment = TitleAlignments.Centered)]
         
@@ -45,7 +45,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
         {
         }
         
-        public CharacterStats(ushort hp, ushort def, ushort stamina, float hpRegen, float defRegen, float staminaRegen, float cooldownBetweenDash)
+        public CharacterStats(ushort hp, ushort def, ushort stamina, float hpRegen, float defRegen, float staminaRegen, float dashCooldown)
         {
             Hp = hp;
             Def = def;
@@ -53,7 +53,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
             HpRegen = hpRegen;
             DefRegen = defRegen;
             StaminaRegen = staminaRegen;
-            CooldownBetweenDash = cooldownBetweenDash;
+            DashCooldown = dashCooldown;
         }
         
         public CharacterStats(CharacterBaseStats baseStats)
@@ -64,7 +64,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
             HpRegen = baseStats.Data.HpRegen;
             DefRegen = baseStats.Data.DefRegen;
             StaminaRegen = baseStats.Data.StaminaRegen;
-            CooldownBetweenDash = 0;
+            DashCooldown = 0;
         }
         
         internal void ApplyDamage(ushort count)
