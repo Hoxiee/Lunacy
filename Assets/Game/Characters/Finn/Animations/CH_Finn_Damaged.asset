@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 969178ca4f099484dbc4e6b9bfdcb048, type: 3}
   m_Name: CH_Finn_Damaged
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: death
+  <Name>k__BackingField: damaged
+  <SpeedModifier>k__BackingField: 1
   <Clips>k__BackingField:
-  - {fileID: 1993593899, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
-  - {fileID: 1005572872, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
-  - {fileID: 1285184256, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
+  - {fileID: 963382028, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}

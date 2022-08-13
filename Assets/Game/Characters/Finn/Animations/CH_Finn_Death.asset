@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: CH_Finn_Death
   m_EditorClassIdentifier: 
   <Name>k__BackingField: death
+  <SpeedModifier>k__BackingField: 1
   <Clips>k__BackingField:
+  - {fileID: -779380867, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
+  - {fileID: -1171335510, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
+  - {fileID: 2029502353, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
   - {fileID: 1993593899, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
   - {fileID: 1005572872, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
   - {fileID: 1285184256, guid: 0cc59ccd1cfab9749b058ba0e64bf078, type: 3}
