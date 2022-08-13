@@ -15,44 +15,44 @@ namespace Kato.PxAnimator
         
         #if ODIN_INSPECTOR
         
-        [field: FoldoutGroup("GENERAL")]
+        [field: FoldoutGroup("General")]
         [field: SerializeField]
         public float Speed { get; private set; } = 1f;
         
-        [field: FoldoutGroup("GENERAL")]
+        [field: FoldoutGroup("General")]
         [field: SerializeField]
         public int Framerate { get; private set; } = 10;
         
-        [field: FoldoutGroup("GENERAL"), InlineEditor(InlineEditorObjectFieldModes.Foldout)]
+        [field: FoldoutGroup("General"), InlineEditor(InlineEditorObjectFieldModes.Foldout)]
         [field: SerializeField]
         public List<PxAnimation> Animations { get; private set; } = new();
 
         [field: Title("Animation")]
-        [field: FoldoutGroup("INFO")]
+        [field: FoldoutGroup("Info")]
         [field: ShowInInspector, ReadOnly]
         public PxAnimation CurrentAnimation { get; private set; }
         
         #if UNITY_EDITOR
-        [field: FoldoutGroup("INFO"), ShowIf("@CurrentAnimation != null")]
+        [field: FoldoutGroup("Info"), ShowIf("@CurrentAnimation != null")]
         [field: ShowInInspector, ReadOnly]
         private int _currentAnimationFrames;
         #endif
 
         [field: Title("Metadata")]
-        [field: FoldoutGroup("INFO")]
+        [field: FoldoutGroup("Info")]
         [field: ShowInInspector, ReadOnly]
         public bool IsPlaying { get; private set; }
         
-        [field: FoldoutGroup("INFO")]
+        [field: FoldoutGroup("Info")]
         [field: ShowInInspector, ReadOnly]
         private bool _isRepeated;
 
         [field: Title("Frames")]
-        [field: FoldoutGroup("INFO")]
+        [field: FoldoutGroup("Info")]
         [field: ShowInInspector, ReadOnly]
         public int CurrentFrame { get; private set; } = -1;
         
-        [field: FoldoutGroup("INFO")]
+        [field: FoldoutGroup("Info")]
         [field: ShowInInspector, ReadOnly]
         public int NextFrame { get; private set; }
         
@@ -80,7 +80,7 @@ namespace Kato.PxAnimator
         
         [field: Space]
         [field: SerializeField]
-        public bool AnimationIsPlaying { get; private set; }
+        public bool IsPlaying { get; private set; }
         
         [field: SerializeField]
         private bool _isRepeated;
@@ -91,8 +91,6 @@ namespace Kato.PxAnimator
         
         [field: SerializeField]
         public int NextFrame { get; private set; }
-        
-        private int _currentAnimationFrames;
         #endif
         
         #endregion
