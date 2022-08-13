@@ -301,7 +301,7 @@ MonoBehaviour:
       <Dash>k__BackingField:
         <Type>k__BackingField: 2
         <Fantom>k__BackingField: 1
-        <Duration>k__BackingField: 0.4
+        <Duration>k__BackingField: 0.2
         <Length>k__BackingField: 4
         <Ease>k__BackingField: 0
         <Cooldown>k__BackingField: 0.2
@@ -312,7 +312,7 @@ MonoBehaviour:
       <Materials>k__BackingField: []
     <Visual>k__BackingField:
       <EmitTrailIf>k__BackingField: 2
-      <UsePostProcessEffects>k__BackingField: 0
+      <UsePostProcessEffects>k__BackingField: 1
       <DashPostProcessingCurve>k__BackingField:
         serializedVersion: 2
         m_Curve:

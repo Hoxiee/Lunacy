@@ -8,12 +8,14 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
     public sealed class WalkingState : CharacterState
     {
         private byte _waitInputCounter;
+
+        private bool _hasTrail;
         
         private readonly TrailCharacterModule _characterTrail;
         
-        private Vector2 VelocityInput => Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
-
         private const float SpeedModifier = 10f;
+
+        private Vector2 VelocityInput => Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
 
         public WalkingState(CharacterUnit character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
@@ -22,14 +24,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
 
         internal override void Enter()
         {
+            CheckFlags();
+            
             Character.Animator.StartAnimation(CharacterConst.Animations.Walk);
 
             if (Character.IsClient)
             {
-                if (Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Walking))
-                {
-                    _characterTrail.DisableTrail();
-                }
+                Enter_StartTrailIfEnabled();
             }
 
             if (Character.IsOwner)
@@ -47,10 +48,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
 
             if (Character.IsClient)
             {
-                if (Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Walking))
-                {
-                    _characterTrail.DisableTrail();
-                }
+                Exit_StopTrailIfEnabled();
             }
 
             if (Character.IsOwner)
@@ -70,6 +68,11 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
                 Move(input);
                 SwitchStateIfStanding(input);
             }
+        }
+
+        private void CheckFlags()
+        {
+            _hasTrail = Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Walking);
         }
 
         private void OnDash(InputAction.CallbackContext context)
@@ -120,6 +123,22 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
             if (_waitInputCounter >= 5)
             {
                 Character.ChangeState<StandingState>();
+            }
+        }
+
+        private void Enter_StartTrailIfEnabled()
+        {
+            if (_hasTrail)
+            {
+                _characterTrail.EnableTrail();
+            }
+        }
+
+        private void Exit_StopTrailIfEnabled()
+        {
+            if (_hasTrail)
+            {
+                _characterTrail.DisableTrail();
             }
         }
 

@@ -13,14 +13,11 @@ namespace Game.Scripts.Runtime.Gameplay.Environment
         private Collider2D _collider;
 
         private Color _cachedSpriteColor;
-
-        private const string LayerName = "FantomBarrier";
+        
         private const float FadeDuration = 0.125f;
 
         private void Awake()
         {
-            gameObject.layer = LayerMask.NameToLayer(LayerName);
-
             _spriteRenderer = GetComponent<SpriteRenderer>();
             _rigidbody = GetComponent<Rigidbody2D>();
             _collider = GetComponent<Collider2D>();

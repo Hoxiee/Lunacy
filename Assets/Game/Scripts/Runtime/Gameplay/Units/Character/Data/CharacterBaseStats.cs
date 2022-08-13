@@ -159,7 +159,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
             [field: SerializeField]
             public bool UsePostProcessEffects { get; private set; }
 
-            [field: SerializeField, ShowIf("UsePostProcessingInDash")]
+            [field: SerializeField, ShowIf(nameof(UsePostProcessEffects))]
             public AnimationCurve DashPostProcessingCurve { get; private set; }
         }
     }

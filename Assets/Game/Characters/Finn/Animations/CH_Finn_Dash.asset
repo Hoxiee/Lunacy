@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 969178ca4f099484dbc4e6b9bfdcb048, type: 3}
   m_Name: CH_Finn_Dash
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: blink_dash
+  <Name>k__BackingField: dash
+  <SpeedModifier>k__BackingField: 1
   <Clips>k__BackingField:
   - {fileID: -2041253755, guid: 947886f4a3e553d4d929da2505ae3bc0, type: 3}
   - {fileID: 1054254392, guid: 947886f4a3e553d4d929da2505ae3bc0, type: 3}

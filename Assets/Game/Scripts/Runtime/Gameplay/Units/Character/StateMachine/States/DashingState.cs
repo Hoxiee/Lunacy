@@ -13,53 +13,46 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
     {
         private Vector2 _direction;
         
-        private readonly bool _isFantom;
-        private readonly bool _hasTrail;
+        private bool _hasTrail;
         
         private readonly TrailCharacterModule _characterTrail;
         private readonly List<Collider2D> _deactivatedBarriers = new();
         
-        private readonly LayerMask _barrierLayer = LayerMask.GetMask("FantomBarrier");
+        private const string CharacterLayer = "Character";
+        private const string CharacterIntangibleLayer = "Character Intangible";
         
         public DashingState(CharacterUnit character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
             _characterTrail = Character.ModuleResolver.Resolve<TrailCharacterModule>();
-            
-            _hasTrail = Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Dashing);
         }
         
         internal override void Enter()
         {
+            CheckFlags();
+            
             CalculateDirection();
             
-            if (Character.BaseStats.Movement.Dash.Type is DashType.Dash)
+            if (Character.BaseStats.Movement.Dash.Type == DashType.Dash)
             {
                 PerformDash();
+                
+                Enter_DeactivateBarriersIfEnabled();
+                Enter_StartTrailIfEnabled();
 
                 if (Character.IsOwner)
                 {
                     Enter_RunPostProcessingEffectsIfEnabled();
-                    Enter_DeactivateBarriersIfEnabled();
-                    Enter_StartTrailIfEnabled();
-                }
-                else
-                {
-                    Enter_DeactivateBarriersIfEnabled();
-                    Enter_StartTrailIfEnabled();
                 }
             }
-            else if (Character.BaseStats.Movement.Dash.Type is DashType.Blink)
+            else if (Character.BaseStats.Movement.Dash.Type == DashType.Blink)
             {
                 UniTask.Void(PerformBlink);
                 
+                Enter_DeactivateBarriersIfEnabled(false);
+
                 if (Character.IsOwner)
                 {
                     Enter_RunPostProcessingEffectsIfEnabled();
-                    Enter_DeactivateBarriersIfEnabled(false);
-                }
-                else
-                {
-                    Enter_DeactivateBarriersIfEnabled(false);
                 }
             }
         }
@@ -68,16 +61,13 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
         {
             Character.Animator.StopAnimation();
             
-            if (Character.IsOwner)
-            {
-                Exit_ActivateBarriersIfEnabled(Character.BaseStats.Movement.Dash.Type != DashType.Blink);
-                Exit_StopTrailIfEnabled();
-            }
-            else
-            {
-                Exit_ActivateBarriersIfEnabled(Character.BaseStats.Movement.Dash.Type != DashType.Blink);
-                Exit_StopTrailIfEnabled();
-            }
+            Exit_ActivateBarriersIfEnabled(Character.BaseStats.Movement.Dash.Type != DashType.Blink);
+            Exit_StopTrailIfEnabled();
+        }
+        
+        private void CheckFlags()
+        {
+            _hasTrail = Character.BaseStats.Visual.EmitTrailIf.HasFlag(TrailCondition.Dashing);
         }
         
         private void PerformDash()
@@ -91,12 +81,14 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
                 .SetUpdate(UpdateType.Fixed)
                 .SetEase(Character.BaseStats.Movement.Dash.Ease);
 
-            dashTween.onComplete += () => 
+            dashTween.onComplete += ChangeState;
+
+            void ChangeState()
             {
                 if (!Character.IsOwner) return;
                 
                 Character.Rigidbody.velocity = Vector2.zero;
-
+                
                 if (Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0)
                 {
                     Character.ChangeState<WalkingState>();
@@ -105,27 +97,31 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
                 {
                     Character.ChangeState<StandingState>();
                 }
-            };
+            }
         }
 
         private async UniTaskVoid PerformBlink()
         {
             Character.Animator.StartAnimation(CharacterConst.Animations.BlinkBegin, false);
-
+            
             Character.Rigidbody.velocity = Vector2.zero;
+            Character.gameObject.layer = LayerMask.NameToLayer(CharacterIntangibleLayer);
 
             await UniTask.Delay(
                 (int) (Character.BaseStats.Movement.Dash.Duration * 1000),
                 delayTiming: PlayerLoopTiming.FixedUpdate);
-
+            
             Character.Rigidbody.MovePosition(Character.Rigidbody.position + _direction * Character.BaseStats.Movement.Dash.Length);
-
             Character.Animator.StartAnimation(CharacterConst.Animations.BlinkEnd, false);
 
             Character.Animator.AnimationFinished += ChangeState;
 
             void ChangeState()
             {
+                if (!Character.IsOwner) return;
+                
+                Character.gameObject.layer = LayerMask.NameToLayer(CharacterLayer);
+
                 if (Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>().magnitude > 0)
                 {
                     Character.ChangeState<WalkingState>();
@@ -203,7 +199,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
             // ReSharper disable once Unity.PreferNonAllocApi
             var hits = Physics2D.RaycastAll(
                 Character.Collider.transform.position, _direction.normalized,
-                Character.BaseStats.Movement.Dash.Length, _barrierLayer);
+                Character.BaseStats.Movement.Dash.Length);
             
             if (hits.Length == 0) return;
             
