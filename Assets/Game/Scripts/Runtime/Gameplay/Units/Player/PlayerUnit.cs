@@ -39,7 +39,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         
         public event Action<CharacterUnit> CharacterChanged;
         
-        private CharactersHolder _characters;
+        private CharacterHolder _characters;
         private CameraFollowing _camera;
         private InputActionAsset _inputAsset;
         private MenuViewer _menuViewer;
@@ -49,7 +49,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Player
         #region Injectors
         
         [Inject]
-        public void Construct(CharactersHolder characters)
+        public void Construct(CharacterHolder characters)
         {
             _characters = characters;
         }

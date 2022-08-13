@@ -1,5 +1,4 @@
 ﻿using Game.Scripts.Runtime.Gameplay.Camera;
-using Game.Scripts.Runtime.Gameplay.Units.Character;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
@@ -10,13 +9,10 @@ namespace Game.Scripts.Runtime.Installers
     {
         [SerializeField] private InputActionAsset _playerInputActionAsset;
         [SerializeField] private CameraFollowing _cameraFollowing;
-        [Space]
-        [SerializeField] private CharactersHolder _characters;
 
         public override void InstallBindings()
         {
             BindPlayer();
-            BindCharacter();
         }
 
         private void BindPlayer()
@@ -29,14 +25,6 @@ namespace Game.Scripts.Runtime.Installers
             Container
                 .Bind<CameraFollowing>()
                 .FromInstance(_cameraFollowing)
-                .AsSingle();
-        }
-
-        private void BindCharacter()
-        {
-            Container
-                .Bind<CharactersHolder>()
-                .FromScriptableObject(_characters)
                 .AsSingle();
         }
     }

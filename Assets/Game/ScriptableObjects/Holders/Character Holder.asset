@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2536925647fb4bb1b1e3f4c668973aec, type: 3}
-  m_Name: Characters
+  m_Name: Character Holder
   m_EditorClassIdentifier: 
   <AllCharacters>k__BackingField:
   - {fileID: 2908346635560723582, guid: 203425a2fdaa0a34ab36da6d694071a4, type: 3}

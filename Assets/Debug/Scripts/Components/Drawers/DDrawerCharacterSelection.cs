@@ -12,7 +12,7 @@ namespace LunacyDebug.Debug.Scripts.Components.Drawers
 {
     public sealed class DDrawerCharacterSelection : DebugDrawer
     {
-        [FoldoutGroup("General")] [SerializeField] private CharactersHolder _characters;
+        [FoldoutGroup("General")] [SerializeField] private CharacterHolder _characters;
         [FoldoutGroup("Components")] [SerializeField] private RectTransform _content;
         [FoldoutGroup("Components")] [SerializeField] private TabButton _tabPrefab;
         [FoldoutGroup("Components")] [SerializeField] private TMP_InputField _inputField;

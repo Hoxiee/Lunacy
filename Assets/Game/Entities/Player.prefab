@@ -72,8 +72,8 @@ MonoBehaviour:
   _isGlobal: 0
   _disableOnDespawn: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: -1
+  <PrefabId>k__BackingField: 1
   _scenePathHash: 0
   <SceneId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 4698153857986968584
+  <AssetPathHash>k__BackingField: 8163376799856416512
   _sceneNetworkObjects: []

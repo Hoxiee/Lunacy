@@ -15,7 +15,7 @@ namespace Game.Scripts.Runtime.UI.Menus.Character
         [Space]
         [SerializeField] private Button _startButton;
 
-        private CharactersHolder _characters;
+        private CharacterHolder _characters;
         private MenuViewer _menuViewer;
         private PlayerUnit _player;
 
@@ -24,7 +24,7 @@ namespace Game.Scripts.Runtime.UI.Menus.Character
         private readonly List<string> _selectedCharacters = new();
 
         [Inject]
-        public void Construct(MenuViewer menuViewer, CharactersHolder characters)
+        public void Construct(MenuViewer menuViewer, CharacterHolder characters)
         {
             _menuViewer = menuViewer;
             _characters = characters;

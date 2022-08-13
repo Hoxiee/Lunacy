@@ -15,7 +15,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
         
         private const float SpeedModifier = 10f;
 
-        private Vector2 VelocityInput => Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
+        private Vector2 MoveInput => Character.Input.actions[CharacterConst.InputActions.Walk].ReadValue<Vector2>();
 
         public WalkingState(CharacterUnit character, CharacterStateMachine stateMachine) : base(character, stateMachine)
         {
@@ -62,7 +62,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
         {
             if (Character.IsOwner)
             {
-                var input = VelocityInput;
+                var input = MoveInput;
 
                 Flip(input);
                 Move(input);
@@ -79,7 +79,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
         {
             if (!Character.CanDash) return;
             
-            if (VelocityInput.magnitude > 0 && Character.Rigidbody.velocity.magnitude > 0)
+            if (MoveInput.magnitude > 0 && Character.Rigidbody.velocity.magnitude > 0)
             {
                 Character.ChangeState<DashingState>();
             }
@@ -90,28 +90,28 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
             
         }
 
-        private void Flip(Vector2 velocity)
+        private void Flip(Vector2 input)
         {
-            if (velocity.x == 0) return;
+            if (input.x == 0) return;
 
             if (Character.Direction == CharacterUnit.CharacterDirection.Left)
             {
-                if (velocity.x > 0) Character.Flip(CharacterUnit.CharacterDirection.Right);
+                if (input.x > 0) Character.Flip(CharacterUnit.CharacterDirection.Right);
             }
             else
             {
-                if (velocity.x < 0) Character.Flip(CharacterUnit.CharacterDirection.Left);
+                if (input.x < 0) Character.Flip(CharacterUnit.CharacterDirection.Left);
             }
         }
 
-        private void Move(Vector2 velocity)
+        private void Move(Vector2 input)
         {
-            Character.Rigidbody.velocity = velocity * (Character.BaseStats.Movement.Speed * SpeedModifier);
+            Character.Rigidbody.velocity = input * (Character.BaseStats.Movement.Speed * SpeedModifier);
         }
 
-        private void SwitchStateIfStanding(Vector2 velocity)
+        private void SwitchStateIfStanding(Vector2 input)
         {
-            if (velocity.magnitude > 0)
+            if (input.magnitude > 0)
             {
                 if (_waitInputCounter > 0) _waitInputCounter = 0;
                 
@@ -145,7 +145,7 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine.States
         private void Reset()
         {
             _waitInputCounter = 0;
-            Flip(VelocityInput);
+            Flip(MoveInput);
         }
     }
 }

@@ -99,8 +99,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9efa29d24e9b7348bc7a2986765c827, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <AnimationSpeed>k__BackingField: 1
-  <AnimationFramerate>k__BackingField: 6
+  <Speed>k__BackingField: 1
+  <Framerate>k__BackingField: 10
   <Animations>k__BackingField:
   - {fileID: 11400000, guid: c26f1fa275011d643bf46a766695fac8, type: 2}
   - {fileID: 11400000, guid: 9f61efe9150e4a0498307ed6afbf37cf, type: 2}
@@ -195,25 +195,37 @@ MonoBehaviour:
   <Id>k__BackingField: test_id
   <Name>k__BackingField: Semen IVanOvich
   <BaseStats>k__BackingField:
-    <AvailableStates>k__BackingField: 0
-    <Hp>k__BackingField: 5
-    <Def>k__BackingField: 5
-    <Stamina>k__BackingField: 5
-    <DefRegen>k__BackingField: 5
-    <StaminaRegen>k__BackingField: 2
-    <Speed>k__BackingField: 0.8
-    <Dash>k__BackingField: 2
-    <DashDuration>k__BackingField: 0.2
-    <DashLength>k__BackingField: 4
-    <DashEase>k__BackingField: 0
-    <DashCooldown>k__BackingField: 0.5
-    <Obtaining>k__BackingField: 1
-    <Cost>k__BackingField: 10
-    <Chance>k__BackingField: 0.5
-    <Materials>k__BackingField: []
+    <Data>k__BackingField:
+      <AvailableStates>k__BackingField: 63
+      <Hp>k__BackingField: 1
+      <Def>k__BackingField: 0
+      <Stamina>k__BackingField: 0
+      <DefRegen>k__BackingField: 0
+      <StaminaRegen>k__BackingField: 0
+      <HpRegen>k__BackingField: 0
+    <Attack>k__BackingField:
+      <WeaponId>k__BackingField: 
+      <DamageModifier>k__BackingField: 0
+      <Critical>k__BackingField:
+        <Modifier>k__BackingField: 0
+        <Chance>k__BackingField: 0
+    <Movement>k__BackingField:
+      <Speed>k__BackingField: 0.1
+      <Dash>k__BackingField:
+        <Type>k__BackingField: 0
+        <Fantom>k__BackingField: 0
+        <Duration>k__BackingField: 0.2
+        <Length>k__BackingField: 0
+        <Ease>k__BackingField: 0
+        <Cooldown>k__BackingField: 0
+    <Obtaining>k__BackingField:
+      <Type>k__BackingField: 0
+      <Cost>k__BackingField: 0
+      <Chance>k__BackingField: 0
+      <Materials>k__BackingField: []
     <Visual>k__BackingField:
       <EmitTrailIf>k__BackingField: 3
-      <UsePostProcessingInDash>k__BackingField: 1
+      <UsePostProcessEffects>k__BackingField: 0
       <DashPostProcessingCurve>k__BackingField:
         serializedVersion: 2
         m_Curve:
@@ -277,7 +289,7 @@ MonoBehaviour:
   <PrefabId>k__BackingField: -1
   _scenePathHash: 0
   <SceneId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 4925130622345653056
+  <AssetPathHash>k__BackingField: 5914242683853403236
   _sceneNetworkObjects: []
 --- !u!1 &8684878045232572693
 GameObject:

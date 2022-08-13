@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using Game.Scripts.Runtime.Gameplay.Units.Character.StateMachine;
+using Game.Scripts.Runtime.Gameplay.Weapons;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -57,8 +60,14 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
         [Serializable]
         public class StatsAttack
         {
+            #if UNITY_EDITOR
+            [field: ValueDropdown(nameof(Editor_GetAllWeaponIds), ExcludeExistingValuesInList = true)]
+            #endif
+            [field: SerializeField, PropertySpace]
+            public string WeaponId { get; private set; }
+
             [field: SerializeField, Range(0, 999)]
-            public ushort Damage { get; private set; }
+            public float DamageModifier { get; private set; }
             
             [field: BoxGroup("_SCrit", false)]
             [field: SerializeField]
@@ -73,6 +82,32 @@ namespace Game.Scripts.Runtime.Gameplay.Units.Character.Data
                 [field: SerializeField, Range(0f, 1f)]
                 public float Chance { get; private set; }
             }
+            
+            #if UNITY_EDITOR
+            private IEnumerable Editor_GetAllWeaponIds()
+            {
+                var guids = UnityEditor.AssetDatabase.FindAssets("t:WeaponHolder");
+
+                if (guids.Length == 0) return null;
+
+                var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guids[0]);
+                var weapons = UnityEditor.AssetDatabase.LoadAssetAtPath<WeaponHolder>(path).AllWeapons;
+                
+                if (!weapons.Select(w => w.Id).Contains(WeaponId))
+                {
+                    WeaponId = string.Empty;
+                }
+                
+                if (weapons.Count == 0) return null;
+
+                var values = new ValueDropdownList<string>();
+                values.AddRange(weapons.Select(w => new ValueDropdownItem<string>(
+                    $"{w.Id} ({w.GetType().Name.Replace("Weapon", "")})", 
+                    w.Id)));
+
+                return values;
+            }
+            #endif
         }
 
         [Serializable]
