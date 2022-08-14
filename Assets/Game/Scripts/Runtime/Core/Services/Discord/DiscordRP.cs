@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Lunacy.Runtime.Core.Services.Discord
 {
     [DisallowMultipleComponent]
-    public sealed class DiscordRPService : MonoBehaviourService
+    public sealed class DiscordRP : MonoBehaviourService
     {
         [FoldoutGroup("GENERAL"), SerializeField] private string _state;
         [FoldoutGroup("GENERAL"), SerializeField] private string _details;
