@@ -4,7 +4,6 @@ using Zenject;
 
 namespace Lunacy.Runtime.Core.Infrastructure.Game
 {
-    // ReSharper disable once ClassNeverInstantiated.Global
     public sealed class GameRunner : IInitializable
     {
         public BootstrapState BootstrapState { get; private set; }
