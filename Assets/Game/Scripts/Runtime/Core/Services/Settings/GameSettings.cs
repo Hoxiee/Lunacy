@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Lunacy.Runtime.Core.Services.Settings
 {
+    [DisallowMultipleComponent]
     public sealed class GameSettings : MonoBehaviourService
     {
         public static GameSettings Instance { get; private set; }

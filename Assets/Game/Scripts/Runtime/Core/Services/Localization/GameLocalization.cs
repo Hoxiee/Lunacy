@@ -7,55 +7,50 @@ using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using YamlDotNet.Serialization;
-#if ODIN_INSPECTOR
-
-#endif
 
 namespace Lunacy.Runtime.Core.Services.Localization
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Kato/Game/Localization/Game Localization", 36)]
     public sealed class GameLocalization : MonoBehaviourService
     {
-        [SerializeField] private bool _enabled = true;
-        [SerializeField] private bool _loadFromPlayerPrefs = true;
-        [Space]
-        [SerializeField] private string _defaultLanguage = "en";
-        [SerializeField] private Language _currentLanguage;
-
+        [BoxGroup("Config")]
+        [SerializeField]
+        private bool _enabled = true;
+        
+        [BoxGroup("Config")]
+        [SerializeField]
+        private bool _loadFromPlayerPrefs = true;
+        
+        [field: BoxGroup("Language")]
+        [field: SerializeField]
+        public string DefaultLanguage { get; private set; } = "en";
+        
+        [field: BoxGroup("Language")]
+        [field: SerializeField]
+        public Language CurrentLanguage { get; private set; }
+        
+        [ShowInInspector, HideInEditorMode]
         public List<Language> Languages { get; } = new();
-
-        public string DefaultLanguage => _defaultLanguage;
-        public Language CurrentLanguage
-        {
-            get => _currentLanguage;
-            private set => _currentLanguage = value;
-        }
-
-        public Action LanguageUpdated;
-
+        
+        public event Action LanguageUpdated;
+        
         private void Awake()
         {
             if (_enabled == false) return;
 
             LoadLanguages(false);
 
-            string language;
-            if (_loadFromPlayerPrefs)
-            {
-                language = PlayerPrefs.GetString("language", DefaultLanguage);
-                
-                if (string.IsNullOrEmpty(Languages.Find(lang => lang.Code == language).Code))
-                {
-                    #if UNITY_DEBUG
-                    Debug.LogError($"[LOCALIZATION] Language \"{language}\" not found");
-                    #endif
+            var language = _loadFromPlayerPrefs
+                ? PlayerPrefs.GetString("language", DefaultLanguage)
+                : DefaultLanguage;
 
-                    language = DefaultLanguage;
-                }
-            }
-            else
+            if (!string.IsNullOrEmpty(language) && 
+                string.IsNullOrEmpty(Languages.Find(lang => lang.Code == language).Code))
             {
+                #if UNITY_DEBUG
+                Debug.LogError($"[LOCALIZATION] Language \"{language}\" not found");
+                #endif
+
                 language = DefaultLanguage;
             }
 

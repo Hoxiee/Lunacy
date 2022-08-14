@@ -30,18 +30,26 @@ namespace Lunacy.Runtime.Core.Services.Discord
         private LobbyManager _lobbyManager;
 
         private Lobby _lobby;
-        
-        private void Start()
+
+        private void Awake()
         {
             _timeStart = DateTimeOffset.Now.ToUnixTimeSeconds();
-
+            
+            OnDiscordStatusUpdated(GameSettings.Instance.DiscordRP);
+        }
+        
+        private void OnEnable()
+        {
             GameSettings.Instance.DiscordRPUpdated += OnDiscordStatusUpdated;
+        }
+
+        private void OnDisable()
+        {
+            GameSettings.Instance.DiscordRPUpdated -= OnDiscordStatusUpdated;
         }
 
         private void OnDestroy()
         {
-            GameSettings.Instance.DiscordRPUpdated -= OnDiscordStatusUpdated;
-
             _discord?.Dispose();
         }
 
@@ -59,7 +67,7 @@ namespace Lunacy.Runtime.Core.Services.Discord
             UpdateActivity();
         }
 
-        private void CreateClient()
+        private void TryCreateClient()
         {
             try
             {
@@ -121,7 +129,7 @@ namespace Lunacy.Runtime.Core.Services.Discord
             }
             catch
             {
-                Invoke(nameof(CreateClient), _discordCheckRate);
+                Invoke(nameof(TryCreateClient), _discordCheckRate);
             }
         }
 
