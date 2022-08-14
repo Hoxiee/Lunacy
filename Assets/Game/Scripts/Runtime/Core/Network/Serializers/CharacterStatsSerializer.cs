@@ -1,7 +1,7 @@
 ﻿using FishNet.Serializing;
-using Game.Scripts.Runtime.Gameplay.Units.Character.Data;
+using Lunacy.Runtime.Gameplay.Entities.Units.Character.Data;
 
-namespace Game.Scripts.Runtime.Core.Network.Serializers
+namespace Lunacy.Runtime.Core.Network.Serializers
 {
     public static class CharacterStatsSerializer
     {

@@ -1,7 +1,7 @@
 ﻿using System;
 using FishNet.Serializing;
 
-namespace Game.Scripts.Runtime.Core.Network.Serializers
+namespace Lunacy.Runtime.Core.Network.Serializers
 {
     public static class TypeSerializer
     {

@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.Gameplay.Camera
+namespace Lunacy.Runtime.Gameplay.Camera
 {
     [RequireComponent(typeof(UnityEngine.Camera))]
     public sealed class CameraFollowing : MonoBehaviour

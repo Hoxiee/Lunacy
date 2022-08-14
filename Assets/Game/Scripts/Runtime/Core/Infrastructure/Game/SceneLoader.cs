@@ -3,7 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine.SceneManagement;
 
-namespace Game.Scripts.Runtime.Core.Infrastructure.Game
+namespace Lunacy.Runtime.Core.Infrastructure.Game
 {
     public sealed class SceneLoader
     {

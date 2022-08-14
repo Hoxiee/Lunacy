@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace LunacyDebug.Debug.Scripts.Components.Windows.Base
+namespace LunacyDebug.Components.Windows.Base
 {
     [RequireComponent(typeof(Button))]
     public sealed class DWinCloseButton : MonoBehaviour

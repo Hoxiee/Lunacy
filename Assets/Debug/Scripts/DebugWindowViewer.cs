@@ -3,7 +3,7 @@ using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace LunacyDebug.Debug.Scripts
+namespace LunacyDebug
 {
     public sealed class DebugWindowViewer : MonoBehaviour
     {

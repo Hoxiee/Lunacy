@@ -1,7 +1,7 @@
 ﻿using UnityEditor;
 using UnityEngine;
 
-namespace Game.Scripts.Editor
+namespace LunacyEditor
 {
     public static class LunacyHelper
     {

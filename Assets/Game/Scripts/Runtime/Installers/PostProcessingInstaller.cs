@@ -1,9 +1,9 @@
-﻿using Game.Scripts.Runtime.Core.Systems.PostProcessor;
+﻿using Lunacy.Runtime.Core.Systems.PostProcessor;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Installers
+namespace Lunacy.Runtime.Installers
 {
     public sealed class PostProcessingInstaller : MonoInstaller
     {

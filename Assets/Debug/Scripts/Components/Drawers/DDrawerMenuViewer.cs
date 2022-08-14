@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace LunacyDebug.Debug.Scripts.Components.Drawers
+namespace LunacyDebug.Components.Drawers
 {
     public sealed class DDrawerMenuViewer : DebugDrawer
     {

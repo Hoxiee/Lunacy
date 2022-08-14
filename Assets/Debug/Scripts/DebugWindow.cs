@@ -1,7 +1,7 @@
-﻿using LunacyDebug.Debug.Scripts.Components.Windows.Base;
+﻿using LunacyDebug.Components.Windows.Base;
 using UnityEngine;
 
-namespace LunacyDebug.Debug.Scripts
+namespace LunacyDebug
 {
     [RequireComponent(typeof(RectTransform))]
     public abstract class DebugWindow : MonoBehaviour

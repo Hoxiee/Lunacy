@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine.Rendering;
 
-namespace Game.Scripts.Runtime.Core.Systems.PostProcessor
+namespace Lunacy.Runtime.Core.Systems.PostProcessor
 {
     public sealed class PostProcessingWorker
     {

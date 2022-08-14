@@ -1,4 +1,4 @@
-﻿namespace Game.Scripts.Runtime.Core.Infrastructure.Game.Services
+﻿namespace Lunacy.Runtime.Core.Infrastructure.Game.Services
 {
     public interface IService
     {

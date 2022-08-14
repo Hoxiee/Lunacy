@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Core.Services.Localization.Components
+namespace Lunacy.Runtime.Core.Services.Localization.Components
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("Kato/Game/Localization/Components/Localized Text", 36)]

@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Core.Extensions
+namespace Lunacy.Runtime.Core.Extensions
 {
     public static class ZenjectExtensions
     {

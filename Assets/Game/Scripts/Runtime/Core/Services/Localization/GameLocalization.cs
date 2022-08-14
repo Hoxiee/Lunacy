@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
+using Lunacy.Runtime.Core.Infrastructure.Game.Services;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using YamlDotNet.Serialization;
-
 #if ODIN_INSPECTOR
-using Sirenix.OdinInspector;
+
 #endif
 
-namespace Game.Scripts.Runtime.Core.Services.Localization
+namespace Lunacy.Runtime.Core.Services.Localization
 {
     [DisallowMultipleComponent]
     [AddComponentMenu("Kato/Game/Localization/Game Localization", 36)]

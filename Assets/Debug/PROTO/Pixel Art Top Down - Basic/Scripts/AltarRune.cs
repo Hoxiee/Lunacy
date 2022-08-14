@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using DG.Tweening;
-using Game.Scripts.Runtime.Core.Infrastructure.Game;
+using Lunacy.Runtime.Core.Infrastructure.Game;
 using UnityEngine;
 using Zenject;
 
-namespace LunacyDebug.Debug.PROTO.Scripts
+namespace LunacyDebug.PROTO.Scripts
 {
     public class AltarRune : MonoBehaviour
     {

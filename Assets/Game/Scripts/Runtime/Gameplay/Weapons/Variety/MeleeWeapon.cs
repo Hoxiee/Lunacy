@@ -1,4 +1,4 @@
-﻿namespace Game.Scripts.Runtime.Gameplay.Weapons.Variety
+﻿namespace Lunacy.Runtime.Gameplay.Weapons.Variety
 {
     public sealed class MeleeWeapon : Weapon
     {

@@ -1,8 +1,8 @@
-﻿using Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine;
-using Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine.States;
+﻿using Lunacy.Runtime.Core.Infrastructure.Game.StateMachine;
+using Lunacy.Runtime.Core.Infrastructure.Game.StateMachine.States;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Core.Infrastructure.Game
+namespace Lunacy.Runtime.Core.Infrastructure.Game
 {
     // ReSharper disable once ClassNeverInstantiated.Global
     public sealed class GameRunner : IInitializable

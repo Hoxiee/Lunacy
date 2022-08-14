@@ -2,7 +2,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.Gameplay.Weapons
+namespace Lunacy.Runtime.Gameplay.Weapons
 {
     [CreateAssetMenu(fileName = "Weapon Holder", menuName = "Lunacy/Weapon Holder", order = 51)]
     public sealed class WeaponHolder : ScriptableObject

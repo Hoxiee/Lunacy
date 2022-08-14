@@ -1,6 +1,6 @@
 {
     "name": "Lunacy.Editor",
-    "rootNamespace": "",
+    "rootNamespace": "LunacyEditor",
     "references": [],
     "includePlatforms": [
         "Editor"

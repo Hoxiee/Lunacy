@@ -1,10 +1,10 @@
-﻿using Game.Scripts.Runtime.Gameplay.Units.Character;
-using Game.Scripts.Runtime.Gameplay.Units.Enemy;
-using Game.Scripts.Runtime.Gameplay.Weapons;
+﻿using Lunacy.Runtime.Gameplay.Entities.Units.Character;
+using Lunacy.Runtime.Gameplay.Entities.Units.Enemy;
+using Lunacy.Runtime.Gameplay.Weapons;
 using UnityEngine;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Installers
+namespace Lunacy.Runtime.Installers
 {
     public sealed class HolderInstaller : MonoInstaller
     {

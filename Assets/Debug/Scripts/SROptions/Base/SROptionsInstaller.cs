@@ -2,7 +2,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace LunacyDebug.Debug.Scripts.SROptions.Base
+namespace LunacyDebug.SROptions.Base
 {
     // ReSharper disable once InconsistentNaming
     [DefaultExecutionOrder(999)]

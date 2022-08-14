@@ -1,11 +1,11 @@
 using FishNet;
-using Game.Scripts.Runtime.Core.Infrastructure.Game;
-using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
-using Game.Scripts.Runtime.Core.Network;
+using Lunacy.Runtime.Core.Infrastructure.Game;
+using Lunacy.Runtime.Core.Infrastructure.Game.Services;
+using Lunacy.Runtime.Core.Network;
 using UnityEngine;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Installers
+namespace Lunacy.Runtime.Installers
 {
     public sealed class BootstrapInstaller : MonoInstaller
     {

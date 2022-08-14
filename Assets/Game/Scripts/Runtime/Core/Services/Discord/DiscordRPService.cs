@@ -1,12 +1,11 @@
 ﻿#if UNITY_STANDALONE
 using System;
 using Discord;
-using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
-using Lunacy.Core;
+using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.Core.Services.Discord
+namespace Lunacy.Runtime.Core.Services.Discord
 {
     [DisallowMultipleComponent]
     public sealed class DiscordRPService : MonoBehaviourService

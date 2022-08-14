@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
-using Game.Scripts.Runtime.Gameplay.Units.Character;
-using Game.Scripts.Runtime.Gameplay.Units.Player;
 using Kato.MenuManagement;
+using Lunacy.Runtime.Gameplay.Entities.Units.Character;
+using Lunacy.Runtime.Gameplay.Entities.Units.Player;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace Game.Scripts.Runtime.UI.Menus.Character
+namespace Lunacy.Runtime.UI.Menus.Character
 {
     public sealed class CharacterSelectionMenu : Menu
     {

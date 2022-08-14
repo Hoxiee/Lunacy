@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Game.Scripts.Runtime.Gameplay.Weapons
+namespace Lunacy.Runtime.Gameplay.Weapons
 {
     public abstract class Weapon : MonoBehaviour
     {

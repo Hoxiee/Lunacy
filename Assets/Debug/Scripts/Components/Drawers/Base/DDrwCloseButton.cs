@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace LunacyDebug.Debug.Scripts.Components.Drawers.Base
+namespace LunacyDebug.Components.Drawers.Base
 {
     public sealed class DDrwCloseButton : MonoBehaviour, IPointerDownHandler
     {

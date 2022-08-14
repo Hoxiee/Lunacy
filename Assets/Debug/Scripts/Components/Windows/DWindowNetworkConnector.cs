@@ -1,14 +1,14 @@
 using FishNet;
 using FishNet.Transporting;
-using Game.Scripts.Runtime.Core.Infrastructure.Game;
-using Game.Scripts.Runtime.Core.Network;
+using Lunacy.Runtime.Core.Infrastructure.Game;
+using Lunacy.Runtime.Core.Network;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace LunacyDebug.Debug.Scripts.Components.Windows
+namespace LunacyDebug.Components.Windows
 {
     public class DWindowNetworkConnector : DebugWindow
     {

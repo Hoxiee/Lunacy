@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.Core.Systems.ModuleResolver
+namespace Lunacy.Runtime.Core.Systems.ModuleResolver
 {
     public sealed class ModuleResolver<TModule> where TModule: class, IModule
     {

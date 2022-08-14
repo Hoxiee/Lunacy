@@ -1,7 +1,7 @@
 ﻿using System;
-using Game.Scripts.Runtime.Core.Utility;
+using Lunacy.Runtime.Core.Utility;
 
-namespace Game.Scripts.Runtime.Core.Services.Settings.Containers
+namespace Lunacy.Runtime.Core.Services.Settings.Containers
 {
     [Serializable]
     public sealed class SettingsContainerGeneral : ISettingsContainer

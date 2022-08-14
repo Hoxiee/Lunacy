@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace Lunacy.Game.Scripts.Runtime.UI.HUD
+namespace Lunacy.Runtime.UI.HUD
 {
     public sealed class HudRenderer : MonoBehaviour
     {

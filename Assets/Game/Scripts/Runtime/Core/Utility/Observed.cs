@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Game.Scripts.Runtime.Core.Utility
+namespace Lunacy.Runtime.Core.Utility
 {
     public struct Observed<T>
     {

@@ -1,12 +1,12 @@
 ﻿using System.Text;
-using Game.Scripts.Runtime.Core.Services.Localization;
+using Lunacy.Runtime.Core.Services.Localization;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace LunacyDebug.Debug.Scripts.Components.Windows
+namespace LunacyDebug.Components.Windows
 {
     [DisallowMultipleComponent]
     public sealed class DWindowLocalization : DebugWindow

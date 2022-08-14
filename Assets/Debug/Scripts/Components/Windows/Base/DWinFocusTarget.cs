@@ -2,7 +2,7 @@
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace LunacyDebug.Debug.Scripts.Components.Windows.Base
+namespace LunacyDebug.Components.Windows.Base
 {
     [RequireComponent(typeof(Image))]
     public sealed class DWinFocusTarget : MonoBehaviour, IPointerDownHandler

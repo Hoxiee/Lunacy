@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace LunacyDebug.Debug.Scripts.Components.Windows.Base
+namespace LunacyDebug.Components.Windows.Base
 {
     public sealed class DWinMarkerContainer : MonoBehaviour
     {

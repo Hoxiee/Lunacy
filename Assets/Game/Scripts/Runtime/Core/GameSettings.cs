@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Linq;
-using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
+using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace Lunacy.Core
+namespace Lunacy.Runtime.Core
 {
     [DisallowMultipleComponent]
     public sealed class GameSettings : MonoBehaviourService

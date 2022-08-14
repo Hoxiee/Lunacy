@@ -1,7 +1,7 @@
-﻿using Game.Scripts.Runtime.Core.Infrastructure.Game.Services;
+﻿using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using UnityEngine;
 
-namespace LunacyDebug.Debug.Scripts
+namespace LunacyDebug
 {
     public class DebugBehaviour : MonoBehaviourService
     {
@@ -9,7 +9,7 @@ namespace LunacyDebug.Debug.Scripts
         
         private void Awake()
         {
-            UnityEngine.Debug.developerConsoleVisible = enableUnityConsole;
+            Debug.developerConsoleVisible = enableUnityConsole;
         }
     }
 }

@@ -1,8 +1,8 @@
-﻿using Lunacy.Core;
+﻿using Lunacy.Runtime.Core;
 using TMPro;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.UI.FPSCounter
+namespace Lunacy.Runtime.UI.FPSCounter
 {
     public sealed class FpsCounter : MonoBehaviour
     {

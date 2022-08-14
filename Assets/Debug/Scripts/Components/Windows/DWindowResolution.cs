@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Linq;
-using Lunacy.Core;
+using Lunacy.Runtime.Core;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
-namespace LunacyDebug.Debug.Scripts.Components.Windows
+namespace LunacyDebug.Components.Windows
 {
     public sealed class DWindowResolution : DebugWindow
     {

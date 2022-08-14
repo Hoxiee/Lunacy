@@ -1,9 +1,9 @@
-﻿using Game.Scripts.Runtime.Gameplay.Camera;
+﻿using Lunacy.Runtime.Gameplay.Camera;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Installers
+namespace Lunacy.Runtime.Installers
 {
     public sealed class PlayerInstaller : MonoInstaller
     {

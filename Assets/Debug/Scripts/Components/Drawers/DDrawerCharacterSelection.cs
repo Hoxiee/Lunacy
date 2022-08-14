@@ -1,14 +1,14 @@
 ﻿using System.Collections;
-using Game.Scripts.Runtime.Gameplay.Units.Character;
-using Game.Scripts.Runtime.Gameplay.Units.Player;
 using Kato.UI.TabSystem;
+using Lunacy.Runtime.Gameplay.Entities.Units.Character;
+using Lunacy.Runtime.Gameplay.Entities.Units.Player;
 using Sirenix.OdinInspector;
 using SRDebugger;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace LunacyDebug.Debug.Scripts.Components.Drawers
+namespace LunacyDebug.Components.Drawers
 {
     public sealed class DDrawerCharacterSelection : DebugDrawer
     {

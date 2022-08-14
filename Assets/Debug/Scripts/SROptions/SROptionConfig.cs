@@ -1,7 +1,7 @@
-﻿using LunacyDebug.Debug.Scripts.SROptions.Base;
+﻿using LunacyDebug.SROptions.Base;
 using Plugins.RuntimeInspector.Scripts;
 
-namespace LunacyDebug.Debug.Scripts.SROptions
+namespace LunacyDebug.SROptions
 {
     // ReSharper disable once InconsistentNaming
     public sealed class SROptionConfig : SROption

@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Game.Scripts.Runtime.UI.Base
+namespace Lunacy.Runtime.UI.Base
 {
     [RequireComponent(typeof(RectTransform))]
     public sealed class UIDrag : MonoBehaviour, IBeginDragHandler, IDragHandler

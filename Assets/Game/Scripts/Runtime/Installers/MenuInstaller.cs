@@ -1,10 +1,10 @@
-﻿using Game.Scripts.Runtime.UI.Base.Markers;
-using Kato.MenuManagement;
+﻿using Kato.MenuManagement;
 using Kato.MenuManagement.Factories;
+using Lunacy.Runtime.UI.Base.Markers;
 using UnityEngine;
 using Zenject;
 
-namespace Game.Scripts.Runtime.Installers
+namespace Lunacy.Runtime.Installers
 {
     public sealed class MenuInstaller : MonoInstaller
     {

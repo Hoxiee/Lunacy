@@ -1,6 +1,6 @@
 using UnityEditor;
 
-namespace Game.Scripts.Editor
+namespace LunacyEditor
 {
     public static class BuildHelper
     {

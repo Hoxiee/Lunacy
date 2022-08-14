@@ -1,7 +1,7 @@
 ﻿using DG.Tweening;
 using UnityEngine;
 
-namespace Game.Scripts.Runtime.Gameplay.Environment
+namespace Lunacy.Runtime.Gameplay.Environment
 {
     [RequireComponent(typeof(Collider2D), typeof(Rigidbody2D), typeof(SpriteRenderer))]
     public sealed class FantomBarrier : MonoBehaviour

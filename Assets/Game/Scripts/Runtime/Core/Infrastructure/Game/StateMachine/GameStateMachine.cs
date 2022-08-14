@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Game.Scripts.Runtime.Core.Infrastructure.Game.StateMachine
+namespace Lunacy.Runtime.Core.Infrastructure.Game.StateMachine
 {
     public sealed class GameStateMachine : IDisposable
     {

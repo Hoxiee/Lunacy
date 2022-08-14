@@ -1,10 +1,10 @@
 ﻿using DG.Tweening;
-using LunacyDebug.Debug.Scripts.Components.Drawers.Base;
+using LunacyDebug.Components.Drawers.Base;
 using Redcode.Extensions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace LunacyDebug.Debug.Scripts
+namespace LunacyDebug
 {
     [RequireComponent(typeof(RectTransform))]
     public abstract class DebugDrawer : MonoBehaviour

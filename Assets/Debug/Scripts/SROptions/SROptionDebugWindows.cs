@@ -1,6 +1,6 @@
-﻿using LunacyDebug.Debug.Scripts.SROptions.Base;
+﻿using LunacyDebug.SROptions.Base;
 
-namespace LunacyDebug.Debug.Scripts.SROptions
+namespace LunacyDebug.SROptions
 {
     // ReSharper disable once InconsistentNaming
     public sealed class SROptionDebugWindows : SROption

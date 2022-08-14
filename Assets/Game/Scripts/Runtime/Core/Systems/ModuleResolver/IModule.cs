@@ -1,4 +1,4 @@
-﻿namespace Game.Scripts.Runtime.Core.Systems.ModuleResolver
+﻿namespace Lunacy.Runtime.Core.Systems.ModuleResolver
 {
     public interface IModule
     {
