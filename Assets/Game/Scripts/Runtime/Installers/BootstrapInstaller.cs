@@ -53,7 +53,7 @@ namespace Lunacy.Runtime.Installers
         {
             if (_serviceContainer == true) return;
 
-            _serviceContainer = new GameObject("[MONO SERVICES]").transform;
+            _serviceContainer = new GameObject("[SERVICES]").transform;
 
             DontDestroyOnLoad(_serviceContainer);
             
@@ -81,7 +81,7 @@ namespace Lunacy.Runtime.Installers
         {
             if (_spawnedObjectsContainer == true) return;
 
-            _serviceContainer = new GameObject("[SPAWNED OBJECTS]").transform;
+            _serviceContainer = new GameObject("[SPAWNED]").transform;
 
             DontDestroyOnLoad(_serviceContainer);
 
