@@ -2,6 +2,7 @@ using FishNet;
 using Lunacy.Runtime.Core.Infrastructure.Game;
 using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using Lunacy.Runtime.Core.Network;
+using Lunacy.Runtime.Core.Utility.Prefs;
 using UnityEngine;
 using Zenject;
 
@@ -27,7 +28,7 @@ namespace Lunacy.Runtime.Installers
             
             BindServerService();
         }
-
+        
         private void BindSceneLoader()
         {
             Container
