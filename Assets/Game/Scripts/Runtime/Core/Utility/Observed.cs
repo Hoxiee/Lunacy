@@ -1,19 +1,23 @@
 ﻿using System;
+using UnityEngine;
 
 namespace Lunacy.Runtime.Core.Utility
 {
+    [Serializable]
     public struct Observed<T>
     {
+        [SerializeField] private T _value;
+        
         public event Action OnValueChanged;
 
         public T Value
         {
-            get => Value;
+            get => _value;
             set
             {
-                if (Value.Equals(value)) return;
+                if (_value.Equals(value)) return;
                 
-                Value = value;
+                _value = value;
                     
                 OnValueChanged?.Invoke();
             }
@@ -21,19 +25,19 @@ namespace Lunacy.Runtime.Core.Utility
 
         public Observed(T value) : this()
         {
-            Value = value;
+            _value = value;
         }
 
         public void SetValue(T value)
         {
-            Value = value;
+            _value = value;
         }
 
         public bool SetValue(T value, Func<bool> validation)
         {
             if (!validation.Invoke()) return false;
             
-            Value = value;
+            _value = value;
             
             return true;
         }

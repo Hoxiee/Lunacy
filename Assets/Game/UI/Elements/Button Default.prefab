@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4338555192749856043}
   - component: {fileID: 4338555192749856040}
   m_Layer: 0
-  m_Name: Default_Button
+  m_Name: Button Default
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

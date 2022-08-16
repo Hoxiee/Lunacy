@@ -1,38 +1,38 @@
 ﻿using System;
-using Lunacy.Runtime.Core.Utility;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace Lunacy.Runtime.Core.Services.Settings.Containers
 {
     [Serializable]
-    public sealed class SettingsContainerVideo : ISettingsContainer
+    public sealed class SettingsContainerVideo : SettingsContainer
     {
+        [Title("Display", Bold = true, TitleAlignment = TitleAlignments.Centered)]
+                
         #if UNITY_STANDALONE
-        public Observed<FullScreenMode> DisplayMode { get; private set; }
+        [field: SerializeField]
+        public Setting<FullScreenMode> DisplayMode { get; private set; }
         #endif
 
-        public Observed<Vector2Int> Resolution { get; private set; }
+        [field: SerializeField]
+        public Setting<Vector2Int> Resolution { get; private set; }
 
         #if UNITY_STANDALONE
-        public Observed<bool> VSync { get; private set; }
+        [field: SerializeField]
+        public Setting<bool> VSync { get; private set; }
         #endif
 
-        public Observed<int> FPS { get; private set; }
+        [field: SerializeField]
+        public Setting<int> FPS { get; private set; }
+        
+        [Title("Quality", Bold = true, TitleAlignment = TitleAlignments.Centered)]
 
-        public SettingsContainerVideo()
-        {
-            DisplayMode.OnValueChanged += OnDisplayModeChanged;
-            Resolution.OnValueChanged += OnResolutionChanged;
-            VSync.OnValueChanged += OnVSyncChanged;
-            FPS.OnValueChanged += OnFPSChanged;
-        }
-
-        public void Load()
+        public override void Load()
         {
             
         }
 
-        public void Save()
+        public override void Save()
         {
             
         }
