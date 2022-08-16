@@ -9,7 +9,7 @@ namespace Lunacy.Runtime.Core.Services.Settings
         
         private Dictionary<Type, SettingsContainer> _containers;
         
-        public SettingsContainersHolder(SettingsContainer[] containers)
+        public SettingsContainersHolder(IEnumerable<SettingsContainer> containers)
         {
             foreach (var container in containers)
             {
