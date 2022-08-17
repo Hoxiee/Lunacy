@@ -8,15 +8,15 @@ namespace Lunacy.Runtime.Core.Utility.Prefs
     {
         public static void SetVector2(string key, Vector2 value)
         {
-            SetString(key, $"{value.x.ToString(CultureInfo.InvariantCulture)}/{value.y.ToString(CultureInfo.InvariantCulture)}");
+            SetString(key, $"{value.x.ToString(CultureInfo.InvariantCulture)}, {value.y.ToString(CultureInfo.InvariantCulture)}");
         }
         
         public static Vector2 GetVector2(string key, Vector2 defaultValue = default)
         {
             var vectorString = GetString(key, 
-                $"{defaultValue.x.ToString(CultureInfo.InvariantCulture)}/{defaultValue.y.ToString(CultureInfo.InvariantCulture)}");
+                $"{defaultValue.x.ToString(CultureInfo.InvariantCulture)}, {defaultValue.y.ToString(CultureInfo.InvariantCulture)}");
             
-            var vectorMatch = Regex.Match(vectorString, @"^([0-9]+[.,][0-9]+)/\s*([0-9]+(?>[.,][0-9]+)?)$");
+            var vectorMatch = Regex.Match(vectorString, @"^([0-9]+[.][0-9]+)\s*,\s*([0-9]+(?>[.][0-9]+)?)$");
             
             if (!vectorMatch.Success)
             {

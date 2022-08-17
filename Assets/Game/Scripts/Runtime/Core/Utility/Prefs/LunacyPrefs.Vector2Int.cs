@@ -7,14 +7,14 @@ namespace Lunacy.Runtime.Core.Utility.Prefs
     {
         public static void SetVector2Int(string key, Vector2Int value)
         {
-            SetString(key, $"{value.x.ToString()}/{value.y.ToString()}");
+            SetString(key, $"{value.x.ToString()}, {value.y.ToString()}");
         }
 
         public static Vector2Int GetVector2Int(string key, Vector2Int defaultValue = default)
         {
-            var vectorString = GetString(key, $"{defaultValue.x.ToString()}/{defaultValue.y.ToString()}");
+            var vectorString = GetString(key, $"{defaultValue.x.ToString()}, {defaultValue.y.ToString()}");
 
-            var vectorMatch = Regex.Match(vectorString, @"^([0-9]+)/\s*([0-9]+)$");
+            var vectorMatch = Regex.Match(vectorString, @"^([0-9]+)\s*,\s*([0-9]+)$");
 
             if (!vectorMatch.Success)
             {
