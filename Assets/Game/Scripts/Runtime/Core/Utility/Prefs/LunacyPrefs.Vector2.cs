@@ -30,8 +30,8 @@ namespace Lunacy.Runtime.Core.Utility.Prefs
             }
             
             return new Vector2(
-                float.Parse(vectorMatch.Groups[1].Value, NumberStyles.Float | NumberStyles.Integer), 
-                float.Parse(vectorMatch.Groups[2].Value, NumberStyles.Float | NumberStyles.Integer));
+                float.Parse(vectorMatch.Groups[1].Value, CultureInfo.InvariantCulture.NumberFormat),
+                float.Parse(vectorMatch.Groups[2].Value, CultureInfo.InvariantCulture.NumberFormat));
         }
     }
 }

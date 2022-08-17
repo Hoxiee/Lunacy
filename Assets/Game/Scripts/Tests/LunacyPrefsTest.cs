@@ -1,12 +1,13 @@
 ﻿using Lunacy.Runtime.Core.Utility.Prefs;
+using UnityEditor;
 using UnityEngine;
 
 namespace Game.Scripts.Tests
 {
-    public sealed class LunacyPrefsTest
+    public static class LunacyPrefsTest
     {
-        // [UnityTest]
-        public void Test()
+        [MenuItem("Tests/LunacyPrefs")]
+        public static void Test()
         {
             LunacyPrefs.Set("Test.Int", 2);
             LunacyPrefs.Set("Test.Bool", true);

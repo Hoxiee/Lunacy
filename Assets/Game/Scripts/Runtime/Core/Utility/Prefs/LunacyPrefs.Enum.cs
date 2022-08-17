@@ -11,9 +11,9 @@ namespace Lunacy.Runtime.Core.Utility.Prefs
             SetString(key, $"{value.GetType().Name} {value.ToString()}");
         }
         
-        public static T GetEnum<T>(string key, T defaultValue = default)
+        public static TEnum GetEnum<TEnum>(string key, TEnum defaultValue = default)
         {
-            if (typeof(T) != typeof(Enum))
+            if (typeof(TEnum).BaseType != typeof(Enum))
             {
                 #if UNITY_DEBUG
                 Debug.LogError($"GetEnum<T> accepts only Enum");
@@ -24,7 +24,7 @@ namespace Lunacy.Runtime.Core.Utility.Prefs
             
             var enumString = GetString(key, $"{defaultValue.GetType().Name} {defaultValue.ToString()}");
             
-            var enumMatch = Regex.Match(enumString, @"^([a-zA-Z]{1}[\w]*)\s+([0-9]+)$");
+            var enumMatch = Regex.Match(enumString, @"^([a-zA-Z]{1}[\w0-9]*)\s+([\w0-9]+)$");
 
             if (!enumMatch.Success)
             {
@@ -37,16 +37,16 @@ namespace Lunacy.Runtime.Core.Utility.Prefs
                 return default;
             }
 
-            if (typeof(T).Name != enumMatch.Groups[1].Value)
+            if (typeof(TEnum).Name != enumMatch.Groups[1].Value)
             {
                 #if UNITY_DEBUG
-                Debug.LogError($"PlayerPrefs <color=yellow>\"{key}\"</color> contains another Enum Type ({typeof(T).Name} => {enumMatch.Groups[1].Value})");
+                Debug.LogError($"PlayerPrefs <color=yellow>\"{key}\"</color> contains another Enum Type ({typeof(TEnum).Name} => {enumMatch.Groups[1].Value})");
                 #endif
             
                 return default;
             }
 
-            return (T) Enum.Parse(typeof(T), enumMatch.Groups[2].Value, true);
+            return (TEnum) Enum.Parse(typeof(TEnum), enumMatch.Groups[2].Value, true);
         }
     }
 }
