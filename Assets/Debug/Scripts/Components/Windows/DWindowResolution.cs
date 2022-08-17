@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Linq;
-using Lunacy.Runtime.Core;
+using Lunacy.Runtime.Core.Services.Settings;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
@@ -64,7 +64,7 @@ namespace LunacyDebug.Components.Windows
                 {
                     if (Screen.currentResolution.width == resolution.width && Screen.currentResolution.height == resolution.height) return;
                     
-                    _gameSettings.SetResolution(resolution.width, resolution.height);
+                    _gameSettings.Video.Resolution.SetValue(new Vector2Int(resolution.width, resolution.height));
                     UpdateResolutionInfo();
                 });
             }
@@ -85,7 +85,7 @@ namespace LunacyDebug.Components.Windows
                 {
                     if (Enum.GetName(typeof(FullScreenMode), screenMode) == Screen.fullScreenMode.ToString()) return;
                     
-                    _gameSettings.SetDisplayMode((FullScreenMode) screenMode);
+                    _gameSettings.Video.DisplayMode.SetValue((FullScreenMode) screenMode);
                 });
             }
         }

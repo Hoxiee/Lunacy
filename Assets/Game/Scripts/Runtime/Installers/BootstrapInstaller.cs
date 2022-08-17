@@ -1,8 +1,9 @@
+using System;
+using System.Linq;
 using FishNet;
 using Lunacy.Runtime.Core.Infrastructure.Game;
 using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using Lunacy.Runtime.Core.Network;
-using Lunacy.Runtime.Core.Utility.Prefs;
 using UnityEngine;
 using Zenject;
 
@@ -24,7 +25,7 @@ namespace Lunacy.Runtime.Installers
             BindServices();
             BindMonoServices();
             
-            SpawnGameObjectServices();
+            SpawnGameObjects();
             
             BindServerService();
         }
@@ -47,15 +48,29 @@ namespace Lunacy.Runtime.Installers
 
         private void BindServices()
         {
-            
+            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                var types = assembly.GetTypes()
+                    .Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(IService)) && 
+                                t.BaseType != typeof(MonoBehaviourService));
+                
+                foreach (var type in types)
+                {
+                    Container
+                        .Bind(type)
+                        .FromNew()
+                        .AsSingle()
+                        .NonLazy();
+                }
+            }
         }
 
         private void BindMonoServices()
         {
             if (_serviceContainer == true) return;
-
+            
             _serviceContainer = new GameObject("[SERVICES]").transform;
-
+            
             DontDestroyOnLoad(_serviceContainer);
             
             foreach (var service in _monoServices)
@@ -70,19 +85,11 @@ namespace Lunacy.Runtime.Installers
             }
         }
 
-        private void BindServerService()
-        {
-            Container
-                .Bind<ConnectionProvider>()
-                .AsSingle()
-                .WithArguments(InstanceFinder.NetworkManager);
-        }
-
-        private void SpawnGameObjectServices()
+        private void SpawnGameObjects()
         {
             if (_spawnedObjectsContainer == true) return;
 
-            _serviceContainer = new GameObject("[SPAWNED]").transform;
+            _serviceContainer = new GameObject("[Spawned]").transform;
 
             DontDestroyOnLoad(_serviceContainer);
 
@@ -90,6 +97,14 @@ namespace Lunacy.Runtime.Installers
             {
                 Container.QueueForInject(Instantiate(service, _serviceContainer));
             }
+        }
+
+        private void BindServerService()
+        {
+            Container
+                .Bind<ConnectionProvider>()
+                .AsSingle()
+                .WithArguments(InstanceFinder.NetworkManager);
         }
     }
 }

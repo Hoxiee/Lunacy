@@ -4,14 +4,13 @@ using FishNet.Managing.Scened;
 using FishNet.Transporting;
 using FishNet.Transporting.Multipass;
 using FishNet.Transporting.Tugboat;
-using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using Lunacy.Runtime.Gameplay.Entities.Units.Player;
 using UnityEngine;
 using SceneManager = UnityEngine.SceneManagement.SceneManager;
 
 namespace Lunacy.Runtime.Core.Network
 {
-    public sealed class ConnectionProvider : Service
+    public sealed class ConnectionProvider
     {
         public ConnectionType CurrentConnection { get; private set; } = ConnectionType.None;
         

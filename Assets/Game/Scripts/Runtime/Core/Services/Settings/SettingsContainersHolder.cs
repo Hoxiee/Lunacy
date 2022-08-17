@@ -7,7 +7,7 @@ namespace Lunacy.Runtime.Core.Services.Settings
     {
         public IReadOnlyDictionary<Type, SettingsContainer> Containers => _containers;
         
-        private Dictionary<Type, SettingsContainer> _containers;
+        private readonly Dictionary<Type, SettingsContainer> _containers = new();
         
         public SettingsContainersHolder(IEnumerable<SettingsContainer> containers)
         {

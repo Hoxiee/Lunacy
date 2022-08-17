@@ -1,5 +1,5 @@
 ﻿using System;
-using Lunacy.Runtime.Core.Utility.Prefs;
+using Kato.PlayerPrefs;
 using UnityEngine;
 
 namespace Lunacy.Runtime.Core.Services.Settings
@@ -9,71 +9,66 @@ namespace Lunacy.Runtime.Core.Services.Settings
     {
         [SerializeField] private T _value;
 
-        private string _prefKey;
-
-        private event Action<T> OnValueChanged;
-
+        public event Action<T> OnValueChanged;
+        
         public T Value
         {
             get => _value;
             set
             {
                 if (_value.Equals(value)) return;
+                if (_validator != null && !_validator.Invoke(value)) return;
 
                 _value = value;
 
                 OnValueChanged?.Invoke(_value);
             }
         }
+        
+        private string _saveKey;
+        private Func<T, bool> _validator;
 
-        public Setting(string pref, Action<T> callback) : this()
+        public Setting(string key) : this()
         {
-            _prefKey = $"Settings.{pref}";
-            
-            OnValueChanged += callback;
+            _saveKey = key;
         }
-
-        public Setting(string pref, T value) : this()
+        
+        public Setting(string key, T value) : this()
         {
-            _prefKey = $"Settings.{pref}";
+            _saveKey = key;
             _value = value;
-        }
-
-        public Setting(string pref, T value, Action<T> callback) : this()
-        {
-            _prefKey = $"Settings.{pref}";
-            _value = value;
-
-            OnValueChanged += callback;
         }
 
         public void Dispose()
         {
             OnValueChanged = null;
         }
-
+        
         public void Save()
         {
-            LunacyPrefs.Set(_prefKey, _value);
+            // SaveGame.Save($"Settings.{_saveKey}", _value);
+            LunacyPrefs.Set($"Settings.{_saveKey}", _value);
         }
 
         public void Load()
         {
-            LunacyPrefs.Get(_prefKey, _value);
+            // Value = SaveGame.Load($"Settings.{_saveKey}", default(T));
+            Value = LunacyPrefs.Get($"Settings.{_saveKey}", default(T));
         }
 
         public void SetValue(T value)
         {
-            _value = value;
+            Value = value;
         }
 
-        public bool SetValue(T value, Func<bool> validation)
+        public void AddValidator(Func<T, bool> validator)
         {
-            if (!validation.Invoke()) return false;
+            _validator = validator;
+        }
 
-            _value = value;
-
-            return true;
+        public void RemoveValidator()
+        {
+            _validator = null;
         }
 
         public override string ToString()

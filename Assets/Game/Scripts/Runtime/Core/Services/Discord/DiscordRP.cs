@@ -4,6 +4,7 @@ using Discord;
 using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using Zenject;
 
 namespace Lunacy.Runtime.Core.Services.Discord
 {
@@ -31,26 +32,34 @@ namespace Lunacy.Runtime.Core.Services.Discord
 
         private Lobby _lobby;
 
+        private Settings.GameSettings _gameSettings;
+        
+        [Inject]
+        public void Construct(Settings.GameSettings settings)
+        {
+            _gameSettings = settings;
+        }
+
         private void Awake()
         {
             _timeStart = DateTimeOffset.Now.ToUnixTimeSeconds();
             
-            OnDiscordStatusUpdated(GameSettings.Instance.DiscordRP);
+            ToggleRichPresence(_gameSettings.Network.DiscordRP.Value);
         }
         
+        private void OnDestroy()
+        {
+            _discord?.Dispose();
+        }
+
         private void OnEnable()
         {
-            GameSettings.Instance.DiscordRPUpdated += OnDiscordStatusUpdated;
+            _gameSettings.Network.DiscordRP.OnValueChanged += ToggleRichPresence;
         }
 
         private void OnDisable()
         {
-            GameSettings.Instance.DiscordRPUpdated -= OnDiscordStatusUpdated;
-        }
-
-        private void OnDestroy()
-        {
-            _discord?.Dispose();
+            _gameSettings.Network.DiscordRP.OnValueChanged -= ToggleRichPresence;
         }
 
         public void SetState(string value)
@@ -65,6 +74,23 @@ namespace Lunacy.Runtime.Core.Services.Discord
             _details = value;
             
             UpdateActivity();
+        }
+        
+        private void ToggleRichPresence(bool active)
+        {
+            if (active)
+            {
+                InvokeRepeating(nameof(DiscordRun), 0, _repeatRate);
+            }
+            else
+            {
+                CancelInvoke(nameof(DiscordRun));
+                
+                if (_discord == null) return;
+                
+                _discord.Dispose();
+                _discord = null;
+            }
         }
 
         private void TryCreateClient()
@@ -130,23 +156,6 @@ namespace Lunacy.Runtime.Core.Services.Discord
             catch
             {
                 Invoke(nameof(TryCreateClient), _discordCheckRate);
-            }
-        }
-
-        private void OnDiscordStatusUpdated(bool enabled)
-        {
-            if (enabled)
-            {
-                InvokeRepeating(nameof(DiscordRun), 0, _repeatRate);
-            }
-            else
-            {
-                CancelInvoke(nameof(DiscordRun));
-                
-                if (_discord == null) return;
-                
-                _discord.Dispose();
-                _discord = null;
             }
         }
     }

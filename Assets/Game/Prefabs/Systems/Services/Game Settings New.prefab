@@ -47,11 +47,11 @@ MonoBehaviour:
   <DisplayMode>k__BackingField:
     _value: 0
   <Resolution>k__BackingField:
-    _value: {x: 0, y: 0}
+    _value: {x: 1920, y: 1080}
   <VSync>k__BackingField:
     _value: 0
   <FPS>k__BackingField:
-    _value: 0
+    _value: -1
 --- !u!1 &3672454752054154289
 GameObject:
   m_ObjectHideFlags: 0
@@ -100,7 +100,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4b285d183214975b69c42196d312889, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadFromPlayerPrefs: 1
+  loadSaved: 0
+  _containers:
+  - {fileID: 3672454752996351077}
+  - {fileID: 3672454752013810041}
+  - {fileID: 3672454752141911625}
+  - {fileID: 3672454752327086670}
 --- !u!1 &3672454752141911627
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,7 +195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <DiscordRP>k__BackingField:
-    _value: 0
+    _value: 1
 --- !u!1 &3672454752996351079
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,4 +241,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <FpsCounter>k__BackingField:
-    _value: 0
+    _value: 1

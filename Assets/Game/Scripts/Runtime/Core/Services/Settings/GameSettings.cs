@@ -8,9 +8,12 @@ namespace Lunacy.Runtime.Core.Services.Settings
     public sealed class GameSettings : MonoBehaviourService
     {
         #if UNITY_EDITOR
-        [SerializeField] private bool loadFromPlayerPrefs = true;
+        [SerializeField] private bool loadSaved = true;
+        [Space]
         #endif
-        
+
+        [SerializeField] private SettingsContainer[] _containers;
+
         public SettingsContainersHolder Containers { get; private set; }
 
         public SettingsContainerGame Game => Containers.Get<SettingsContainerGame>();
@@ -20,11 +23,11 @@ namespace Lunacy.Runtime.Core.Services.Settings
         
         private void Awake()
         {
-            Containers = new SettingsContainersHolder(GetComponentsInChildren<SettingsContainer>(true));
+            Containers = new SettingsContainersHolder(_containers);
 
             #if UNITY_EDITOR
             {
-                if (loadFromPlayerPrefs)
+                if (loadSaved)
                 {
                     Containers.LoadAll();
                 }
