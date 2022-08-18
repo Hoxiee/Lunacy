@@ -69,7 +69,7 @@ namespace Lunacy.Runtime.Installers
         {
             if (_serviceContainer == true) return;
             
-            _serviceContainer = new GameObject("[SERVICES]").transform;
+            _serviceContainer = new GameObject("[Services]").transform;
             
             DontDestroyOnLoad(_serviceContainer);
             
