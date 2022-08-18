@@ -38,7 +38,7 @@ namespace Lunacy.Runtime.Core.Services.Settings
             _saveKey = key;
             _value = value;
         }
-
+        
         public void Dispose()
         {
             OnValueChanged = null;
@@ -46,16 +46,14 @@ namespace Lunacy.Runtime.Core.Services.Settings
         
         public void Save()
         {
-            // SaveGame.Save($"Settings.{_saveKey}", _value);
             LunacyPrefs.Set($"Settings.{_saveKey}", _value);
         }
-
+        
         public void Load()
         {
-            // Value = SaveGame.Load($"Settings.{_saveKey}", default(T));
             Value = LunacyPrefs.Get($"Settings.{_saveKey}", default(T));
         }
-
+        
         public void SetValue(T value)
         {
             Value = value;
