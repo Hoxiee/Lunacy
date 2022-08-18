@@ -109,8 +109,8 @@ namespace Lunacy.Runtime.Core.Network
         
         public void StopHost()
         {
-            _networkManager.ServerManager.StopConnection(false);
             _networkManager.ClientManager.StopConnection();
+            _networkManager.ServerManager.StopConnection(false);
         }
         
         public void StopServer()
