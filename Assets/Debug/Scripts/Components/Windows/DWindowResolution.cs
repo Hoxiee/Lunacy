@@ -15,7 +15,7 @@ namespace LunacyDebug.Components.Windows
         [FoldoutGroup("Components")] [SerializeField] private RectTransform _displayModesContent;
         [FoldoutGroup("Components")] [SerializeField] private TextMeshProUGUI _infoText;
         [FoldoutGroup("Components")] [SerializeField] private Button _buttonPrefab;
-
+        
         private GameSettings _gameSettings;
         
         [Inject]
@@ -35,7 +35,7 @@ namespace LunacyDebug.Components.Windows
             DestroyResolutionButtons();
             InstantiateResolutionButtons();
         }
-
+        
         public void ManualDisplayModeButtonsUpdate()
         {
             DestroyDisplayModeButtons();
@@ -64,7 +64,7 @@ namespace LunacyDebug.Components.Windows
                 {
                     if (Screen.currentResolution.width == resolution.width && Screen.currentResolution.height == resolution.height) return;
                     
-                    _gameSettings.Video.Resolution.SetValue(new Vector2Int(resolution.width, resolution.height));
+                    _gameSettings.Video.Resolution.Value = new Vector2Int(resolution.width, resolution.height);
                     UpdateResolutionInfo();
                 });
             }
@@ -85,7 +85,7 @@ namespace LunacyDebug.Components.Windows
                 {
                     if (Enum.GetName(typeof(FullScreenMode), screenMode) == Screen.fullScreenMode.ToString()) return;
                     
-                    _gameSettings.Video.DisplayMode.SetValue((FullScreenMode) screenMode);
+                    _gameSettings.Video.DisplayMode.Value = (FullScreenMode) screenMode;
                 });
             }
         }

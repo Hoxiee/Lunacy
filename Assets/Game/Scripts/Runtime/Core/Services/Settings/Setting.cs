@@ -5,70 +5,78 @@ using UnityEngine;
 namespace Lunacy.Runtime.Core.Services.Settings
 {
     [Serializable]
-    public struct Setting<T> : IDisposable
+    public sealed class Setting<T>
     {
         [SerializeField] private T _value;
 
         public event Action<T> OnValueChanged;
-        
+
+        public string SaveKey;
         public T Value
         {
             get => _value;
             set
             {
-                if (_value.Equals(value)) return;
-                if (_validator != null && !_validator.Invoke(value)) return;
+                if (_validator != null)
+                {
+                    if (!_validator.Invoke(value)) return;
+                }
 
                 _value = value;
+                
+                Save();
 
                 OnValueChanged?.Invoke(_value);
             }
         }
         
-        private string _saveKey;
         private Func<T, bool> _validator;
-
-        public Setting(string key) : this()
+        
+        public Setting(string key)
         {
-            _saveKey = key;
+            SaveKey = $"Settings.{key}";
+            _validator = null;
         }
         
-        public Setting(string key, T value) : this()
+        public Setting(string key, T value)
         {
-            _saveKey = key;
+            SaveKey = $"Settings.{key}";
             _value = value;
-        }
-        
-        public void Dispose()
-        {
-            OnValueChanged = null;
+            _validator = null;
         }
         
         public void Save()
         {
-            LunacyPrefs.Set($"Settings.{_saveKey}", _value);
+            LunacyPrefs.Set(SaveKey, Value);
         }
         
-        public void Load()
+        public void Load(T defaultValue = default)
         {
-            Value = LunacyPrefs.Get($"Settings.{_saveKey}", default(T));
+            Value = LunacyPrefs.Get(SaveKey, defaultValue);
         }
         
-        public void SetValue(T value)
+        public void Initialize()
         {
-            Value = value;
+            if (!LunacyPrefs.HasKey(SaveKey) && !Value.Equals(default))
+            {
+                Save();
+            }
+            else
+            {
+                Load();
+            }
         }
-
+        
         public void AddValidator(Func<T, bool> validator)
         {
             _validator = validator;
         }
-
+        
         public void RemoveValidator()
         {
             _validator = null;
         }
-
+        
         public override string ToString()
         {
             return Value as string;

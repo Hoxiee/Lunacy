@@ -6,12 +6,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
     {
         [field: FoldoutGroup("General", Expanded = true)]
 
-        public override void Load()
-        {
-            
-        }
-
-        public override void Save()
+        public override void Initialize()
         {
             
         }

@@ -24,34 +24,12 @@ namespace Lunacy.Runtime.Core.Services.Settings
             return (TContainer) _containers[typeof(TContainer)];
         }
         
-        public void LoadAll()
+        public void InitializeAll()
         {
             foreach (var container in _containers)
             {
-                container.Value.Load();
+                container.Value.Initialize();
             }
-        }
-        
-        public void SaveAll()
-        {
-            foreach (var container in _containers)
-            {
-                container.Value.Save();
-            }
-        }
-        
-        public void Load<TContainer>() where TContainer : SettingsContainer
-        {
-            if (!_containers.ContainsKey(typeof(TContainer))) return;
-            
-            _containers[typeof(TContainer)].Load();
-        }
-        
-        public void Save<TContainer>() where TContainer : SettingsContainer
-        {
-            if (!_containers.ContainsKey(typeof(TContainer))) return;
-            
-            _containers[typeof(TContainer)].Save();
         }
     }
 }

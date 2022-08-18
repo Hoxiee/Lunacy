@@ -13,14 +13,9 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
         public Setting<bool> DiscordRP { get; private set; } = new("Network.DiscordRP");
 #endif
         
-        public override void Load()
+        public override void Initialize()
         {
-            DiscordRP.Load();
-        }
-        
-        public override void Save()
-        {
-            DiscordRP.Save();
+            DiscordRP.Initialize();
         }
     }
 }

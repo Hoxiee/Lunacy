@@ -30,26 +30,16 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
         
         [field: FoldoutGroup("Quality", Expanded = true)]
         
-        public override void Load()
+        public override void Initialize()
         { 
-            Resolution.Load();
-            FPS.Load();
-            
 #if UNITY_STANDALONE
-            DisplayMode.Load();
-            VSync.Load();
+            DisplayMode.Initialize();
 #endif
-        }
-        
-        public override void Save()
-        {
-            Resolution.Save();
-            FPS.Save();
-            
+            Resolution.Initialize();
 #if UNITY_STANDALONE
-            DisplayMode.Save();
-            VSync.Save();
+            VSync.Initialize();
 #endif
+            FPS.Initialize();
         }
         
         private void OnEnable()
@@ -89,7 +79,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
             {
                 var maxResolution = Screen.resolutions.Last(r => r.refreshRate == 60);
 
-                Resolution.SetValue(new Vector2Int(maxResolution.width, maxResolution.height));
+                Resolution.Value = new Vector2Int(maxResolution.width, maxResolution.height);
             }
         }
 #endif
@@ -110,7 +100,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
         {
             Application.targetFrameRate = value;
         }
-
+        
         private bool ValidateResolution(Vector2Int value)
         {
             var res = Screen.resolutions
@@ -118,7 +108,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
             
             return res.width > 0 && res.height > 0;
         }
-
+        
         private bool ValidateFPS(int value)
         {
             if (VSync.Value) return false;

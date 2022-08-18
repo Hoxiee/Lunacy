@@ -9,14 +9,9 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
         [field: SerializeField]
         public Setting<bool> FpsCounter { get; private set; } = new("Game.FpsCounter");
 
-        public override void Load()
+        public override void Initialize()
         {
-            FpsCounter.Load();
-        }
-
-        public override void Save()
-        {
-            FpsCounter.Save();
+            FpsCounter.Initialize();
         }
     }
 }
