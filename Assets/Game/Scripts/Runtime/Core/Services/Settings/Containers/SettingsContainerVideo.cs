@@ -30,6 +30,28 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
         
         [field: FoldoutGroup("Quality", Expanded = true)]
         
+        public override void Load()
+        { 
+            Resolution.Load();
+            FPS.Load();
+            
+#if UNITY_STANDALONE
+            DisplayMode.Load();
+            VSync.Load();
+#endif
+        }
+        
+        public override void Save()
+        {
+            Resolution.Save();
+            FPS.Save();
+            
+#if UNITY_STANDALONE
+            DisplayMode.Save();
+            VSync.Save();
+#endif
+        }
+        
         private void OnEnable()
         {
             Resolution.AddValidator(ValidateResolution);
@@ -58,28 +80,6 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
 #endif
         }
 
-        public override void Load()
-        { 
-            Resolution.Load();
-            FPS.Load();
-            
-#if UNITY_STANDALONE
-            DisplayMode.Load();
-            VSync.Load();
-#endif
-        }
-        
-        public override void Save()
-        {
-            Resolution.Save();
-            FPS.Save();
-            
-#if UNITY_STANDALONE
-            DisplayMode.Save();
-            VSync.Save();
-#endif
-        }
-        
 #if UNITY_STANDALONE
         private void OnDisplayMode(FullScreenMode value)
         {
