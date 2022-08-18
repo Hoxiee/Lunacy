@@ -5,7 +5,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
 {
     public sealed class SettingsContainerGame : SettingsContainer
     {
-        [Title("General", Bold = true, TitleAlignment = TitleAlignments.Centered)]
+        [field: FoldoutGroup("General", Expanded = true)]
         [field: SerializeField]
         public Setting<bool> FpsCounter { get; private set; } = new("Game.FpsCounter");
 

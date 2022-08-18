@@ -5,10 +5,10 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
 {
     public sealed class SettingsContainerNetwork : SettingsContainer
     {
-        [Title("General", Bold = true, TitleAlignment = TitleAlignments.Centered)]
+        // [field: FoldoutGroup("General", Expanded = true)]
         
 #if UNITY_STANDALONE
-        [Title("Integrations", Bold = true, TitleAlignment = TitleAlignments.Centered)]
+        [field: FoldoutGroup("Integrations", Expanded = true)]
         [field: SerializeField]
         public Setting<bool> DiscordRP { get; private set; } = new("Network.DiscordRP");
 #endif

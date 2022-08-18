@@ -8,37 +8,39 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
     [Serializable]
     public sealed class SettingsContainerVideo : SettingsContainer
     {
-        [Title("Display", Bold = true, TitleAlignment = TitleAlignments.Centered)]
-
 #if UNITY_STANDALONE
+        [field: FoldoutGroup("Display", Expanded = true)]
         [field: SerializeField]
         public Setting<FullScreenMode> DisplayMode { get; private set; } = new("Video.DisplayMode");
 #endif
 
+        [field: FoldoutGroup("Display", Expanded = true)]
         [field: SerializeField]
         public Setting<Vector2Int> Resolution { get; private set; } = new("Video.Resolution");
         
 #if UNITY_STANDALONE
+        [field: FoldoutGroup("Display")]
         [field: SerializeField]
         public Setting<bool> VSync { get; private set; } = new("Video.VSync");
 #endif
         
+        [field: FoldoutGroup("Display")]
         [field: SerializeField]
         public Setting<int> FPS { get; private set; } = new("Video.FPS");
         
-        [Title("Quality", Bold = true, TitleAlignment = TitleAlignments.Centered)]
+        [field: FoldoutGroup("Quality", Expanded = true)]
         
         private void OnEnable()
         {
-            Resolution.AddValidator(ValidateResolutionChanging);
-            FPS.AddValidator(ValidateFPSChanging);
+            Resolution.AddValidator(ValidateResolution);
+            FPS.AddValidator(ValidateFPS);
             
-            Resolution.OnValueChanged += OnResolutionChanged;
-            FPS.OnValueChanged += OnFPSChanged;
+            Resolution.OnValueChanged += OnResolution;
+            FPS.OnValueChanged += OnFPS;
             
 #if UNITY_STANDALONE
-            DisplayMode.OnValueChanged += OnDisplayModeChanged;
-            VSync.OnValueChanged += OnVSyncChanged;
+            DisplayMode.OnValueChanged += OnDisplayMode;
+            VSync.OnValueChanged += OnVSync;
 #endif
         }
         
@@ -47,12 +49,12 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
             Resolution.RemoveValidator();
             FPS.RemoveValidator();
             
-            Resolution.OnValueChanged -= OnResolutionChanged;
-            FPS.OnValueChanged -= OnFPSChanged;
+            Resolution.OnValueChanged -= OnResolution;
+            FPS.OnValueChanged -= OnFPS;
             
 #if UNITY_STANDALONE
-            DisplayMode.OnValueChanged -= OnDisplayModeChanged;
-            VSync.OnValueChanged -= OnVSyncChanged;
+            DisplayMode.OnValueChanged -= OnDisplayMode;
+            VSync.OnValueChanged -= OnVSync;
 #endif
         }
 
@@ -79,7 +81,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
         }
         
 #if UNITY_STANDALONE
-        private void OnDisplayModeChanged(FullScreenMode value)
+        private void OnDisplayMode(FullScreenMode value)
         {
             Screen.fullScreenMode = value;
 
@@ -92,24 +94,24 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
         }
 #endif
         
-        private void OnResolutionChanged(Vector2Int value)
+        private void OnResolution(Vector2Int value)
         {
             Screen.SetResolution(value.x, value.y, DisplayMode.Value);
         }
         
 #if UNITY_STANDALONE
-        private void OnVSyncChanged(bool value)
+        private void OnVSync(bool value)
         {
             QualitySettings.vSyncCount = value ? 1 : 0;
         }
 #endif
         
-        private void OnFPSChanged(int value)
+        private void OnFPS(int value)
         {
             Application.targetFrameRate = value;
         }
 
-        private bool ValidateResolutionChanging(Vector2Int value)
+        private bool ValidateResolution(Vector2Int value)
         {
             var res = Screen.resolutions
                 .FirstOrDefault(r => r.width == value.x && r.height == value.y && r.refreshRate == 60);
@@ -117,7 +119,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
             return res.width > 0 && res.height > 0;
         }
 
-        private bool ValidateFPSChanging(int value)
+        private bool ValidateFPS(int value)
         {
             if (VSync.Value) return false;
             if (value == -1) return true;

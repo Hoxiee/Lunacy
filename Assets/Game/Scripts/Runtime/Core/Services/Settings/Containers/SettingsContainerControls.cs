@@ -4,7 +4,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
 {
     public sealed class SettingsContainerControls : SettingsContainer
     {
-        [Title("General", Bold = true, TitleAlignment = TitleAlignments.Centered)]
+        [field: FoldoutGroup("General", Expanded = true)]
 
         public override void Load()
         {
