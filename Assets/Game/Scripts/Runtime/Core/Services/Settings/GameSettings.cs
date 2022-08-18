@@ -1,6 +1,5 @@
 ﻿using Lunacy.Runtime.Core.Infrastructure.Game.Services;
 using Lunacy.Runtime.Core.Services.Settings.Containers;
-using Sirenix.Serialization;
 using UnityEngine;
 
 namespace Lunacy.Runtime.Core.Services.Settings
@@ -8,12 +7,6 @@ namespace Lunacy.Runtime.Core.Services.Settings
     [DisallowMultipleComponent]
     public sealed class GameSettings : MonoBehaviourService
     {
-#if UNITY_EDITOR
-        [SerializeField] private bool loadSaved = true;
-
-        [Space]
-#endif
-        
         [SerializeField] private SettingsContainer[] _containers;
         
         public SettingsContainersHolder Containers { get; private set; }
