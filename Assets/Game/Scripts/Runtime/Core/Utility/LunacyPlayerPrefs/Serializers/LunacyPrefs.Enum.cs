@@ -23,9 +23,7 @@ namespace Kato.PlayerPrefs
             }
             
             
-            Debug.Log($"AFTER ENUM: {key} ({HasKey(key)})");
             var enumString = GetString(key, $"{defaultValue.GetType().Name} {defaultValue.ToString()}");
-            Debug.Log("ENUM: " + enumString);
             
             var enumMatch = Regex.Match(enumString, @"^([a-zA-Z]{1}[\w0-9]*)\s+([\w0-9]+)$");
             
