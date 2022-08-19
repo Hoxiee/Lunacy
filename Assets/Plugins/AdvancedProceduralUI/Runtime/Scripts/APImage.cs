@@ -9,7 +9,7 @@ namespace Kato.AdvancedProceduralUI
     public sealed partial class APImage : Image
     {
         [SerializeField]
-        private float _falloffDistance = 1f;
+        private float _falloffDistance = 0.5f;
         
         [SerializeField]
         private float _borderWidth = 0f;
