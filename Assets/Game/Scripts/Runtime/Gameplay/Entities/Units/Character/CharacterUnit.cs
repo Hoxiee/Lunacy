@@ -2,10 +2,10 @@
 using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
-using Kato.PxAnimator;
 using Lunacy.Runtime.Core.Extensions;
 using Lunacy.Runtime.Core.Systems.ModuleResolver;
 using Lunacy.Runtime.Core.Systems.PostProcessor;
+using Lunacy.Runtime.Core.Systems.PxAnimator;
 using Lunacy.Runtime.Gameplay.Entities.Units.Character.Data;
 using Lunacy.Runtime.Gameplay.Entities.Units.Character.StateMachine;
 using Lunacy.Runtime.Gameplay.Entities.Units.Character.StateMachine.States;

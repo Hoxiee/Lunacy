@@ -1,4 +1,4 @@
-﻿using Kato.ShadowTrail;
+﻿using Lunacy.Runtime.Core.Systems.ShadowTrail;
 using UnityEngine;
 
 namespace Lunacy.Runtime.Gameplay.Entities.Units.Character.Modules

@@ -1,5 +1,5 @@
-﻿using Kato.MenuManagement;
-using Kato.MenuManagement.Factories;
+﻿using Lunacy.Runtime.Core.Systems.MenuManagement;
+using Lunacy.Runtime.Core.Systems.MenuManagement.Factories;
 using Lunacy.Runtime.UI.Base.Markers;
 using UnityEngine;
 using Zenject;

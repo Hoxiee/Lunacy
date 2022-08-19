@@ -1,4 +1,4 @@
-﻿using Kato.MenuManagement;
+﻿using Lunacy.Runtime.Core.Systems.MenuManagement;
 
 namespace Lunacy.Runtime.UI.Menus.Settings
 {

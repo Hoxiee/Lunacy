@@ -1,5 +1,5 @@
 ﻿using System.Text.RegularExpressions;
-using Kato.MenuManagement;
+using Lunacy.Runtime.Core.Systems.MenuManagement;
 using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;

@@ -1,5 +1,7 @@
-﻿using System.Collections;
-using Kato.UI.TabSystem;
+﻿using System;
+using System.Collections;
+using System.Linq;
+using Lunacy.Runtime.Core.Systems.TabSystem;
 using Lunacy.Runtime.Gameplay.Entities.Units.Character;
 using Lunacy.Runtime.Gameplay.Entities.Units.Player;
 using Sirenix.OdinInspector;
@@ -22,7 +24,17 @@ namespace LunacyDebug.Components.Drawers
 
         public override void Init()
         {
-            StartCoroutine(Routine_FindPlayerWithDelay());
+            
+        }
+
+        private void OnEnable()
+        {
+            _player = FindObjectsOfType<PlayerUnit>().First(p => p.IsOwner);
+        }
+
+        private void OnDisable()
+        {
+            _player = null;
         }
 
         public void ManualTabsUpdate()

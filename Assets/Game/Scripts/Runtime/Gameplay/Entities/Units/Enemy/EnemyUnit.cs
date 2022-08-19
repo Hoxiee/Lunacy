@@ -1,5 +1,5 @@
-﻿using Kato.PxAnimator;
-using Lunacy.Runtime.Core.Extensions;
+﻿using Lunacy.Runtime.Core.Extensions;
+using Lunacy.Runtime.Core.Systems.PxAnimator;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using Zenject;

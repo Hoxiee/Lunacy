@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using Kato.MenuManagement;
+using Lunacy.Runtime.Core.Systems.MenuManagement;
 using Lunacy.Runtime.Gameplay.Entities.Units.Character;
 using Lunacy.Runtime.Gameplay.Entities.Units.Player;
 using UnityEngine;

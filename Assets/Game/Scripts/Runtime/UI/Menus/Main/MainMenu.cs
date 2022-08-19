@@ -1,13 +1,13 @@
-﻿using Kato.MenuManagement;
-using Lunacy.Runtime.Core.Infrastructure.Game;
+﻿using Lunacy.Runtime.Core.Infrastructure.Game;
+using Lunacy.Runtime.Core.Systems.MenuManagement;
 using Lunacy.Runtime.UI.Menus.Settings;
 using UnityEditor;
 using Zenject;
-using Menu = Kato.MenuManagement.Menu;
+using Menu = Lunacy.Runtime.Core.Systems.MenuManagement.Menu;
 
 namespace Lunacy.Runtime.UI.Menus.Main
 {
-    public sealed class MainMenu : Menu
+    public sealed class MainMenu : Core.Systems.MenuManagement.Menu
     {
         private GameRunner _gameRunner;
         private MenuViewer _menuViewer;
