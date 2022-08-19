@@ -4,11 +4,24 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
 {
     public sealed class SettingsContainerAudio : SettingsContainer
     {
-        [field: FoldoutGroup("General", Expanded = true)]
+        // [field: FoldoutGroup("General", Expanded = true)]
 
-        public override void Initialize()
-        {
-            
-        }
+        #region Unity
+
+
+
+        #endregion
+
+        #region Events
+
+
+
+        #endregion
+
+        #region Validators
+
+
+
+        #endregion
     }
 }

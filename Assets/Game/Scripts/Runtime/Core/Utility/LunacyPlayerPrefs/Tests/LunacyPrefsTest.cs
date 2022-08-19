@@ -6,7 +6,7 @@ namespace Game.Scripts.Tests
 {
     public static class LunacyPrefsTest
     {
-        [MenuItem("Tests/LunacyPrefs")]
+        [MenuItem("Lunacy/Tests/Test LunacyPrefs")]
         public static void Test()
         {
             LunacyPrefs.Set("Test.Int", 2);

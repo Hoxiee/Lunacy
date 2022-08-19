@@ -19,7 +19,10 @@ namespace Lunacy.Runtime.Core.Services.Settings
         private void Awake()
         {
             Containers = new SettingsContainersHolder(_containers);
-            
+        }
+
+        private void Start()
+        {
             Containers.InitializeAll();
         }
     }

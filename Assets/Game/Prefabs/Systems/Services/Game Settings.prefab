@@ -51,7 +51,7 @@ MonoBehaviour:
   <VSync>k__BackingField:
     _value: 1
   <FPS>k__BackingField:
-    _value: 144
+    _value: -1
 --- !u!1 &3672454752054154289
 GameObject:
   m_ObjectHideFlags: 0
@@ -100,7 +100,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4b285d183214975b69c42196d312889, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadSaved: 0
   _containers:
   - {fileID: 3672454752996351077}
   - {fileID: 3672454752013810041}

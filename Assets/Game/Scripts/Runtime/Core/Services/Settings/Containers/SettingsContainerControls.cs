@@ -4,11 +4,28 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
 {
     public sealed class SettingsContainerControls : SettingsContainer
     {
-        [field: FoldoutGroup("General", Expanded = true)]
+        #region Settings
+        
+        // [field: FoldoutGroup("General", Expanded = true)]
+        
+        #endregion
 
-        public override void Initialize()
-        {
-            
-        }
+        #region Unity
+
+
+
+        #endregion
+
+        #region Events
+
+
+
+        #endregion
+
+        #region Validators
+
+
+
+        #endregion
     }
 }

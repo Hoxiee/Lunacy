@@ -5,6 +5,5 @@ namespace Lunacy.Runtime.Core.Services.Settings
     [DisallowMultipleComponent]
     public abstract class SettingsContainer : MonoBehaviour
     {
-        public abstract void Initialize();
     }
 }

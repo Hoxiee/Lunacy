@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 
 namespace Lunacy.Runtime.Core.Services.Settings
 {
@@ -26,9 +28,13 @@ namespace Lunacy.Runtime.Core.Services.Settings
         
         public void InitializeAll()
         {
-            foreach (var container in _containers)
+            foreach (var (key, value) in _containers)
             {
-                container.Value.Initialize();
+                foreach (var property in key.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                    .Where(t => t.PropertyType.Name == typeof(Setting<>).Name))
+                {
+                    property.PropertyType.GetMethod("Initialize")!.Invoke(property.GetValue(value), null);
+                }
             }
         }
     }

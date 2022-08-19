@@ -8,10 +8,10 @@ namespace Lunacy.Runtime.Core.Services.Settings
     public sealed class Setting<T>
     {
         [SerializeField] private T _value;
-
+        
         public event Action<T> OnValueChanged;
-
-        public string SaveKey;
+        
+        public string SaveKey { get; private set; }
         public T Value
         {
             get => _value;
@@ -25,7 +25,7 @@ namespace Lunacy.Runtime.Core.Services.Settings
                 _value = value;
                 
                 Save();
-
+                
                 OnValueChanged?.Invoke(_value);
             }
         }
@@ -50,20 +50,20 @@ namespace Lunacy.Runtime.Core.Services.Settings
             LunacyPrefs.Set(SaveKey, Value);
         }
         
-        public void Load(T defaultValue = default)
+        public void Load()
         {
-            Value = LunacyPrefs.Get(SaveKey, defaultValue);
+            Value = LunacyPrefs.Get<T>(SaveKey);
         }
         
         public void Initialize()
         {
-            if (!LunacyPrefs.HasKey(SaveKey) && !Value.Equals(default))
+            if (LunacyPrefs.HasKey(SaveKey))
             {
-                Save();
+                Load();
             }
             else
             {
-                Load();
+                Save();
             }
         }
         
@@ -77,9 +77,6 @@ namespace Lunacy.Runtime.Core.Services.Settings
             _validator = null;
         }
         
-        public override string ToString()
-        {
-            return Value as string;
-        }
+        public override string ToString() => $"{SaveKey}:{_value}";
     }
 }

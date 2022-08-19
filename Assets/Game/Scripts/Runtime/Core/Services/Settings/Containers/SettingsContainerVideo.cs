@@ -8,39 +8,35 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
     [Serializable]
     public sealed class SettingsContainerVideo : SettingsContainer
     {
+        #region Settings
+        
 #if UNITY_STANDALONE
         [field: FoldoutGroup("Display", Expanded = true)]
+        [field: Tooltip("Only for Standalone platforms")]
         [field: SerializeField]
         public Setting<FullScreenMode> DisplayMode { get; private set; } = new("Video.DisplayMode");
 #endif
-
+        
         [field: FoldoutGroup("Display", Expanded = true)]
         [field: SerializeField]
         public Setting<Vector2Int> Resolution { get; private set; } = new("Video.Resolution");
         
 #if UNITY_STANDALONE
         [field: FoldoutGroup("Display")]
+        [field: Tooltip("Only for Standalone platforms")]
         [field: SerializeField]
-        public Setting<bool> VSync { get; private set; } = new("Video.VSync");
+        public Setting<bool> VSync { get; private set; } = new("Video.VSync", true);
 #endif
         
         [field: FoldoutGroup("Display")]
         [field: SerializeField]
-        public Setting<int> FPS { get; private set; } = new("Video.FPS");
+        public Setting<int> FPS { get; private set; } = new("Video.FPS", -1);
         
         [field: FoldoutGroup("Quality", Expanded = true)]
         
-        public override void Initialize()
-        { 
-#if UNITY_STANDALONE
-            DisplayMode.Initialize();
-#endif
-            Resolution.Initialize();
-#if UNITY_STANDALONE
-            VSync.Initialize();
-#endif
-            FPS.Initialize();
-        }
+        #endregion
+        
+        #region Unity
         
         private void OnEnable()
         {
@@ -69,6 +65,10 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
             VSync.OnValueChanged -= OnVSync;
 #endif
         }
+        
+        #endregion
+        
+        #region Events
 
 #if UNITY_STANDALONE
         private void OnDisplayMode(FullScreenMode value)
@@ -101,6 +101,10 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
             Application.targetFrameRate = value;
         }
         
+        #endregion
+        
+        #region Validators
+        
         private bool ValidateResolution(Vector2Int value)
         {
             var res = Screen.resolutions
@@ -117,5 +121,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
 
             return value is > 1 and < 1001;
         }
+        
+        #endregion
     }
 }
