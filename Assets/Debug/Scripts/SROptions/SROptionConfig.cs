@@ -12,6 +12,8 @@ namespace LunacyDebug.SROptions
         {
             InstallQuit();
             InstallHierarchyAndInspectorViewer(inspectorViewer);
+            
+            Install();
         }
         
         private void InstallQuit()

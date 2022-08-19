@@ -453,6 +453,10 @@ PrefabInstance:
       propertyPath: m_characterSpacing
       value: -6
       objectReference: {fileID: 0}
+    - target: {fileID: 1245055229413713700, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1245055229413713700, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
     - target: {fileID: 2514596067374953997, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -553,6 +557,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8318573949059964430, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8318573949059964430, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
 --- !u!1 &1548985840148363605 stripped
@@ -589,6 +597,10 @@ PrefabInstance:
       propertyPath: m_characterSpacing
       value: -6
       objectReference: {fileID: 0}
+    - target: {fileID: 1245055229413713700, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1245055229413713700, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
     - target: {fileID: 2514596067374953997, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -689,6 +701,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8318573949059964430, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8318573949059964430, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
 --- !u!1 &1548985840287705492 stripped
@@ -725,6 +741,10 @@ PrefabInstance:
       propertyPath: m_characterSpacing
       value: -6
       objectReference: {fileID: 0}
+    - target: {fileID: 1245055229413713700, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1245055229413713700, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
     - target: {fileID: 2514596067374953997, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -825,6 +845,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8318573949059964430, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8318573949059964430, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
 --- !u!1 &1548985839504355487 stripped
@@ -861,6 +885,10 @@ PrefabInstance:
       propertyPath: m_characterSpacing
       value: -6
       objectReference: {fileID: 0}
+    - target: {fileID: 1245055229413713700, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 1245055229413713700, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
     - target: {fileID: 2514596067374953997, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
       propertyPath: m_Layer
       value: 5
@@ -961,6 +989,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8318573949059964430, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
+      propertyPath: serializationData.Prefab
+      value: 
+      objectReference: {fileID: 8318573949059964430, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 626c7c4b64ba4d2468748874eb7b6d3f, type: 3}
 --- !u!1 &1548985839898953232 stripped

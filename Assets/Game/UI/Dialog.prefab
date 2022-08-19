@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5408243750131973020}
   - component: {fileID: 5916320543295982405}
   - component: {fileID: 5763984379086229036}
+  - component: {fileID: 528250466460954356}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -55,7 +56,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 722615745545734009}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fceb93b9d8bf04943b1dd4939eaf6284, type: 3}
+  m_Script: {fileID: 11500000, guid: 293c84aab0cd4910a6196066b92cee7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -66,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6b96d6950a9c30743a2e826ee8684ac4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0bf4f1f6b3d6e5748a2f2ced4c176b90, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -76,26 +77,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
-  m_DrawShape: 3
-  m_ImageType: 0
-  m_StrokeWidth: 0
-  m_FalloffDistance: 0.5
-  m_OutlineWidth: 2
-  m_OutlineColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-  m_ShapeRotation: 0
-  m_ConstrainRotation: 1
-  m_FlipHorizontal: 0
-  m_FlipVertical: 0
-  m_CornerStyle: 0
-  m_RectangleCornerRadius: {x: 12, y: 12, z: 12, w: 12}
-  m_TriangleCornerRadius: {x: 0, y: 0, z: 0}
-  m_TriangleUniformCornerRadius: 1
-  m_RectangleUniformCornerRadius: 1
-  m_CircleRadius: 0
-  m_CircleFitToRect: 1
-  m_NStarPolygonSideCount: 3
-  m_NStarPolygonInset: 2
-  m_NStarPolygonCornerRadius: 0
+  _falloffDistance: 0.5
+  _borderWidth: 0
+--- !u!114 &528250466460954356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722615745545734009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74ffe48145044b98552bf6cbe22ff08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _radius: 12
 --- !u!1 &3322098515976834831
 GameObject:
   m_ObjectHideFlags: 0
@@ -216,9 +212,9 @@ RectTransform:
   m_Father: {fileID: 6993980291595440150}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 396, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 396, y: -38.65}
   m_SizeDelta: {x: 792, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &2459380153875744705
@@ -249,7 +245,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Test aboba text
+  m_text: '#Message'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -286,9 +282,9 @@ MonoBehaviour:
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: 4
   m_wordSpacing: 0
-  m_lineSpacing: -35
+  m_lineSpacing: 8
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
@@ -389,8 +385,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 689.48004, y: -24}
-  m_SizeDelta: {x: 205.04, y: 50}
+  m_AnchoredPosition: {x: 697.72504, y: -24}
+  m_SizeDelta: {x: 188.55, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3015291803549045027
 CanvasRenderer:
@@ -420,7 +416,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BUTTON
+  m_text: '#Button'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dd322c6a10b49984b8faa91a39b3f769, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 7aee5333051facf49b01d049547dac15, type: 2}
@@ -483,7 +479,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 48, y: 4, z: 48, w: 0}
+  m_margin: {x: 32, y: 4, z: 32, w: 4}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -636,7 +632,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1676862003489072410}
   - component: {fileID: 8376966901566058061}
-  - component: {fileID: 8742501585158430486}
+  - component: {fileID: 2540242315108016386}
+  - component: {fileID: 7049203064679968598}
   - component: {fileID: 1576196846492848593}
   m_Layer: 5
   m_Name: Background
@@ -673,7 +670,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6928319603982847171}
   m_CullTransparentMesh: 1
---- !u!114 &8742501585158430486
+--- !u!114 &2540242315108016386
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -682,7 +679,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6928319603982847171}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fceb93b9d8bf04943b1dd4939eaf6284, type: 3}
+  m_Script: {fileID: 11500000, guid: 293c84aab0cd4910a6196066b92cee7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -693,7 +690,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6b96d6950a9c30743a2e826ee8684ac4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0bf4f1f6b3d6e5748a2f2ced4c176b90, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -703,26 +700,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
-  m_DrawShape: 3
-  m_ImageType: 0
-  m_StrokeWidth: 3
-  m_FalloffDistance: 0.5
-  m_OutlineWidth: 0
-  m_OutlineColor: {r: 1, g: 0.92941177, b: 0.8392157, a: 1}
-  m_ShapeRotation: 0
-  m_ConstrainRotation: 1
-  m_FlipHorizontal: 0
-  m_FlipVertical: 0
-  m_CornerStyle: 0
-  m_RectangleCornerRadius: {x: 12, y: 12, z: 12, w: 12}
-  m_TriangleCornerRadius: {x: 0, y: 0, z: 0}
-  m_TriangleUniformCornerRadius: 1
-  m_RectangleUniformCornerRadius: 1
-  m_CircleRadius: 0
-  m_CircleFitToRect: 1
-  m_NStarPolygonSideCount: 3
-  m_NStarPolygonInset: 2
-  m_NStarPolygonCornerRadius: 0
+  _falloffDistance: 0.5
+  _borderWidth: 2
+--- !u!114 &7049203064679968598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6928319603982847171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74ffe48145044b98552bf6cbe22ff08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _radius: 8
 --- !u!114 &1576196846492848593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -763,7 +755,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 8742501585158430486}
+  m_TargetGraphic: {fileID: 2540242315108016386}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
@@ -899,8 +891,8 @@ RectTransform:
   m_Father: {fileID: 6993980291595440150}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 396, y: 0}
   m_SizeDelta: {x: 792, y: 0}
   m_Pivot: {x: 0.5, y: 1}
@@ -932,7 +924,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Confirm aboba
+  m_text: '#Title'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dd322c6a10b49984b8faa91a39b3f769, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 7aee5333051facf49b01d049547dac15, type: 2}

@@ -145,7 +145,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1784833479485496954}
   - component: {fileID: 7212771757683312663}
-  - component: {fileID: 2626474429363564051}
+  - component: {fileID: 3469148793630628779}
+  - component: {fileID: 7180899548306504041}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -181,7 +182,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3038366702420029026}
   m_CullTransparentMesh: 1
---- !u!114 &2626474429363564051
+--- !u!114 &3469148793630628779
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -190,7 +191,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3038366702420029026}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 293c84aab0cd4910a6196066b92cee7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
@@ -201,8 +202,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ad5bcc5bfa10a61449899d0a97e6a103, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 0bf4f1f6b3d6e5748a2f2ced4c176b90, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -211,6 +212,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+  _falloffDistance: 0.5
+  _borderWidth: 0
+--- !u!114 &7180899548306504041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3038366702420029026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74ffe48145044b98552bf6cbe22ff08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _radius: 10
 --- !u!1 &6729273449300387090
 GameObject:
   m_ObjectHideFlags: 0
@@ -322,7 +338,7 @@ MonoBehaviour:
     SerializedBytes: 
     ReferencedUnityObjects:
     - {fileID: 11400000, guid: a574dad914b634a40940c185d3a27b74, type: 2}
-    - {fileID: 2626474429363564051}
+    - {fileID: 3469148793630628779}
     - {fileID: 11400000, guid: 3c1e5887765c4cc4d9dc4f415e6461c4, type: 2}
     - {fileID: 242509159137415210}
     SerializedBytesString: 
@@ -525,7 +541,6 @@ MonoBehaviour:
     - {fileID: 11400000, guid: a574dad914b634a40940c185d3a27b74, type: 2}
     - {fileID: 242509159137415210}
     - {fileID: 11400000, guid: 3c1e5887765c4cc4d9dc4f415e6461c4, type: 2}
-    - {fileID: 2626474429363564051}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -674,8 +689,8 @@ MonoBehaviour:
       Entry: 12
       Data: 1
     - Name: 
-      Entry: 10
-      Data: 3
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 13
       Data: 

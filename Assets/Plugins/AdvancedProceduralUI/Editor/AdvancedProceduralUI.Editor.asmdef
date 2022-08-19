@@ -1,11 +1,10 @@
 {
-    "name": "MPUIKit.Editor",
+    "name": "AdvancedProceduralUI.Editor",
+    "rootNamespace": "",
     "references": [
-        "GUID:5b70f83da6937434491f26e0fd0cd099"
+        "GUID:7f355e77dd9f39a4fb289d59fbccf827"
     ],
-    "includePlatforms": [
-        "Editor"
-    ],
+    "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

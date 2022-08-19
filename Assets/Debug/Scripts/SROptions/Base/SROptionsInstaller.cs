@@ -19,29 +19,26 @@ namespace LunacyDebug.SROptions.Base
         [FoldoutGroup("Viewers")]
         [SerializeField]
         private InspectorViewer _inspectorViewer;
-        
+
+        private SROptionTests _optionTests;
         private SROptionConfig _optionConfig;
         private SROptionDebugDrawers _optionDebugDrawers;
         private SROptionDebugWindows _optionDebugWindows;
 
         public void Start()
         {
-            InitializeOptions();
-            InstallOptions();
-        }
-        
-        private void InitializeOptions()
-        {
+            _optionTests = new SROptionTests();
             _optionConfig = new SROptionConfig(_inspectorViewer);
             _optionDebugDrawers = new SROptionDebugDrawers(_drawerViewer);
             _optionDebugWindows = new SROptionDebugWindows(_windowViewer);
         }
         
-        private void InstallOptions()
+        private void InitializeOptions()
         {
-            _optionConfig.Install();
-            _optionDebugDrawers.Install();
-            _optionDebugWindows.Install();
+            _optionTests = new SROptionTests();
+            _optionConfig = new SROptionConfig(_inspectorViewer);
+            _optionDebugDrawers = new SROptionDebugDrawers(_drawerViewer);
+            _optionDebugWindows = new SROptionDebugWindows(_windowViewer);
         }
     }
 }

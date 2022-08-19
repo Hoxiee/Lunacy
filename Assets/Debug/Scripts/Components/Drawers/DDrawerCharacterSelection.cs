@@ -29,7 +29,7 @@ namespace LunacyDebug.Components.Drawers
 
         private void OnEnable()
         {
-            _player = FindObjectsOfType<PlayerUnit>().First(p => p.IsOwner);
+            // _player = FindObjectsOfType<PlayerUnit>().First(p => p.IsOwner);
         }
 
         private void OnDisable()

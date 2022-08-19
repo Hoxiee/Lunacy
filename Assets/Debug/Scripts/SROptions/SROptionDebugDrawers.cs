@@ -9,11 +9,13 @@ namespace LunacyDebug.SROptions
         {
             InstallCloseDrawers(drawerViewer);
             InstallDebugDrawers(drawerViewer);
+            
+            Install();
         }
 
         private void InstallCloseDrawers(DebugDrawerViewer drawerViewer)
         {
-            AddMethodOption("<color=green>Close Drawer</color>", drawerViewer.CloseAll, "Drawers", -1);
+            AddMethodOption("<b><color=red>Close Drawer</color></b>", drawerViewer.CloseAll, "Drawers", -1);
         }
 
         private void InstallDebugDrawers(DebugDrawerViewer drawerViewer)

@@ -32,7 +32,7 @@ namespace Lunacy.Runtime.Core.Services.Settings.Containers
         [field: SerializeField]
         public Setting<int> FPS { get; private set; } = new("Video.FPS", -1);
         
-        [field: FoldoutGroup("Quality", Expanded = true)]
+        // [field: FoldoutGroup("Quality", Expanded = true)]
         
         #endregion
         

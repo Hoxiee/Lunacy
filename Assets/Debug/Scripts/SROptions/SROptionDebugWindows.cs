@@ -9,11 +9,13 @@ namespace LunacyDebug.SROptions
         {
             InstallDebugWindows(windowViewer);
             InstallCloseWindows(windowViewer);
+
+            Install();
         }
         
         private void InstallCloseWindows(DebugWindowViewer windowViewer)
         {
-            AddMethodOption("<color=green>Close Drawer</color>", windowViewer.CloseAll, "Windows", -1);
+            AddMethodOption("<b><color=red>Close Drawer</color></b>", windowViewer.CloseAll, "Windows", -1);
         }
 
         private void InstallDebugWindows(DebugWindowViewer windowViewer)

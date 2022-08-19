@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using MPUIKIT;
+using Kato.AdvancedProceduralUI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -40,19 +40,21 @@ namespace Lunacy.Runtime.Core.Systems.DialogManagement
             foreach (var buttonData in data.Buttons)
             {
                 var buttonObj = Instantiate(_buttonTemplate, _buttonContainer);
-            
+                
                 buttonObj.gameObject.SetActive(true);
-            
+                
                 var button = buttonObj.GetComponentInChildren<Button>();
                 var buttonText = buttonObj.GetComponent<TextMeshProUGUI>();
-                var buttonBackground = buttonObj.GetComponentInChildren<MPImageBasic>();
-            
+                var buttonBackground = buttonObj.GetComponentInChildren<APImage>();
+                
                 buttonText.SetText(buttonData.Text);
                 buttonText.color = buttonData.Color;
                 buttonBackground.color = buttonData.Color;
-            
+                
                 button.onClick.AddListener(buttonData.Callback.Invoke);
             }
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_buttonContainer);
         }
 
         public struct DialogData
