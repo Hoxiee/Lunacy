@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections;
-using System.Linq;
+﻿using System.Collections;
 using Lunacy.Runtime.Core.Systems.TabSystem;
 using Lunacy.Runtime.Gameplay.Entities.Units.Character;
 using Lunacy.Runtime.Gameplay.Entities.Units.Player;
@@ -27,14 +25,15 @@ namespace LunacyDebug.Components.Drawers
             
         }
 
-        private void OnEnable()
+        public void Setup(PlayerUnit player)
         {
-            // _player = FindObjectsOfType<PlayerUnit>().First(p => p.IsOwner);
-        }
-
-        private void OnDisable()
-        {
-            _player = null;
+            _player = player;
+            
+            if (!_player) return;
+            
+            DebugDrawerViewer.AddDrawer(this);
+            
+            ManualTabsUpdate();
         }
 
         public void ManualTabsUpdate()

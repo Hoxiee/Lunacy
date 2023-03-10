@@ -130,8 +130,8 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 6478444431724737844, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
-      propertyPath: m_isRightToLeft
+    - target: {fileID: 882034668151164111, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: weight
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6478444431986544058, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
@@ -182,9 +182,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6478444432077806923, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
-      propertyPath: m_AdditionalShaderChannelsFlag
-      value: 31
+    - target: {fileID: 6726438681500387786, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67c3b64e97df0a247bc9238dde21e850, type: 3}

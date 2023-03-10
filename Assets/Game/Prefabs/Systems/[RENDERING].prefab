@@ -1127,7 +1127,7 @@ GameObject:
   - component: {fileID: 6478444431724737845}
   - component: {fileID: 6478444431724737844}
   m_Layer: 5
-  m_Name: Text_Counter
+  m_Name: Counter_Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1380,7 +1380,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_AdditionalShaderChannelsFlag: 25
+  m_AdditionalShaderChannelsFlag: 31
   m_SortingLayerID: 1411890021
   m_SortingOrder: 0
   m_TargetDisplay: 0

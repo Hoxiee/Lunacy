@@ -1,7 +1,9 @@
 {
     "name": "Lunacy.Editor",
     "rootNamespace": "LunacyEditor",
-    "references": [],
+    "references": [
+        "GUID:805f5fa71f9234343b4088331428cd8d"
+    ],
     "includePlatforms": [
         "Editor"
     ],

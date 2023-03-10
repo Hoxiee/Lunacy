@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fa276b280c336943915cf343d8c87bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _state: "\u0422\u043E\u0442 \u0433\u0435\u0439"
+  _state: "\u0422\u043E\u0442 \u0431\u043E\u0435\u0432\u043E\u0439 \u0432\u0435\u0440\u0442\u043E\u043B\u0435\u0442"
   _details: "\u041A\u0442\u043E \u043F\u0440\u043E\u0447\u0438\u0442\u0430\u043B"
   _largeImage: shiza
   _smallImage: mem

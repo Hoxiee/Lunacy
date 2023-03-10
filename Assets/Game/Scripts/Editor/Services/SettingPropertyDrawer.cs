@@ -1,7 +1,8 @@
-﻿using UnityEditor;
+﻿using Lunacy.Runtime.Core.Services.Settings;
+using UnityEditor;
 using UnityEngine;
 
-namespace Lunacy.Runtime.Core.Services.Settings.Editor
+namespace LunacyEditor.Services
 {
     [CustomPropertyDrawer(typeof(Setting<>))]
     public class SettingPropertyDrawer : PropertyDrawer

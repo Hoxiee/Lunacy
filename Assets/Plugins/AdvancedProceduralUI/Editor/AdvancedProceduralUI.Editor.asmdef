@@ -4,7 +4,9 @@
     "references": [
         "GUID:7f355e77dd9f39a4fb289d59fbccf827"
     ],
-    "includePlatforms": [],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
